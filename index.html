@@ -395,6 +395,61 @@ body{background:radial-gradient(130% 1100px at 75% 0%,var(--page),var(--page2) 1
   .podt{grid-template-columns:84px minmax(0,1fr);gap:14px}
 }
 @media(max-width:480px){#clkD{display:none}.sbar{gap:6px 12px}}
+/* rotatable photo radio */
+.rgrid{grid-template-columns:380px minmax(0,1fr)}
+.hhwrap{position:static}
+.rv{max-width:380px;margin:0 auto}
+.rvstage{position:relative;aspect-ratio:2/3;border-radius:24px;overflow:hidden;background:#2a2a2e;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.rvstage.drag{cursor:grabbing}
+.rvi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s ease;pointer-events:none}
+.rvi.on{opacity:1}
+.rvlayer{position:absolute;inset:0}
+.hs,.kk{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:10px;font:inherit;color:transparent}
+.kk:hover,.hs:hover{box-shadow:0 0 0 2px rgba(255,176,46,.85)}
+.kk:active{background:rgba(255,255,255,.16)}
+.kk:focus-visible,.hs:focus-visible,.lcdbox:focus-visible{outline:3px solid #ffb02e;outline-offset:1px}
+.hs.info::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ffb02e;box-shadow:0 0 0 4px rgba(255,176,46,.3);animation:hsp 2s ease-in-out infinite}
+.rv.nohs .hs.info::after{display:none}
+@keyframes hsp{50%{box-shadow:0 0 0 8px rgba(255,176,46,0)}}
+.lcdbox{position:absolute;left:30.9%;top:23.2%;width:38.8%;height:13.7%;background:#a9b0ab;border-radius:3px;overflow:hidden;cursor:pointer}
+.rv .lcd{position:absolute;left:0;top:0;width:300px;height:160px;border:0;border-radius:0;min-height:0;padding:8px 12px;transform-origin:0 0;box-shadow:none;background:linear-gradient(180deg,#b7beb9,#a6ada8)}
+.rv .lcd.lit{background:linear-gradient(180deg,#f5d58a,#e5bf63)}
+.rv .lcd .ln .fq{font-size:38px}
+.rv .lcd .ln.dim .fq{font-size:28px}
+.rv .lcd .icons{font-size:14px;height:20px}
+.rv.off .lcd{background:#7d8580}
+.rv.off .lcd>*{visibility:hidden}
+.rv .led{position:absolute;left:33.3%;top:46.3%;width:1.7%;aspect-ratio:1;height:auto}
+.rv.off .led{background:#1a1b1d;box-shadow:none}
+.rvhl{position:absolute;border:2px solid #ffb02e;border-radius:12px;box-shadow:0 0 0 4px rgba(255,176,46,.25),0 0 24px rgba(255,176,46,.5);pointer-events:none;animation:hsp 1.4s ease-in-out 3}
+.rvbar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.rvb{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--panel);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.rvb:hover{border-color:var(--ink)}
+.rvd{display:flex;gap:6px}
+.rvd button{width:30px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.rvd button::before{content:"";width:8px;height:8px;border-radius:4px;background:#4a4a50;transition:width .2s}
+.rvd button[aria-pressed=true]::before{background:#ff8a3d;width:22px}
+.rvname{text-align:center;margin:2px 0 0;font-size:14px;color:var(--muted)}
+.rvname b{color:var(--ink)}
+.rparts{margin-top:18px}
+.shs{display:inline-flex;align-items:center;gap:6px;margin-left:6px;white-space:nowrap}
+.shs input{width:18px;height:18px}
+.plist{display:flex;flex-wrap:wrap;gap:6px}
+.plist button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.plist button[aria-pressed=true]{background:#ff8a3d;border-color:#ff8a3d;color:#1b0e05}
+.pcard{margin:12px auto 0;max-width:380px;border-radius:16px;padding:14px;background:radial-gradient(80% 120% at 0 0,rgba(255,138,61,.22),transparent 60%),#1d1d21;border:1px solid rgba(255,255,255,.08)}
+.pcard b{display:block;font-size:17px}
+.pcard p{margin:6px 0 0;font-size:15px;line-height:1.45}
+.pcard .lact{margin-top:10px}
+@media(max-width:820px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+/* hero showcase */
+.hshow{position:relative;height:clamp(260px,32vw,380px);border-radius:32px;overflow:hidden;background:radial-gradient(70% 90% at 70% 40%,#3a3a40,#16161a);box-shadow:0 40px 70px -40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.06)}
+.hshow img{position:absolute;top:50%;height:118%;width:auto;transform:translate(-50%,-50%);max-width:none}
+.hshow img{-webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 30%,#000 70%,transparent 86%);mask-image:linear-gradient(90deg,transparent 14%,#000 30%,#000 70%,transparent 86%)}
+.hshow .a{left:34%;opacity:.55;height:100%}
+.hshow .b{left:64%}
+.hshow::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 75% 100%,rgba(255,138,61,.25),transparent 70%);pointer-events:none}
+@media(max-width:760px){.hshow{height:240px}.hshow .a{left:28%}.hshow .b{left:62%}}
 </style>
 
 </head><body>
@@ -405,47 +460,7 @@ body{background:radial-gradient(130% 1100px at 75% 0%,var(--page),var(--page2) 1
     <h1>Technician Study Guide</h1>
     <p class="sub">Lessons, a practice radio, all 409 questions and a podcast that follows along with the lessons.</p>
   </div>
-  <svg class="hradio" viewBox="0 0 720 270" role="img" aria-label="A handheld two-way radio lying on its side, display reading 146.520">
-    <defs>
-      <linearGradient id="rgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d44"/><stop offset=".18" stop-color="#26292e"/><stop offset=".85" stop-color="#17191c"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
-      <linearGradient id="rgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3e44"/><stop offset=".5" stop-color="#1a1c1f"/><stop offset="1" stop-color="#0b0c0d"/></linearGradient>
-      <linearGradient id="rgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f0a83c"/></linearGradient>
-      <linearGradient id="rgK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#44484f"/><stop offset="1" stop-color="#26292e"/></linearGradient>
-      <radialGradient id="rgG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb55a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb55a" stop-opacity="0"/></radialGradient>
-      <filter id="rgS" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-    </defs>
-    <ellipse cx="400" cy="246" rx="330" ry="14" fill="#000" opacity=".35" filter="url(#rgS)"/>
-    <rect x="18" y="112" width="190" height="24" rx="12" fill="url(#rgA)"/>
-    <g stroke="#000" stroke-opacity=".45" stroke-width="2"><path d="M60 114v20M100 114v20M140 114v20"/></g>
-    <rect x="196" y="100" width="40" height="48" rx="7" fill="#2a2d32"/>
-    <rect x="198" y="168" width="30" height="50" rx="6" fill="url(#rgK)"/>
-    <g stroke="#111" stroke-width="2"><path d="M198 178h30M198 188h30M198 198h30M198 208h30"/></g>
-    <rect x="226" y="34" width="476" height="204" rx="42" fill="url(#rgB)"/>
-    <rect x="226" y="34" width="476" height="204" rx="42" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>
-    <rect x="340" y="236" width="130" height="12" rx="6" fill="#1f2125"/>
-    <circle cx="256" cy="66" r="6" fill="#3ee07c"/><circle cx="256" cy="66" r="14" fill="#3ee07c" opacity=".18"/>
-    <rect x="250" y="84" width="236" height="94" rx="14" fill="#0b0c0d"/>
-    <ellipse cx="368" cy="131" rx="150" ry="70" fill="url(#rgG)"/>
-    <rect x="258" y="92" width="220" height="78" rx="9" fill="url(#rgL)"/>
-    <g fill="#3b2a10" font-family="'Share Tech Mono',ui-monospace,monospace">
-      <text x="268" y="110" font-size="13">VHF  FM  CT</text>
-      <g transform="translate(436 99)"><rect x="0" y="8" width="4" height="5"/><rect x="6" y="5" width="4" height="8"/><rect x="12" y="2" width="4" height="11"/><rect x="18" y="-1" width="4" height="14"/></g>
-      <text x="468" y="158" font-size="44" text-anchor="end">146.520</text>
-    </g>
-    <g stroke="#0a0b0c" stroke-width="5" stroke-linecap="round"><path d="M262 196h214M262 210h214M262 224h170"/></g>
-    <g fill="url(#rgK)">
-      <rect x="512" y="62" width="40" height="30" rx="8"/><rect x="560" y="62" width="40" height="30" rx="8"/><rect x="608" y="62" width="40" height="30" rx="8"/><rect x="656" y="62" width="26" height="30" rx="8" fill="#d4581f"/>
-      <rect x="512" y="100" width="40" height="30" rx="8"/><rect x="560" y="100" width="40" height="30" rx="8"/><rect x="608" y="100" width="40" height="30" rx="8"/><rect x="656" y="100" width="26" height="30" rx="8" fill="#2f63d6"/>
-      <rect x="512" y="138" width="40" height="30" rx="8"/><rect x="560" y="138" width="40" height="30" rx="8"/><rect x="608" y="138" width="40" height="30" rx="8"/><rect x="656" y="138" width="26" height="30" rx="8"/>
-      <rect x="512" y="176" width="40" height="30" rx="8"/><rect x="560" y="176" width="40" height="30" rx="8"/><rect x="608" y="176" width="40" height="30" rx="8"/><rect x="656" y="176" width="26" height="30" rx="8"/>
-    </g>
-    <g fill="#d9dde3" font-family="Overpass,system-ui,sans-serif" font-weight="800" font-size="14" text-anchor="middle">
-      <text x="532" y="82">1</text><text x="580" y="82">2</text><text x="628" y="82">3</text>
-      <text x="532" y="120">4</text><text x="580" y="120">5</text><text x="628" y="120">6</text>
-      <text x="532" y="158">7</text><text x="580" y="158">8</text><text x="628" y="158">9</text>
-      <text x="532" y="196">*</text><text x="580" y="196">0</text><text x="628" y="196">#</text>
-    </g>
-  </svg>
+  <div class="hshow"><img class="a" src="radio/r-left34.webp" alt=""><img class="b" src="radio/r-front.webp" alt="The practice handheld radio, front view"></div>
 </header>
 <div class="dash">
   <nav class="rail" role="tablist" aria-label="Sections">
@@ -497,26 +512,32 @@ body{background:radial-gradient(130% 1100px at 75% 0%,var(--page),var(--page2) 1
 <section id="vRadio" hidden>
   <div class="rgrid">
     <div class="hhwrap">
-      <div class="hh" aria-label="Practice handheld radio">
-        <div class="ant"></div><div class="knob"></div>
-        <div class="hbody">
-          <button class="pttside" id="pttSide" aria-label="Push to talk (side button)">PTT</button>
-          <div class="lcd" id="lcd" aria-live="polite"></div>
-          <div class="mid">
-            <div class="lkeys"><button class="k vfo" data-key="vfo">VFO/MR</button><span class="led" id="led"></span><button class="k ab" data-key="ab">A/B</button></div>
-            <div class="grill"></div>
+      <div class="rv" id="rv">
+        <div class="rvstage" id="rvStage" aria-label="Practice handheld radio. Drag sideways or use the turn buttons to rotate it.">
+          <img class="rvi on" data-v="0" src="radio/r-front.webp" alt="Practice radio, front" draggable="false">
+          <img class="rvi" data-v="1" src="radio/r-left34.webp" alt="Practice radio, turned to show the left side" draggable="false" loading="lazy">
+          <img class="rvi" data-v="2" src="radio/r-left.webp" alt="Practice radio, left side with the PTT button" draggable="false" loading="lazy">
+          <img class="rvi" data-v="3" src="radio/r-rear34.webp" alt="Practice radio, rear angle with the accessory jack and belt clip" draggable="false" loading="lazy">
+          <img class="rvi" data-v="4" src="radio/r-back.webp" alt="Practice radio, back with the belt clip and battery" draggable="false" loading="lazy">
+          <img class="rvi" data-v="5" src="radio/r-right34.webp" alt="Practice radio, turned to show the right side" draggable="false" loading="lazy">
+          <div class="rvlayer" data-v="0" id="rvFront">
+            <div class="lcdbox" id="lcdBox" role="button" tabindex="0" aria-label="Display"><div class="lcd" id="lcd" aria-live="polite"></div></div>
+            <span class="led" id="led"></span>
           </div>
-          <div class="brand">DUAL BAND · VHF / UHF · PRACTICE RADIO</div>
-          <div class="keys">
-            <button class="k" data-key="menu">MENU</button><button class="k" data-key="up" aria-label="Up">▲</button><button class="k" data-key="down" aria-label="Down">▼</button><button class="k" data-key="exit">EXIT</button>
-            <button class="k" data-key="1">1<small>STEP</small></button><button class="k" data-key="2">2<small>TXP</small></button><button class="k" data-key="3">3<small>SAVE</small></button><button class="k" data-key="scan">✱<small>SCAN</small></button>
-            <button class="k" data-key="4">4<small>VOX</small></button><button class="k" data-key="5">5<small>WN</small></button><button class="k" data-key="6">6<small>ABR</small></button><button class="k" data-key="0">0<small>SQL</small></button>
-            <button class="k" data-key="7">7<small>TDR</small></button><button class="k" data-key="8">8<small>BEEP</small></button><button class="k" data-key="9">9<small>TOT</small></button><button class="k" data-key="rev">#<small>REV</small></button>
-          </div>
+          <div class="rvlayer" data-v="1" hidden></div><div class="rvlayer" data-v="2" hidden></div><div class="rvlayer" data-v="3" hidden></div><div class="rvlayer" data-v="4" hidden></div><div class="rvlayer" data-v="5" hidden></div>
+          <div class="rvhl" id="rvHl" hidden></div>
         </div>
+        <div class="rvbar"><button class="rvb" id="rvL" aria-label="Turn the radio left">‹</button><div class="rvd" id="rvDots"></div><button class="rvb" id="rvR" aria-label="Turn the radio right">›</button></div>
+        <p class="rvname"><b id="rvName">Front</b> · drag to turn</p>
       </div>
+      <div id="pinfo" aria-live="polite"></div>
       <button class="ptt" id="ptt">PTT · Push to talk</button>
-      <p class="radio-tip">Type 6 digits to set a frequency (146520 = 146.520 MHz). MENU cycles settings, ▲▼ change them, EXIT leaves. VFO/MR switches to memory channels.</p>
+      <p class="radio-tip">On the front every key works like the real radio. Type 6 digits to set a frequency (146520 = 146.520 MHz). MENU cycles settings, ▲▼ change them, EXIT leaves.</p>
+      <div class="panel rparts">
+        <h3>Parts of the radio</h3>
+        <p class="sub" style="margin:0 0 10px;font-size:14px">Pick a part to find it on the radio. <label class="shs"><input type="checkbox" id="rvShow" checked> Show hotspots</label></p>
+        <div class="plist" id="plist"></div>
+      </div>
     </div>
 
     <div>
@@ -761,6 +782,105 @@ const CH=[
  {n:5,name:'FRS 1',f:462562.5,dir:'',off:600,tone:0}
 ];
 const R={act:'A',A:{f:146520,dir:'',off:600,tone:0,mode:'VFO',ch:0,save:null},B:{f:446000,dir:'',off:5000,tone:0,mode:'VFO',ch:2,save:null},sql:3,pow:1,step:5,menu:-1,entry:'',tx:false,rx:false,rev:false,sig:0};
+/* ---------- rotatable photo radio ---------- */
+const RVN=['Front','Left angle','Left side','Rear angle','Back','Right angle'];
+const PARTS={
+antenna:{t:'Antenna',d:'A short, flexible “rubber duck” antenna on a screw-on connector. It is handy but has low efficiency compared with a full-size antenna (T9A04). A resonant quarter wave on 2 m is about 19 inches long (T9A08).'},
+knob:{t:'Power and volume knob',d:'Turn it clockwise to switch the radio on, then keep turning to raise the volume. Try it below, or scroll on the knob.',act:'knob'},
+lcd:{t:'Display',d:'Two lines, A and B; ▶ marks the one you transmit on. The top row shows signal bars, H/L power, a + or − repeater offset, CT (tone on), R (reverse), TX or RX, and the squelch level. It lights up while you transmit, receive or use the menu.',front:1},
+led:{t:'Status light',d:'Green while the radio is receiving a signal, red while you transmit.',front:1},
+vfo:{t:'VFO/MR key',d:'Switches between frequency mode (VFO), where you type any frequency, and memory mode (MR), where you step through stored channels such as local repeaters.',key:'vfo',front:1},
+ab:{t:'A/B key',d:'Chooses the active line. The radio shows two frequencies; you hear and transmit on the one marked ▶.',key:'ab',front:1},
+speaker:{t:'Speaker and microphone',d:'The grille covers the speaker and the built-in mic. Talk across it from a few inches away. If you are told you are over-deviating, talk farther from the microphone (T7B01).',front:1},
+keypad:{t:'Keypad',d:'MENU steps through settings, ▲▼ change a setting or the frequency, and EXIT leaves. Type six digits to set a frequency. The small blue labels are the menu items: STEP, TXP (power), VOX, WN (wide/narrow), ABR (backlight), SQL (squelch), TDR (dual watch), BEEP, TOT (time-out timer), SCAN and REV (reverse).',front:1},
+ptt:{t:'PTT (push to talk)',d:'Press to transmit, release to listen. Identify with your call sign at least every 10 minutes and at the end of a contact (T1F03). In this practice radio a press sends one transmission.',act:'ptt'},
+moni:{t:'Monitor button',d:'Opens the squelch for a moment so you can hear what is under the noise. Squelch mutes the receiver when no signal is present (T2B13); to hear a weak FM signal, set it so you hear audio all the time (T4B03).',act:'moni'},
+jack:{t:'Accessory jack',d:'For a speaker-mic, earpiece or programming cable. With a cable and computer software you can load channels and settings into the radio (on DMR radios that configuration is called a code plug, T4B07).'},
+clip:{t:'Belt clip',d:'Holds the radio on a belt or pack strap so your hands stay free.'},
+battery:{t:'Battery pack',d:'A rechargeable lithium-ion pack (T6A10). Slide the latch at the top to remove it. Run time in hours is amp-hours ÷ current draw (T4A09). Never short the contacts: it can cause burns, fire or an explosion (T0A01).'}
+};
+/* hotspots: part, view, left, top, width, height (% of the photo) */
+const HS=[
+['antenna',0,31.5,5,8.5,14.5],['knob',0,58.5,14.5,11,5.2],['speaker',0,41.9,41.7,29.2,10.4],['ptt',0,22.6,34.5,4.2,14],
+['antenna',1,32,5,8.5,13.7],['knob',1,54.7,16.9,9.1,3.4],['ptt',1,27.3,31.7,5.3,15.6],['lcd',1,37.8,20.8,32.5,15.7],['speaker',1,49.5,40,23.5,10.3],['keypad',1,39,56.4,37,25.6],['vfo',1,38,36.9,9.5,5.6],['ab',1,38.7,46.2,9.3,5.6],['clip',1,23.2,26,4.4,32],
+['antenna',2,37.5,6,8,14.5],['ptt',2,39,33,6.8,12.6],['moni',2,38.3,54,4,8],['lcd',2,50,22.1,11.2,16.9],['keypad',2,53.4,57.3,13.6,24.7],
+['antenna',3,19.5,6.5,13,17.8],['knob',3,34,23,9,4],['ptt',3,24.7,33.9,7.2,13.4],['moni',3,30.2,49.7,3.9,5.9],['jack',3,32,59.5,7.5,7.5],['clip',3,46.9,30,25,36.4],['battery',3,40,68,40,14],
+['antenna',4,37.8,6,9.7,17],['knob',4,62.8,18.2,10.8,4.5],['battery',4,46,21.6,14,3.8],['clip',4,33.9,27.8,22.1,39.9],['battery',4,23,70,46,12.5],['ptt',4,71,35.6,4.8,14.7],
+['antenna',5,45,6.5,9.7,12.2],['knob',5,67,14.8,9.8,3.9],['lcd',5,33.9,20.8,33.8,14.8],['speaker',5,38.4,39.5,26.6,10.8],['keypad',5,19.5,55.6,41.5,26.9],['vfo',5,31,36.9,8.7,5.6],['ab',5,28,45.7,9.1,5.7]
+];
+/* highlight-only regions on the front */
+const HL0={lcd:[30.9,23.2,38.8,13.7],led:[32.6,45.7,3.2,2.4],vfo:[29.3,39.7,10,5.3],ab:[29.3,49.1,10,5.5],keypad:[28.5,59,43.2,25.6],antenna:[31.5,5,8.5,14.5],knob:[58.5,14.5,11,5.2],speaker:[41.9,41.7,29.2,10.4],ptt:[22.6,34.5,4.2,14]};
+const KEYS0=[['vfo',29.3,39.7,10,5.3,'VFO/MR'],['ab',29.3,49.1,10,5.5,'A/B']];
+[['menu','MENU'],['up','Up'],['down','Down'],['exit','EXIT'],['1','1 STEP'],['2','2 TXP'],['3','3 SAVE'],['scan','Star SCAN'],['4','4 VOX'],['5','5 WN'],['6','6 ABR'],['0','0 SQL'],['7','7 TDR'],['8','8 BEEP'],['9','9 TOT'],['rev','Hash REV']].forEach((k,i)=>KEYS0.push([k[0],[28.9,39.7,50.5,61.5][i%4],[59.4,66,72.4,78.8][i>>2],9.4,5.4,k[1]]));
+let RV=0,PWR=true,VOL=5,rvPart=null;
+const pos=(x,y,w,h)=>`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+$('rvFront').insertAdjacentHTML('beforeend',KEYS0.map(k=>`<button class="kk" data-key="${k[0]}" style="${pos(k[1],k[2],k[3],k[4])}" aria-label="${k[5]}"></button>`).join(''));
+document.querySelectorAll('.rvlayer').forEach(L=>{const v=+L.dataset.v;L.insertAdjacentHTML('beforeend',HS.filter(h=>h[1]===v).map(h=>`<button class="hs${h[0]==='ptt'&&v===0?'':' info'}"${h[0]==='ptt'&&v===0?' id="pttSide"':''} data-p="${h[0]}" style="${pos(h[2],h[3],h[4],h[5])}" aria-label="${esc(PARTS[h[0]].t)}"></button>`).join(''))});
+$('rvDots').innerHTML=RVN.map((n,i)=>`<button data-v="${i}" aria-label="${n} view" aria-pressed="${i===0}"></button>`).join('');
+$('plist').innerHTML=Object.keys(PARTS).map(k=>`<button data-p="${k}" aria-pressed="false">${esc(PARTS[k].t)}</button>`).join('');
+function fitLcd(){const b=$('lcdBox');if(b&&b.clientWidth)$('lcd').style.transform=`scale(${b.clientWidth/300},${b.clientHeight/160})`}
+window.addEventListener('resize',fitLcd);document.addEventListener('hamview',e=>{if(e.detail==='radio')setTimeout(fitLcd,0)});
+function rvShow(v){
+  RV=(v+6)%6;
+  document.querySelectorAll('.rvi').forEach(im=>im.classList.toggle('on',+im.dataset.v===RV));
+  document.querySelectorAll('.rvlayer').forEach(l=>l.hidden=+l.dataset.v!==RV);
+  $('rvName').textContent=RVN[RV];
+  $('rvDots').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===RV));
+  if(rvPart)hlPart(rvPart);else $('rvHl').hidden=true;
+  fitLcd();
+}
+function hlPart(p){
+  const hs=RV===0?(HL0[p]?[HL0[p]]:[]):HS.filter(h=>h[0]===p&&h[1]===RV).map(h=>h.slice(2));
+  const el=$('rvHl');if(!hs.length){el.hidden=true;return}
+  const r=hs[0];el.style.cssText=pos(r[0]-1,r[1]-.6,r[2]+2,r[3]+1.2);el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';
+}
+function selPart(p,fromHotspot){
+  rvPart=p;const P=PARTS[p];
+  if(P.front&&RV!==0)rvShow(0);
+  else if(!fromHotspot){const here=(RV===0&&HL0[p])||HS.some(h=>h[0]===p&&h[1]===RV);if(!here){const h=HS.find(h=>h[0]===p);if(h)rvShow(h[1])}}
+  hlPart(p);
+  $('plist').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  let act='';
+  if(P.key)act=`<button class="btn primary" data-do="key">Press ${esc(P.t.replace(' key',''))}</button>`;
+  if(P.act==='knob')act=`<button class="btn primary" data-do="pwr">${PWR?'Turn off':'Turn on'}</button><button class="btn" data-do="vdn">Volume −</button><button class="btn" data-do="vup">Volume +</button>`;
+  if(P.act==='ptt')act=`<button class="btn primary" data-do="ptt">Press PTT</button>`;
+  if(P.act==='moni')act=`<button class="btn primary" data-do="moni">Press MONI</button>`;
+  $('pinfo').innerHTML=`<div class="pcard"><b>${esc(P.t)}</b><p>${esc(P.d)}</p>${act?`<div class="lact">${act}</div>`:''}</div>`;
+  $('pinfo').querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const d=b.dataset.do;
+    if(d==='key')$('rvFront').querySelector(`[data-key="${P.key}"]`).click();
+    else if(d==='pwr'){power();selPart('knob',true)}
+    else if(d==='vdn'||d==='vup')vol(d==='vup'?1:-1);
+    else if(d==='ptt')$('ptt').click();
+    else if(d==='moni')moni();});
+}
+function power(){PWR=!PWR;$('rv').classList.toggle('off',!PWR);if(!PWR){R.tx=false;R.rx=false;draw()}toast(PWR?'Radio on. Volume '+VOL+' of 8.':'Radio off. Turn the knob to switch it back on.')}
+function vol(d){if(!PWR){toast('The radio is off. Turn the knob clockwise to switch it on.');return}VOL=Math.max(0,Math.min(8,VOL+d));window.RVOL=VOL;toast(`Volume ${VOL} of 8`+(VOL===0?'. You will not hear incoming calls.':''))}
+let monT;
+function moni(){if(!PWR){toast('The radio is off. Turn the knob to switch it on.');return}clearTimeout(monT);const s0=R.sql;if(s0===0){toast('Squelch is already fully open.');return}R.sql=0;R.lastSql=s0;draw();toast('Monitor: squelch open. You hear the background noise and any weak signal under it.');monT=setTimeout(()=>{R.sql=R.lastSql;draw()},3000)}
+window.RVOL=VOL;
+/* block the controls while the radio is off */
+$('rv').addEventListener('click',e=>{if(PWR)return;const t=e.target.closest('.kk,#pttSide,.hs[data-p=ptt],.hs[data-p=moni]');if(t){e.stopPropagation();e.preventDefault();toast('The radio is off. Turn the knob clockwise to switch it on.')}},true);
+$('ptt').addEventListener('click',e=>{if(!PWR){e.stopImmediatePropagation();toast('The radio is off. Turn the knob clockwise to switch it on.')}},true);
+document.addEventListener('keydown',e=>{if(!PWR&&document.body.dataset.view==='radio'&&e.key===' '&&e.target.tagName!=='INPUT'){e.preventDefault();e.stopImmediatePropagation();toast('The radio is off. Turn the knob clockwise to switch it on.')}});
+/* hotspots */
+document.querySelectorAll('.rvlayer .hs').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.p;
+  if(p==='ptt'&&b.id!=='pttSide'){ptt();selPart('ptt',true);return}
+  if(p==='ptt')return selPart('ptt',true);
+  if(p==='moni'){moni();selPart('moni',true);return}
+  selPart(p,true)}));
+$('lcdBox').onclick=()=>selPart('lcd',true);$('lcdBox').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selPart('lcd',true)}};
+$('plist').querySelectorAll('button').forEach(b=>b.onclick=()=>{selPart(b.dataset.p);const r=$('rv').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)$('rv').scrollIntoView({behavior:'smooth',block:'start'})});
+$('rvL').onclick=()=>rvShow(RV-1);$('rvR').onclick=()=>rvShow(RV+1);
+$('rvDots').querySelectorAll('button').forEach(b=>b.onclick=()=>rvShow(+b.dataset.v));
+$('rvShow').onchange=e=>$('rv').classList.toggle('nohs',!e.target.checked);
+/* scroll on the knob for volume */
+$('rv').addEventListener('wheel',e=>{const t=e.target.closest('.hs[data-p=knob]');if(!t)return;e.preventDefault();vol(e.deltaY<0?1:-1)},{passive:false});
+/* drag to rotate */
+{const st=$('rvStage');let x0=null,moved=false,pid=null;
+st.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false;pid=e.pointerId});
+st.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==pid)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>10){moved=true;st.classList.add('drag');try{st.setPointerCapture(pid)}catch(_){}}if(moved&&Math.abs(dx)>60){rvShow(RV+(dx<0?1:-1));x0=e.clientX}});
+const end=()=>{x0=null;st.classList.remove('drag')};st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+st.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);}
 const cur=()=>R[R.act];
 const MENU=[
  {k:'SQL',list:[0,1,2,3,4,5,6,7,8,9],get:()=>R.sql,set:v=>R.sql=v,show:v=>'SQL '+v},
@@ -830,7 +950,7 @@ function key(k){
   draw();progress();
 }
 function loadCh(s){const c=CH[s.ch];Object.assign(s,{f:c.f,dir:c.dir,off:c.off,tone:c.tone})}
-document.querySelectorAll('.hh [data-key]').forEach(b=>b.onclick=()=>key(b.dataset.key));
+document.querySelectorAll('.rv [data-key]').forEach(b=>b.onclick=()=>key(b.dataset.key));
 
 /* ---------- operator ---------- */
 const NATO={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu',0:'Zero',1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine'};
@@ -929,7 +1049,7 @@ const L=[
 let cur_L=null,si=0,clock=0,score={ok:0,tot:0},tried=false,opened=false,fb=null,log=[];
 const done={};
 try{Object.assign(done,JSON.parse(localStorage.getItem('ham-radio-v1')||'{}'))}catch(e){}
-function speak(t){if(!$('voice').checked)return;try{const u=new SpeechSynthesisUtterance(t);u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(!$('voice').checked)return;try{const u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.volume=(window.RVOL==null?5:window.RVOL)/8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function rx(from,text){R.rx=true;R.sig=4;draw();const t=fill(text);log.push({c:'in',from,t});speak(t);renderLesson();setTimeout(()=>{R.rx=false;R.sig=0;draw()},1800)}
 function start(id){cur_L=L.find(l=>l.id===id);si=0;clock=0;score={ok:0,tot:0};fb=null;log=[];enter()}
 function enter(){tried=false;opened=false;const st=cur_L.steps[si];if(st&&st.heard)setTimeout(()=>rx(st.heard[0],st.heard[1]),400);renderLesson();progress()}
@@ -1134,7 +1254,7 @@ function pod(){
 }
 pod();
 /* ---------- podcast follow-along ---------- */
-const AU=new Audio();AU.preload='metadata';AU.src=window.HAM_AUDIO||'podcast.m4a';
+const AU=new Audio();AU.preload='metadata';AU.src=window.HAM_AUDIO||'podcast.mp4';
 const CH=POD.chapters,SEG=POD.segs;
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const DUR=()=>AU.duration&&isFinite(AU.duration)?AU.duration:POD.dur;
