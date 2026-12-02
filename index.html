@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Technician Study Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,12 +96,9 @@ h2{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1;margin:5
 .note{color:var(--muted);font-size:14px;margin-top:40px}
 @media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr);gap:0}.stage>.arrow{display:none}.mobile-nav{display:flex;justify-content:center;gap:14px;margin-top:14px}.face{min-height:480px;padding:18px 16px 16px}.deck::before{transform:rotate(-3deg) translateX(-6px)}.deck::after{transform:rotate(2.5deg) translateX(6px)}.stat{min-width:0;flex:1}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.slide-in{animation:none}}
-.tabs{display:flex;gap:6px;margin:22px 0 0;background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:4px;width:max-content;max-width:100%}
 .tab{font:inherit;font-size:15px;font-weight:600;border:0;background:transparent;color:var(--muted);border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 body:not([data-view=cards]) .score{display:none}
 .tab{white-space:nowrap;flex:none}
-@media(max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}.tab{border-radius:14px}}
 .lprog{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:22px}
 .lprog>div{flex:1 1 260px;max-width:420px}
 .lprog b{font-size:15px}
@@ -254,21 +253,216 @@ body:not([data-view=cards]) .score{display:none}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#13213a;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;z-index:30;max-width:min(520px,92vw);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 @media(max-width:820px){.rgrid{grid-template-columns:minmax(0,1fr)}.hhwrap{position:static}}
 @media(max-width:600px){.grill{height:76px}.hh{width:280px}.ptt{width:280px}.brow{grid-template-columns:52px minmax(0,1fr)}.brow .bbar{grid-column:1/-1}.bnote{grid-column:1/-1}}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;margin-top:22px}
+.player{background:linear-gradient(160deg,#1c3f8c,#0b1f4d);color:#fff;border-radius:22px;padding:20px}
+.player h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.player .meta{font-size:14px;opacity:.8;margin:4px 0 14px}
+.pctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pbtn{font:inherit;font-weight:800;border:0;border-radius:999px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;font-size:15px}
+.pbtn.big{width:58px;height:58px;font-size:22px;background:#fff;color:#0b1f4d;padding:0}
+.pbtn:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.ptime{font-variant-numeric:tabular-nums;font-size:14px;opacity:.9;white-space:nowrap}
+.seek{position:relative;height:28px;margin:14px 0 6px;cursor:pointer;touch-action:none}
+.seek .tr{position:absolute;left:0;right:0;top:11px;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+.seek .fl{position:absolute;left:0;top:11px;height:6px;border-radius:3px;background:#fff}
+.seek .tk{position:absolute;top:8px;width:2px;height:12px;background:rgba(255,255,255,.55)}
+.seek .th{position:absolute;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.chaps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;max-height:360px;overflow-y:auto}
+.chaps button{font:inherit;width:100%;text-align:left;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:baseline;background:transparent;border:0;color:#fff;border-radius:10px;padding:7px 8px;cursor:pointer;font-size:15px;line-height:1.3}
+.chaps button:hover{background:rgba(255,255,255,.1)}
+.chaps button.on{background:#fff;color:#0b1f4d;font-weight:700}
+.chaps .ts{font-variant-numeric:tabular-nums;opacity:.75;font-size:13px}
+.chaps .tag{display:block;font-size:12px;opacity:.7;font-weight:600}
+.follow-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.follow-head b{font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--good)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.live.off{color:var(--muted)}
+.tscript{margin-top:18px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:14px;max-height:300px;overflow-y:auto}
+.tscript h4{margin:0 0 8px;font-size:15px}
+.tl{display:block;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.45;background:transparent;border:0;color:var(--muted);padding:5px 6px;border-radius:8px;cursor:pointer}
+.tl:hover{background:var(--bg)}
+.tl.on{color:var(--ink);background:color-mix(in srgb,var(--panel) 80%,#2f7bf0)}
+.tl span{font-variant-numeric:tabular-nums;font-size:12px;margin-right:8px;opacity:.7}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0b1f4d;color:#fff;padding:8px max(4vw,12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;box-shadow:0 -8px 24px -12px rgba(0,0,0,.5)}
+.mini .mt{flex:1;min-width:0;font-size:14px;line-height:1.25}
+.mini .mt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mt span{opacity:.75;font-variant-numeric:tabular-nums}
+.mini .mbar2{position:absolute;left:0;top:0;height:3px;background:#5fa8ff}
+.snap{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:999px;min-height:40px;padding:0 14px;background:#ffb02e;color:#13213a;cursor:pointer;white-space:nowrap}
+.snap.pulse{animation:pl 1.2s ease 2}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(255,176,46,.35)}}
+.autof{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.autof input{width:18px;height:18px}
+body.has-mini .wrap{padding-bottom:96px}
+.suppk{color:#b3263a}
+.podnote{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.autof span{display:none}.mini .pbtn{min-width:40px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){.snap.pulse{animation:none}}
+
+/* ---------- dashboard layout (car-dashboard look: dark rounded panel, icon rail, status bar, tiles) ---------- */
+:root{--page:light-dark(#eef0f3,#0b0b0d);--page2:light-dark(#c9ccd3,#18191d)}
+html{background:var(--page2)}
+body{background:radial-gradient(130% 1100px at 75% 0%,var(--page),var(--page2) 100%) no-repeat;background-color:var(--page2);background-size:auto;min-height:100vh}
+.dash,.mini,.lb,.toast{color-scheme:dark;--bg:#141416;--grid:transparent;--ink:#f2f2f4;--muted:#a2a2ab;--panel:#1f1f22;--edge:#34343a;--accent:#ff8a3d;--good:#4fd18f;--bad:#ff6b7d}
+.wrap{max-width:1280px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 24px;align-items:center;color:var(--ink)}
+.hero .hk{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.hero h1{font-size:clamp(32px,5vw,54px)}
+.hradio{width:100%;height:auto;display:block}
+.dash{background:#0b0b0d;border-radius:36px;padding:14px;display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;box-shadow:0 50px 90px -40px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.06);color:var(--ink);margin-top:6px}
+.rail{display:flex;flex-direction:column;gap:6px;background:#151517;border-radius:26px;padding:10px 7px;position:sticky;top:12px;align-self:start}
+.rail .tab{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:18px;color:var(--muted);background:transparent;border:0;font:inherit;font-size:12px;font-weight:600;line-height:1.15;text-align:center;white-space:normal;cursor:pointer;min-height:70px}
+.rail .tab svg{width:26px;height:26px}
+.rail .tab:hover{color:#fff;background:#1d1d20}
+.rail .tab[aria-selected=true]{background:#27272b;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.rail .tab[aria-selected=true] svg{color:#ff8a3d;filter:drop-shadow(0 0 6px rgba(255,138,61,.6))}
+.rail .tab:focus-visible{outline:3px solid #ffb02e;outline-offset:2px}
+.dmain{background:var(--bg);border-radius:26px;padding:14px 24px 30px;min-width:0}
+.sbar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:2px 0 12px;border-bottom:1px solid var(--edge)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:4px;background:#45454b;transition:width .25s}
+.dots i.on{background:#fff;width:22px}
+#vName{color:var(--ink);font-size:15px}
+.clk{margin-left:auto;display:flex;gap:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clk b{color:var(--ink)}
+.dmain .score{margin-top:14px}
+.dmain h2{color:var(--ink)}
+/* glowing gradient cards */
+.lslide{background:radial-gradient(80% 110% at 0% 0%,rgba(255,138,61,.30),transparent 55%),radial-gradient(80% 110% at 100% 100%,rgba(108,92,255,.32),transparent 55%),#1a1a1e;color:var(--ink);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px -34px rgba(255,138,61,.55)}
+.lslide .kick{color:#ffb27a}
+.lslide li::marker{color:#ff8a3d}
+.hook{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff}
+.quiz,.panel,.tscript{background:linear-gradient(160deg,#222226,#18181b);border-color:rgba(255,255,255,.08)}
+.btn.primary{background:linear-gradient(135deg,#ffa25a,#ff6a3d);color:#1b0e05;border-color:transparent}
+.btn.primary:hover{border-color:#fff}
+.player{background:radial-gradient(100% 80% at 0 0,rgba(255,138,61,.38),transparent 60%),radial-gradient(100% 90% at 100% 100%,rgba(108,92,255,.4),transparent 60%),#1a1a1e;border:1px solid rgba(255,255,255,.08)}
+.pbtn.big{color:#141416}
+.chaps button.on{color:#141416}
+.seek .fl{background:#ff8a3d}
+.tl.on{background:#2a2a30}
+.suppk{color:#c9b6ff}
+.mini{background:#0b0b0d;border-top:1px solid #26262a}
+.mini .mbar2{background:#ff8a3d}
+.pod{display:none}
+/* home tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.tile{border-radius:24px;padding:18px 20px;background:linear-gradient(160deg,#232327,#18181b);border:1px solid rgba(255,255,255,.07);min-width:0}
+.tile.w2{grid-column:span 2}
+.tile.ga{background:radial-gradient(70% 120% at 0% 0%,rgba(255,138,61,.32),transparent 60%),radial-gradient(70% 120% at 100% 100%,rgba(255,64,120,.22),transparent 60%),#1a1a1e;box-shadow:0 24px 60px -34px rgba(255,138,61,.6)}
+.tile.gb{background:radial-gradient(70% 120% at 100% 0%,rgba(108,92,255,.38),transparent 60%),radial-gradient(70% 120% at 0% 100%,rgba(40,180,255,.22),transparent 60%),#1a1a1e;box-shadow:0 24px 60px -34px rgba(108,92,255,.6)}
+.tk{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ht{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:6px 0 4px}
+.hs{margin:0;color:#d9d9de}
+.okt{color:var(--good);font-weight:700}
+.hp{margin:10px 0 0;color:var(--muted);font-size:15px}
+.cdots{display:flex;gap:7px;margin:12px 0 0}
+.cdots i{width:28px;height:6px;border-radius:3px;background:#3a3a40}
+.cdots i.d{background:var(--good)}
+.cdots i.c{background:#ff8a3d;box-shadow:0 0 8px rgba(255,138,61,.7)}
+.gs{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap;margin-top:8px}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--muted);text-align:center}
+.gauge svg{width:84px;height:84px;display:block}
+.podt{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+.part{aspect-ratio:1;border-radius:20px;background:linear-gradient(135deg,#ff8a3d,#7a5cff);display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px -14px rgba(122,92,255,.8)}
+.part svg{width:58%;height:auto}
+.pt{display:block;font-size:20px;font-weight:800;line-height:1.2;margin-top:4px}
+.pg{font-size:13px;color:var(--muted)}
+.hbar{height:6px;border-radius:3px;background:#34343a;overflow:hidden;margin:12px 0 10px}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a3d,#ff5f8a)}
+.pctl2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pctl2 .pbtn svg{width:18px;height:18px;display:block}
+.nx{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#26262b;border:1px solid transparent;border-radius:16px;padding:10px 12px;color:var(--ink);font:inherit;font-size:15px;margin-top:8px;cursor:pointer;min-height:48px}
+.nx:hover{border-color:#55555c}
+.nx .nn{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#34343a;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.nx b{display:block;line-height:1.25}
+.nx .g{font-size:12px;color:var(--muted)}
+.qt b{display:block;font-size:19px;margin:6px 0 2px}
+.qt p{margin:0 0 12px;color:var(--muted);font-size:14px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}.hradio{max-width:440px;margin:0 auto}
+  .dash{grid-template-columns:minmax(0,1fr);padding:8px;border-radius:26px}
+  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:26;flex-direction:row;justify-content:space-around;gap:2px;border-radius:22px 22px 0 0;background:#0b0b0d;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px -12px rgba(0,0,0,.7)}
+  .rail .tab{flex:1 1 0;min-height:58px;font-size:11px;padding:6px 2px;gap:4px}
+  .rail .tab svg{width:22px;height:22px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .mini{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  .dmain{padding:12px 14px 22px;border-radius:20px}
+  .tiles{grid-template-columns:minmax(0,1fr)}.tile.w2{grid-column:auto}
+  .podt{grid-template-columns:84px minmax(0,1fr);gap:14px}
+}
+@media(max-width:480px){#clkD{display:none}.sbar{gap:6px 12px}}
 </style>
 
+</head><body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Technician Study Guide</h1>
-      <p class="sub">A full course for the 2026–2030 FCC Technician exam: lessons, a practice radio, all 409 questions and a podcast.</p>
-    </div>
-    <div class="score" aria-live="polite">
-      <div class="stat"><b id="sc">0 / 0</b><span>This round</span></div>
-      <div class="stat"><b id="st">0</b><span>Streak</span></div>
-      <div class="stat"><b id="ms">0 / 409</b><span>Mastered</span><div class="mbar"><i id="mb"></i></div></div>
-    </div>
-  </header>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="lessons" aria-selected="true">1 · Lessons</button><button class="tab" role="tab" data-v="radio" aria-selected="false">2 · Practice radio</button><button class="tab" role="tab" data-v="cards" aria-selected="false">3 · Question bank</button><button class="tab" role="tab" data-v="pod" aria-selected="false">4 · Podcast</button></div>
+<header class="hero">
+  <div class="htext">
+    <p class="hk">OperatorHF · FCC Technician exam, 2026–2030 pool</p>
+    <h1>Technician Study Guide</h1>
+    <p class="sub">Lessons, a practice radio, all 409 questions and a podcast that follows along with the lessons.</p>
+  </div>
+  <svg class="hradio" viewBox="0 0 720 270" role="img" aria-label="A handheld two-way radio lying on its side, display reading 146.520">
+    <defs>
+      <linearGradient id="rgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d44"/><stop offset=".18" stop-color="#26292e"/><stop offset=".85" stop-color="#17191c"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
+      <linearGradient id="rgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3e44"/><stop offset=".5" stop-color="#1a1c1f"/><stop offset="1" stop-color="#0b0c0d"/></linearGradient>
+      <linearGradient id="rgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f0a83c"/></linearGradient>
+      <linearGradient id="rgK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#44484f"/><stop offset="1" stop-color="#26292e"/></linearGradient>
+      <radialGradient id="rgG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb55a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb55a" stop-opacity="0"/></radialGradient>
+      <filter id="rgS" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="400" cy="246" rx="330" ry="14" fill="#000" opacity=".35" filter="url(#rgS)"/>
+    <rect x="18" y="112" width="190" height="24" rx="12" fill="url(#rgA)"/>
+    <g stroke="#000" stroke-opacity=".45" stroke-width="2"><path d="M60 114v20M100 114v20M140 114v20"/></g>
+    <rect x="196" y="100" width="40" height="48" rx="7" fill="#2a2d32"/>
+    <rect x="198" y="168" width="30" height="50" rx="6" fill="url(#rgK)"/>
+    <g stroke="#111" stroke-width="2"><path d="M198 178h30M198 188h30M198 198h30M198 208h30"/></g>
+    <rect x="226" y="34" width="476" height="204" rx="42" fill="url(#rgB)"/>
+    <rect x="226" y="34" width="476" height="204" rx="42" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>
+    <rect x="340" y="236" width="130" height="12" rx="6" fill="#1f2125"/>
+    <circle cx="256" cy="66" r="6" fill="#3ee07c"/><circle cx="256" cy="66" r="14" fill="#3ee07c" opacity=".18"/>
+    <rect x="250" y="84" width="236" height="94" rx="14" fill="#0b0c0d"/>
+    <ellipse cx="368" cy="131" rx="150" ry="70" fill="url(#rgG)"/>
+    <rect x="258" y="92" width="220" height="78" rx="9" fill="url(#rgL)"/>
+    <g fill="#3b2a10" font-family="'Share Tech Mono',ui-monospace,monospace">
+      <text x="268" y="110" font-size="13">VHF  FM  CT</text>
+      <g transform="translate(436 99)"><rect x="0" y="8" width="4" height="5"/><rect x="6" y="5" width="4" height="8"/><rect x="12" y="2" width="4" height="11"/><rect x="18" y="-1" width="4" height="14"/></g>
+      <text x="468" y="158" font-size="44" text-anchor="end">146.520</text>
+    </g>
+    <g stroke="#0a0b0c" stroke-width="5" stroke-linecap="round"><path d="M262 196h214M262 210h214M262 224h170"/></g>
+    <g fill="url(#rgK)">
+      <rect x="512" y="62" width="40" height="30" rx="8"/><rect x="560" y="62" width="40" height="30" rx="8"/><rect x="608" y="62" width="40" height="30" rx="8"/><rect x="656" y="62" width="26" height="30" rx="8" fill="#d4581f"/>
+      <rect x="512" y="100" width="40" height="30" rx="8"/><rect x="560" y="100" width="40" height="30" rx="8"/><rect x="608" y="100" width="40" height="30" rx="8"/><rect x="656" y="100" width="26" height="30" rx="8" fill="#2f63d6"/>
+      <rect x="512" y="138" width="40" height="30" rx="8"/><rect x="560" y="138" width="40" height="30" rx="8"/><rect x="608" y="138" width="40" height="30" rx="8"/><rect x="656" y="138" width="26" height="30" rx="8"/>
+      <rect x="512" y="176" width="40" height="30" rx="8"/><rect x="560" y="176" width="40" height="30" rx="8"/><rect x="608" y="176" width="40" height="30" rx="8"/><rect x="656" y="176" width="26" height="30" rx="8"/>
+    </g>
+    <g fill="#d9dde3" font-family="Overpass,system-ui,sans-serif" font-weight="800" font-size="14" text-anchor="middle">
+      <text x="532" y="82">1</text><text x="580" y="82">2</text><text x="628" y="82">3</text>
+      <text x="532" y="120">4</text><text x="580" y="120">5</text><text x="628" y="120">6</text>
+      <text x="532" y="158">7</text><text x="580" y="158">8</text><text x="628" y="158">9</text>
+      <text x="532" y="196">*</text><text x="580" y="196">0</text><text x="628" y="196">#</text>
+    </g>
+  </svg>
+</header>
+<div class="dash">
+  <nav class="rail" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-v="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg><span>Current lesson</span></button>
+    <button class="tab" role="tab" data-v="lessons" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10M12 17v4M7 9h6M7 12h10"/></svg><span>Lessons</span></button>
+    <button class="tab" role="tab" data-v="radio" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="15" rx="2.5"/><path d="M9 7V2M10 11h4M10 15h.01M12 15h.01M14 15h.01M10 18h.01M12 18h.01M14 18h.01"/></svg><span>Practice radio</span></button>
+    <button class="tab" role="tab" data-v="cards" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="14" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/><path d="M11 12.5a2 2 0 1 1 2.5 1.9V15M13.5 17.5h.01"/></svg><span>Question bank</span></button>
+    <button class="tab" role="tab" data-v="pod" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>Podcast</span></button>
+  </nav>
+  <div class="dmain">
+  <div class="sbar"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b id="vName">Current lesson</b><span id="sProg"></span><span class="clk"><b id="clkT"></b><span id="clkD"></span></span></div>
+  <div class="score" aria-live="polite">
+    <div class="stat"><b id="sc">0 / 0</b><span>This round</span></div>
+    <div class="stat"><b id="st">0</b><span>Streak</span></div>
+    <div class="stat"><b id="ms">0 / 409</b><span>Mastered</span><div class="mbar"><i id="mb"></i></div></div>
+  </div>
+  <section id="vHome" hidden><div class="tiles" id="home"></div></section>
   <section id="vLessons" hidden>
   <div class="lprog"><div><b id="lpTxt">0 of 35 concepts complete</b><div class="mbar"><i id="lpBar"></i></div></div><select id="lsel" aria-label="Choose a lesson"></select></div>
   <div class="lgrid">
@@ -350,24 +544,33 @@ body:not([data-view=cards]) .score{display:none}
   </div>
 </section>
 <section id="vPod" hidden>
-  <div class="pod">
-    <div class="podart" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M70 70a42 42 0 0 1 60 0"/><path d="M52 52a68 68 0 0 1 96 0" opacity=".6"/><path d="M34 34a94 94 0 0 1 132 0" opacity=".3"/></g><rect x="84" y="86" width="32" height="56" rx="16" fill="currentColor"/><path d="M70 122a30 30 0 0 0 60 0M100 152v22M80 174h40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div>
+  <div class="pgrid">
     <div>
-      <h2 style="margin-top:0">Podcast</h2>
-      <p class="sub" id="podLead">An audio companion to the lessons. Listen on a walk or a drive, then take the matching lesson quiz.</p>
+      <div class="player">
+        <h3>Master the Ham Radio Technician Exam</h3>
+        <p class="meta">Podcast episode · 24 min · the matching lesson shows as each topic comes up</p>
+        <div class="seek" id="pSeek" tabindex="0" role="slider" aria-label="Seek in the episode"><div class="tr"></div><div id="pTicks"></div><div class="fl" id="pFill"></div><div class="th" id="pThumb"></div></div>
+        <div class="pctl"><button class="pbtn big" id="pPlay" aria-label="Play">▶</button><button class="pbtn" id="pBack" aria-label="Back 15 seconds">−15</button><button class="pbtn" id="pFwd" aria-label="Forward 15 seconds">+15</button><button class="pbtn" id="pRate" aria-label="Playback speed">1×</button><span class="ptime" id="pTime">0:00</span></div>
+        <button class="pbtn" id="resume" hidden style="margin-top:12px"></button>
+        <p id="podErr" hidden style="margin:10px 0 0;font-size:14px"></p>
+        <ol class="chaps" id="chaps" aria-label="Chapters"></ol>
+      </div>
       <div id="podBox"></div>
-      <form id="podForm" class="podform">
-        <label for="podUrl">Have the link? Paste it here to keep it on this device.</label>
-        <div><input id="podUrl" type="url" placeholder="https://…" inputmode="url"><button class="btn" type="submit">Save link</button></div>
-      </form>
-      <h3 class="podh">How to use it</h3>
-      <ol class="podsteps"><li>Listen to an episode or section.</li><li>Open the matching lesson and read its slides.</li><li>Pass the concept quizzes, then drill that topic in the question bank.</li></ol>
+    </div>
+    <div>
+      <div class="follow-head"><b id="fTitle"></b><span class="live" id="liveTag"></span></div>
+      <div class="lact" style="margin:0 0 12px"><button class="btn" id="fPrev">‹ Previous</button><button class="btn primary" id="fSnap">Snap to topic</button><button class="btn" id="fNext">Next ›</button></div>
+      <div id="fCard"></div>
+      <div class="tscript" id="tscript"></div>
     </div>
   </div>
 </section>
 
 
+  </div>
 </div>
+</div>
+<div class="mini" id="mini" hidden><div class="mbar2" id="mProg"></div><button class="pbtn" id="mPlay" aria-label="Play">▶</button><div class="mt"><b id="mTitle">Podcast</b><span id="mTime">0:00</span></div><button class="snap" id="snapBtn">Snap to topic</button><label class="autof"><input type="checkbox" id="autoF" checked><span>Auto-follow</span></label></div>
 <div class="lb" id="lb" hidden><button class="btn x" id="lbx">Close</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure></div>
 
 <script>
@@ -534,14 +737,18 @@ else fetch('data.json').then(r=>r.json()).then(start).catch(()=>{$('card').inner
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- view switching ---------- */
+const V={home:'vHome',lessons:'vLessons',radio:'vRadio',cards:'vCards',pod:'vPod'},VN={home:'Current lesson',lessons:'Lessons',radio:'Practice radio',cards:'Question bank',pod:'Podcast'};
 function setView(v){
   document.body.dataset.view=v;
-  const V={lessons:'vLessons',radio:'vRadio',cards:'vCards',pod:'vPod'};Object.keys(V).forEach(x=>$(V[x]).hidden=x!==v);
+  Object.keys(V).forEach(x=>$(V[x]).hidden=x!==v);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+  const ks=Object.keys(V);document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',ks[k]===v));$('vName').textContent=VN[v];
+  document.dispatchEvent(new CustomEvent('hamview',{detail:v}));
 }
-const HASH={lessons:'lessons',radio:'radio',cards:'questions',pod:'podcast'};
+const HASH={home:'home',lessons:'lessons',radio:'radio',cards:'questions',pod:'podcast'};
+const tick=()=>{const d=new Date();try{$('clkT').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('clkD').textContent=d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}catch(e){}};tick();setInterval(tick,15000);
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{setView(t.dataset.v);try{history.replaceState(null,'','#'+HASH[t.dataset.v])}catch(e){}});
-const fromHash=()=>{const k=Object.keys(HASH).find(x=>'#'+HASH[x]===location.hash);setView(k||'lessons')};
+const fromHash=()=>{const k=Object.keys(HASH).find(x=>'#'+HASH[x]===location.hash);setView(k||'home')};
 window.addEventListener('hashchange',fromHash);fromHash();
 
 /* ---------- radio model (frequencies in kHz) ---------- */
@@ -869,22 +1076,24 @@ const TOTAL=LESSONS.reduce((a,l)=>a+l.concepts.length,0);
 let st={done:{},li:0,ci:0};
 try{const s=JSON.parse(localStorage.getItem('ham-lessons-v1')||'null');if(s&&s.done)st=s}catch(e){}
 const save=()=>{try{localStorage.setItem('ham-lessons-v1',JSON.stringify(st))}catch(e){}};
-let H=null,phase='slide',quiz=null;
+let H=null,phase='slide',quiz=null,suppId=null;
 function shuffled(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function nav(){
   const n=Object.keys(st.done).length;$('lpTxt').textContent=`${n} of ${TOTAL} concepts complete`;$('lpBar').style.width=(100*n/TOTAL)+'%';
-  $('lnav').innerHTML=LESSONS.map((l,k)=>{const d=l.concepts.filter(c=>st.done[c.g]).length;return`<button class="lbtn" data-k="${k}" aria-current="${k===st.li}"><span class="num${d===l.concepts.length?' full':''}">${d===l.concepts.length?'✓':l.n}</span><span class="t">${esc(l.title)}</span><span class="c">${d}/${l.concepts.length}</span></button>`}).join('');
-  $('lnav').querySelectorAll('.lbtn').forEach(b=>b.onclick=()=>go(+b.dataset.k,0));
-  $('lsel').innerHTML=LESSONS.map((l,k)=>`<option value="${k}"${k===st.li?' selected':''}>Lesson ${l.n}: ${esc(l.title)} (${l.concepts.filter(c=>st.done[c.g]).length}/${l.concepts.length})</option>`).join('');
+  if($('sProg'))$('sProg').textContent=`${n}/${TOTAL} concepts`;
+  $('lnav').innerHTML=LESSONS.map((l,k)=>{const d=l.concepts.filter(c=>st.done[c.g]).length;return`<button class="lbtn" data-k="${k}" aria-current="${!suppId&&k===st.li}"><span class="num${d===l.concepts.length?' full':''}">${d===l.concepts.length?'✓':l.n}</span><span class="t">${esc(l.title)}</span><span class="c">${d}/${l.concepts.length}</span></button>`}).join('')+`<button class="lbtn" data-x="1" aria-current="${!!suppId}"><span class="num">♪</span><span class="t">Podcast extras</span><span class="c">${Object.keys(SUPP).length}</span></button>`;
+  $('lnav').querySelectorAll('.lbtn').forEach(b=>b.onclick=()=>b.dataset.x?showSupp(suppId||'intro'):go(+b.dataset.k,0));
+  $('lsel').innerHTML=LESSONS.map((l,k)=>`<option value="${k}"${!suppId&&k===st.li?' selected':''}>Lesson ${l.n}: ${esc(l.title)} (${l.concepts.filter(c=>st.done[c.g]).length}/${l.concepts.length})</option>`).join('')+`<option value="x"${suppId?' selected':''}>Podcast extras (follow-along pages)</option>`;
 }
-$('lsel').onchange=e=>go(+e.target.value,0);
-function go(li,ci){st.li=li;st.ci=ci;phase='slide';quiz=null;save();nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
+$('lsel').onchange=e=>e.target.value==='x'?showSupp(suppId||'intro'):go(+e.target.value,0);
+function go(li,ci){suppId=null;st.li=li;st.ci=ci;phase='slide';quiz=null;save();nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
 function figHTML(c){
   if(c.slide)return`<button class="lfig" data-s="${c.slide}"><img src="${H.slideSrc(c.slide)}" alt="${esc(H.SLIDES[c.slide-1][0])}"><small>Your slide: ${esc(H.SLIDES[c.slide-1][0])}. Tap to enlarge.</small></button>`;
   if(c.fig)return`<div class="lfig" style="cursor:default">${H.FIG[c.fig]}</div>`;
   return'';
 }
 function render(){
+  if(suppId){renderSupp();return}
   const l=LESSONS[st.li],c=l.concepts[st.ci],m=$('lmain');
   const head=`<div class="lhead"><h2>Lesson ${l.n}: ${esc(l.title)}</h2><p>${esc(l.why)} Pool section ${l.sub}.</p></div>
   <div class="steps">${l.concepts.map((x,k)=>`<button class="stp${k===st.ci?' on':''}${st.done[x.g]?' ok':''}" data-k="${k}">${k+1}. ${esc(x.title.split(/,| and /)[0])}</button>`).join('')}</div>`;
@@ -917,16 +1126,167 @@ function render(){
   if($('nextC'))$('nextC').onclick=()=>{if(st.ci+1<l.concepts.length)go(st.li,st.ci+1);else if(st.li+1<LESSONS.length)go(st.li+1,0);else{phase='slide';render()}};
 }
 /* podcast */
+const POD={"dur": 1492.6, "chapters": [{"t": 0, "title": "Why amateur radio feels like magic", "s": "intro"}, {"t": 101, "title": "Current and the resistor", "g": "T6A"}, {"t": 168, "title": "Capacitors and inductors", "g": "T5C"}, {"t": 277, "title": "Filters and transformers", "s": "filters"}, {"t": 324, "title": "Diodes and LEDs", "g": "T6B"}, {"t": 362, "title": "Transistors: BJT and FET", "s": "transistor"}, {"t": 445, "title": "Inside the receiver", "s": "rxchain"}, {"t": 502, "title": "Mixer, oscillator and IF", "s": "mixer"}, {"t": 578, "title": "Squelch and RIT", "g": "T4B"}, {"t": 637, "title": "Using a multimeter", "g": "T7D"}, {"t": 682, "title": "Testing with a dummy load", "s": "dummy"}, {"t": 719, "title": "Modulation and bandwidth", "g": "T8A"}, {"t": 846, "title": "DMR, color codes and talkgroups", "s": "dmr"}, {"t": 892, "title": "FT8 and weak-signal digital modes", "g": "T8D"}, {"t": 940, "title": "APRS and Winlink", "s": "aprs"}, {"t": 971, "title": "Antennas: dipole, vertical, Yagi", "g": "T9A"}, {"t": 1060, "title": "Coax: loss and water", "g": "T9B"}, {"t": 1094, "title": "SWR and the 50-ohm match", "s": "swr"}, {"t": 1208, "title": "Electrical and battery safety", "g": "T0A"}, {"t": 1240, "title": "Tower safety and grounding", "g": "T0B"}, {"t": 1273, "title": "RF exposure", "g": "T0C"}, {"t": 1393, "title": "Wrap-up: numbers to know", "s": "wrap"}], "segs": [{"t": 0.0, "x": "I mean, imagine just holding like a simple piece of wire, a basic battery, and maybe a few tiny pieces of silicon, right? And you're using them to physically manipulate the Earth's electromagnetic field. It really is wild when you sit down and think about it. It is. You're just bouncing your voice off the upper atmosphere. There's no internet."}, {"t": 20.5, "x": "No cell towers. Just you commanding the literal forces of physics to talk to someone on a totally different continent. It sounds completely like science fiction, but well, that is the actual reality of amateur radio. Yeah, it completely flips the script on how we interact with the world today."}, {"t": 37.6, "x": "I mean, we are just so used to tapping a glass screen and letting some billion dollar corporate infrastructure handle all the heavy lifting for us. - Why, absolutely, we just take it completely for granted. - Exactly. But stepping into this hobby, you know, it means you become the architect of your own communications. You are taking--"}, {"t": 54.2, "x": "absolute control of the technology rather than letting the technology control you. And for you listening right now, well that is exactly the journey you are on. You're gearing up for something incredibly cool which is becoming a technician level ham radio operator. It's a huge step. It really is. So our mission today for this deep dive is to give you the ultimate edge."}, {"t": 73.9, "x": "We have a great stack of sources perfectly tailored for this, specifically modules five, six, and seven from a really comprehensive ham radio guide. Right. Along with the structured flashcard test prep materials for the 2026 to 2030 question pools."}, {"t": 87.9, "x": "Exactly. So we are going to decode the core concepts of the exam, reveal how a radio actually breathes from the inside out, and show you how to properly prepare for the test without just, you know, drowning in information overload."}, {"t": 101.1, "x": "Okay, let's unpack this. Before you can master the airwaves, you really need to understand the micro world. Yeah, those tiny building blocks living inside the radio itself. Right. Because everything begins with the flow of electricity, right? The current moving across the circuit board."}, {"t": 117.0, "x": "To make sense of the components, we really have to look at how they manipulate that flow. So where do we start with that? Well, the most fundamental player you will encounter is the resistor. And just as the name implies, it opposes or resists the flow of electrical current. And we measure that resistance in ohms."}, {"t": 132.6, "x": "Right, and rather than the old plumbing metaphor everyone always uses, I kind of like to picture the circuit board as a really busy city grid. Oh, I like that. Yeah. So the current is the flow of traffic. A resistor is essentially a speed bump. It intentionally forces the traffic to slow down so things don't just crash."}, {"t": 151.3, "x": "And the sources mention a potentiometer, right, which is a variable resistor. Yeah, very common component. So in our city, that's like an adjustable toll booth. You can open more lanes or close them down to dial the traffic flow exactly where you want it. And on the front of your radio, that toll booth is just your volume knob."}, {"t": 168.1, "x": "That is a highly accurate way to visualize it, honestly. And alongside those speed bumps, you have two components that actually store energy, but they do it in completely opposing ways. Which are the capacitors and inductors, right? Exactly. A capacitor stores energy in an electric field. We measure its capacity in farads. So in our city grid analogy, the capacitor is like a massive parking garage."}, {"t": 190.8, "x": "OK, so cars can flood in and fill it up and then empty back out. Right. And because of this, a capacitor acts like a solid wall to a steady continuous line of traffic, which is what we call direct current or DC. Because the garage just fills up and then nobody else can get in. Exactly. So. But it easily absorbs and releases rapid, alternating bursts of traffic, which is alternating current or AC."}, {"t": 214.4, "x": "Ok, wait, I get how a capacitor blocks a steady DC current. But an inductor is literally just a continuous coil of open wire. Why wouldn't AC just zip right through it? What is actually stopping it? That would be the invisible force of magnetism."}, {"t": 230.8, "x": "An inductor stores energy in a magnetic field and that is measured in henrys. Oh, okay. Yeah. So when current first flows through that coiled wire, it actually has to expend energy to build a magnetic field around itself."}, {"t": 243.7, "x": "So it's actively doing work. Yes. And if the current suddenly reverses direction, which is literally what AC does constantly, that magnetic field collapses and pushes back against the new current. It actively fights rapid changes. Oh, okay."}, {"t": 257.8, "x": "So an inductor easily lets a steady, unchanging DC traffic flow zip right through, but it strongly opposes the chaotic, high frequency back and forth of AC. That makes total sense. The magnetic field is essentially acting as a shock absorber. So if I'm designing a circuit and I need to filter out certain frequencies,"}, {"t": 277.8, "x": "I am going to pair capacitors and inductors together to create a trap, right? Since they react totally opposite to each other. Exactly. They are the ultimate gatekeepers of frequency. And bringing two inductors near each other unlocks another really fascinating behavior. Oh, mutual inductance. Yes. If you place two separate coils side by side, you create a transformer. Even though the two wires never physically touch."}, {"t": 301.8, "x": "the pulsing magnetic field of the first coil washes over the second coil. And that invisible field physically pushes the electrons in the second wire into motion. Exactly. This phenomenon allows you to step AC voltage up or down depending entirely on the ratio of wire wraps between the two coils. Moving from the passive landscape to the active components, the sources highlight"}, {"t": 324.0, "x": "the diode. This is like a strict one way street for our city traffic. Right. It only allows electricity to flow from its anode to its cathode. And there is a term here that always trips people up, which is forward biased. To me, I mean, that just means the traffic light is green. You know, the voltage is pushing in the correct, allowed direction."}, {"t": 341.8, "x": "That is actually the perfect translation of the jargon. When a diode is forward biased, current flows. Simple as that. Yeah, and this one-way behavior is crucial in power supplies to convert oscillating AC into flat DC. And as a bonus detail for the exam, a light-emitting diode, an LED, is simply a diode construct"}, {"t": 362.6, "x": "from specific semiconductor materials that release photons when forward biased. What's fascinating here is how layering these basic semiconductor materials gives us the undisputed king of electronics, which is the transistor."}, {"t": 376.7, "x": "and the sources mention bipolar junction transistors BJTs and field effect transistors FETs. Yeah, and while the internal physics differ between a BJT and an FET, the core function remains exactly the same."}, {"t": 389.5, "x": "Which is amplification, right? Yes. A transistor allows a tiny electrical signal to control a massive electrical current. It acts as an amplifier or as a lightning-fast electronic switch. Okay, got it. For the technician exam, you must know the three specific terminals of an FET, which are the gate, the drain, and the source. I always imagine a literal gate at a massive hydroelectric dam."}, {"t": 411.9, "x": "It takes very little energy for a human operator to turn the crank and open the gate. Right, a tiny input. But doing so releases a crushing, unstoppable flow of water from the reservoir. So the small voltage applied to the gate of the transistor controls the heavy flow of electrons moving from the source to the drain."}, {"t": 428.9, "x": "Exactly. A tiny electrical whisper at the gate results in a deafening shout at the drain. And that amplification is literally the heart of modern radio. We have these microscopic city blocks of traffic control, but we have to understand how they link together to actually pull a whisper out of the sky."}, {"t": 445.3, "x": "Let's trace that journey then. So a radio wave traveling from hundreds of miles away finally strikes your antenna and travels down the wire into your transceiver. The very first stage it encounters is the RF amplifier. Right, because that incoming signal is..."}, {"t": 459.9, "x": "vanishingly weak. I mean, it is measured in millionths of a volt. That is tiny. Yeah. So the RF amplifier uses our transistors to boost that fragile radio frequency signal just enough so the internal circuitry can work with it without losing the information and all the background static."}, {"t": 476.0, "x": "But at this stage, the signal is still at its original super-high frequency, right? Processing wildly different high frequencies is incredibly unstable for delicate circuits. So why not just build a radio that can tune its filters to every single frequency?"}, {"t": 489.6, "x": "Because engineering highly precise filters that can dynamically shift across millions of different frequencies is nearly impossible. And probably terribly expensive. Extremely. So engineers use a brilliant shortcut."}, {"t": 502.3, "x": "which is the mixer and the local oscillator. OK, how does that work? The mixer takes the incoming variable RF signal and mathematically combines it with a steady internal signal generated by the local oscillator. Oh, so they blend them? Right. The result of mixing those two frequencies is a completely new stable lower frequency called the intermediate frequency, or IF."}, {"t": 524.4, "x": "It's like a library where books are written in thousands of different languages. Instead of teaching the librarian every language on Earth, you just run every single incoming book through a universal translator to turn it into English. That is a highly elegant solution, yeah. The rest of the radio only has to know how to process that one language, which is the fixed IF frequency."}, {"t": 545.0, "x": "Exactly. And once the signal is living at that stable IF stage, it passes through the IF filter to surgically carve away adjacent noise. Leaving only the specific transmission you actually want. Right. Then it hits the demodulator, sometimes called the detector. This stage strips away the radio frequency carrier wave entirely."}, {"t": 564.2, "x": "So just leave behind the actual cargo like the human voice or the digital data. Yes. And finally, that raw audio signal hits the audio amplifier, which gives it enough raw power to physically vibrate the cone of your speaker."}, {"t": 578.2, "x": "So as the operator commanding this whole gauntlet, the sources point out two really vital user controls. Squelch is the first one. Oh, yes. Squelch is essential. Because if you leave a radio open, you just hear the chaotic background radiation of the universe as this harsh white static."}, {"t": 593.0, "x": "So, squelch sets a voltage threshold. If an incoming signal isn't strong enough to break that threshold, the speaker stays entirely muted, preserving your sanity. Definitely. And the second control is RIT, or receiver incremental tuning. What does that do exactly? Well, imagine you are in a conversation and the other person's voice suddenly sounds..."}, {"t": 613.7, "x": "slightly distorted or high pitched because their radio drifted off frequency. Oh, that happens a lot on the air. Right. If you turn your main tuning dial to fix their voice, you also shift your transmit frequency, which ruins the connection. Because now you're off their frequency. Exactly."}, {"t": 629.1, "x": "RIT allows you to shift your receive frequency by a tiny fraction independently, fixing their voice while keeping your transmission locked dead on target. That is super useful. Setting up a station to do all this requires some testing though, and the materials highlight the multimeter."}, {"t": 645.3, "x": "Yes. And the critical rules here are all about internal resistance. Right. You always measure voltage in parallel across a component because a voltmeter has massive internal resistance. It watches the traffic without blocking the road. Perfect analogy."}, {"t": 659.7, "x": "But you measure current in series, literally breaking the circuit to insert the meter because an ammeter has virtually zero internal resistance. And you must never measure resistance on a live powered circuit, right? Never. The multimeter injects its own tiny voltage from an internal battery to measure resistance. Pushing external wall power into the meter while it does that will instantly vaporize its internal fuse."}, {"t": 682.4, "x": "Okay, wait, if I'm testing my transmitter to see if it works and I key up the microphone, aren't I just blasting my test signals out to the whole world and disrupting actual conversations? Yes. Connecting to a live antenna for arbitrary testing is a major violation of amateur radio etiquette. So how do you test it then?"}, {"t": 699.5, "x": "This is why the dummy load was invented. It is a massive, non-radiating 50 ohm resistor bathed in a heat sink. Ah, so you screw it onto your radio's output instead of an antenna. Exactly. It tricks the transmitter into thinking it is connected to a perfect antenna, absorbing all the outgoing RF power and safely converting it into heat."}, {"t": 719.1, "x": "So, we've built this amazing hardware that can push a signal out and we've tested it safely, but here's the problem. I mean, if we just blast a raw wave of energy into the sky, it's completely useless. It's just a hum. Right. There is no actual information."}, {"t": 732.7, "x": "To actually communicate, we have to sculpt that way. We have to give it a language. And that's where modulation modes come in. And the absolute defining metric of any modulation mode is its bandwidth, which is how much physical space your signal consumes on the radio spectrum."}, {"t": 747.8, "x": "Okay, so looking at the analog modes, CW, or Morse code, is the ultimate minimalist. It occupies a microscopic 150 Hz of space. It is fiercely efficient because it transmits no voice data. It simply switches the raw carrier wave on and off."}, {"t": 764.4, "x": "Stepping up in size, we get single sideband, or SSB. This takes a voice signal and heavily compresses it down to about 2.4 to 3 kilohertz wide. Which is the absolute standard for bouncing signals across the globe on the high frequency or HF bands."}, {"t": 780.1, "x": "because it focuses all the transmitter's power into a very tight space. Right. And the exam requires you to know a historical convention for SSB. Operators use upper sideband USB on the 10 meter band and all VHF and UHF frequencies. OK, that's good to know."}, {"t": 797.2, "x": "Conversely, lower sideband LSB is the standard for the 40 meter and 80 meter bands. Finally, we reach frequency modulation FM. Which provides brilliant broadcast quality audio, but the penalty is size, right? It eats up 10 to 15 kilohertz of bandwidth. Exactly. Which is why you only use FM for local repeater traffic, never for long distance skywave communication."}, {"t": 821.7, "x": "But I mean, my favorite quirk of FM is the capture effect. Oh, it's fascinating. Yeah. With most modes, if two people talk at once, you hear a garbled mix of both voices. With FM, the receiver completely abandons the weaker signal and strictly locks on to the stronger one. It is an absolute winner takes all scenario. It really is. But you know, the landscape shifts dramatically when we look at the 2026 to 2030 focus on."}, {"t": 846.5, "x": "digital modes. Right. Like DMR. Yeah. DMR or digital mobile radio allows multiple operators to share a single frequency simultaneously using TDMA, time division multiple access. The mechanics of TDMA are just wild to me. The radio literally slices a single frequency into two alternating time slots. It's incredibly fast. Yeah."}, {"t": 868.0, "x": "Your radio transmits for 30 milliseconds, then shuts off for 30 milliseconds to let someone else's radio transmit back and forth continuously. It happens so fast the human brain perceives it as a continuous uninterrupted conversation. And to manage that traffic, DMR uses color codes, which act as a digital lock to reject interference from nearby systems. And it uses talk groups too, right? Yes. A talk group routes your audio like a..."}, {"t": 892.0, "x": "digital switchboard. If you transmit to the worldwide talk group, servers instantly route your voice to repeaters across the entire globe. But the digital modes that completely blow my mind are FT8 and JS8Call. These are weak signal modes used on the HF bands. Very weak. I mean, the signals are often so weak they are buried underneath the ambient background noise of the universe. You can't even hear them with your human ear."}, {"t": 916.1, "x": "And they achieved this by strictly limiting the bandwidth and requiring absolute precision. How precise are we talking? Well, the computer running the software must be synchronized to UTC time down to the fraction of a second. Wow, that's strict. Because both computers know exactly when a transmission will start and end, the software can mathematically integrate the static over a 15 second window to extract the hidden data."}, {"t": 940.6, "x": "So what does this all mean? It means bandwidth efficiency dictates everything. I mean, you have an entire toolkit. Use APRS powered by the AX.25 packet protocol to automatically transmit your GPS coordinates to a global map."}, {"t": 957.5, "x": "Right. You use Winlink to send complex emails with attachments over radio waves when the entire internet goes dark. But none of that brilliant software matters without the final physical link. You know, getting the energy from the radio into the atmosphere."}, {"t": 971.0, "x": "The antennas in the coaxial cable feed lines are where theory meets the physical world. Right, the actual hardware outside. So the most fundamental antenna in the guide is the half wave dipole. It is..."}, {"t": 983.6, "x": "literally just a wire suspended in the air, cut to match the exact size of the radio wave. And there's a formula for that. Yeah, the formula you need to memorize is 468 divided by your frequency in megahertz. That gives you the total length in feet. Exactly."}, {"t": 998.1, "x": "And a dipole radiates its energy broadside to the wire, creating a figure-8 pattern. It naturally presents about 73 ohms of impedance at its center feed point. OK, but what about the quarter wave vertical? That's a great alternative. The formula shifts to 234 divided by the frequency in megahertz. But a vertical antenna is essentially cut in half, right? To function, it must have a ground plane."}, {"t": 1020.9, "x": "Yes, absolutely. Like either the metal roof of a car or radial wires spread across the dirt, basically to reflect the missing half of the antenna. The massive advantage is its omnidirectional pattern, pushing energy out equally in 360 degrees."}, {"t": 1035.2, "x": "But if you need to punch through noise to reach a specific target, you use a directional antenna like a Yagi or a quad. Like the ones you see on big towers. Right. These use parasitic metal elements to mechanically squeeze the omnidirectional sphere of energy into a focused beam. Also it concentrates it. Yes. This focusing is called gain."}, {"t": 1053.2, "x": "measured in dBi or dBd, effectively multiplying your radiated power in one direction while simultaneously blocking interference coming from behind. That's super smart. Connecting your radio on the desk to the antenna on the roof requires coaxial cable, like RG-58 or the thicker LMR-400. And there are two enemies here. The first is attenuation or signal loss."}, {"t": 1074.2, "x": "Meaning the longer your cable run and the higher the frequency you use the more your signal basically dies as heat in the cable, right? Exactly. The second enemy is water. Oh yeah, water is bad. If even a drop of moisture breaches the plastic jacket it changes the electrical properties of the cable causing a total sudden failure. Yikes."}, {"t": 1094.7, "x": "Which brings up something mysterious in the sources, SWR. What happens if the radio and antenna aren't perfectly matched? If we connect this to the bigger picture, the electrical properties of the entire system must align. Okay, how so?"}, {"t": 1108.8, "x": "The transmitter is engineered to expect a 50 ohm load. The coaxial cable is manufactured at 50 ohms. Ideally, your antenna is tuned to exactly 50 ohms. So everything gets 50 ohms across the board. Right."}, {"t": 1121.9, "x": "When all three perfectly match, 100% of your radio's power radiates smoothly into the sky. We call that a standing wave ratio, or SWR, of 1:1. But physics is rarely perfect."}, {"t": 1135.5, "x": "I mean, what happens if a storm bends my antenna and it suddenly presents 150 ohms of impedance? Then the laws of thermodynamics take over. The 50 ohm coax tries to force all that energy into a 150 ohm antenna and it hits a bottleneck. Uh oh. Yeah. The excess power physically reflects off the antenna, traveling backwards down the outside of the coax cable."}, {"t": 1158.5, "x": "So it's coming right back at you. Exactly. This returning wave collides with the outgoing wave creating high voltage standing waves that travel straight back into the delicate final transistors of your radio. It's like trying to shout into a megaphone that is blocked at the end."}, {"t": 1173.6, "x": "The sound waves violently bounce back into your throat. In the past, high SWR would just instantly smoke a radio. Oh, totally destroy it. But modern transceivers monitor this reflected power. If the SWR climbs above 2:1, the radio's computer automatically folds back, or aggressively reduces,"}, {"t": 1193.4, "x": "It's transmitted power. Yes, it sacrifices your signal strength to guarantee its own survival. It's a built-in survival mechanism for the radio. That is so cool. It is. But protecting the transistors is crucial, but preserving the human operator is non-negotiable. Oh, definitely."}, {"t": 1208.6, "x": "As we transition to the final hurdle before your exam, you really must understand the safety protocols. In the electrical domain, this means relying on fuses to break circuits before wires melt. Right, and when dealing with large 12-volt storage batteries, shorting the positive and negative terminals is just catastrophic. I mean, the instant current draw can melt wrenches or ignite the hydrogen gas that lead acid batteries naturally vent while charging."}, {"t": 1233.3, "x": "It's extremely dangerous. And with modern lithium battery tech, rapid unprotected charging triggers thermal runaway, which leads to violent fires. Yeah, don't mess with batteries. And moving outdoors to the antenna tower, you must ensure your structure can never touch overhead power lines, requiring a minimum of 10 feet of clearance if it were to collapse."}, {"t": 1253.5, "x": "And if you utilize a crank up tower, you never climb it unless the nested sections are mechanically locked into place. Steel cables can and do snap. That sounds terrifying. And for lightning protection, you must bond all your exterior ground rods together with heavy gauge wire and then tie that entire network directly into your home's main electrical service ground."}, {"t": 1273.9, "x": "You really want one massive unified path of least resistance directly to the earth. So a lightning strike doesn't hunt through your living room to find the ground. Yeah, that would be bad. We also have to address the energy you are intentionally generating. Radio frequency energy causes a lot of anxiety because people confuse it with the ionizing radiation of an X-ray machine or a nuclear reactor. Right. They hear radiation and panic. Exactly."}, {"t": 1297.5, "x": "But here's where it gets really interesting. Ionizing radiation has enough sheer energy to forcibly knock electrons out of their atomic orbits. That causes DNA mutation and cancer. Which is bad. Right. But the RF energy from your transceiver is entirely non-ionizing. The photons simply do not have the mass or energy to alter molecular structures."}, {"t": 1317.8, "x": "Its only biological mechanism is tissue heating, much like a microwave oven but at vastly lower levels. Which is exactly why you don't need to fear your equipment getting mutated by your hobby or anything like that. But you must respect the FCC's maximum permissible exposure limits, or MPE. But what do those limits factor in?"}, {"t": 1336.8, "x": "Well, they factor in your transmitter power, the gain of your antenna, your duty cycle, which is how long you transmit versus listen, and how close a human is to the radiating element. And the rules are not uniform, right? The exposure limits are strictly clamped down at the VHF frequencies, specifically around 50 MHz, which is the 6-meter band? That's correct, yes."}, {"t": 1356.0, "x": "The source says the human body is physically sized to become a highly efficient receiving antenna at 50 MHz. It's just like pushing a child on a playground swing. Oh, that's a good way to put it. Yeah. If you push out of rhythm, nothing happens. But if you push at the exact resonant frequency of the swing, maximum energy is transferred into the system. At 50 MHz, your internal organs are perfectly tuned to absorb the RF energy and heat up."}, {"t": 1381.0, "x": "So, the power limits must be severely restricted to protect you. Exactly. Understanding that resonance is really the key. You aren't just memorizing a number, you are visualizing how the electromagnetic field interacts with physical matter."}, {"t": 1393.4, "x": "So take a breath and look at the ground we have covered here today. We broke down the traffic cops of the micro world like the resistors, capacitors and transistors. We watched a microscopic signal get mixed, filtered and amplified through a transceiver. We covered a lot. We really did. We explored the bandwidths of human voice and the mathematical sorcery of weak signal digital modes."}, {"t": 1417.1, "x": "We pushed that energy up a coax cable, tuned our SWR to stop reflected power, and established the vital boundaries of electrical and RF safety. And the flash cards you are using for test prep will drill you on specific figures. You know, the 1:1 ideal SWR, the 50 megahertz maximum exposure limit, the formula for a dipole. Right, all those numbers."}, {"t": 1438.9, "x": "Rote memorization will get you through a flashcard session, but it is brittle. Memorizing the numbers while understanding the underlying physics we just discussed? I mean, that is the armor you need to walk into the exam room with total confidence."}, {"t": 1451.0, "x": "Yeah, you aren't just memorizing trivia for a piece of paper. You are learning how the machine breathes. I really want to leave you with this final thought as you hit the books. When you pass this exam and you press that push to talk button for the very first time, recognize the profound power in your hand. You aren't just operating a consumer gadget."}, {"t": 1473.2, "x": "you are tapping into an invisible global atmospheric infrastructure. You are reaching out into the invisible fabric of the universe, manipulating it with raw electricity and throwing your thoughts over the horizon. The magic isn't hidden in a black box anymore. You are the one making it happen. Good luck on the exam."}]};
+const SUPP={"intro": {"short": "Why ham radio", "title": "Why amateur radio feels like magic", "pts": ["Ham radio lets you talk across town or across the world with no internet or cell towers.", "HF signals bounce off the ionosphere to reach other continents (T3A11, T3C02).", "The Technician exam is 35 questions drawn from the 409-question 2026–2030 pool. You need 26 to pass.", "This episode walks from components, through the receiver, to modes, antennas and safety, the same path as the lessons."], "hook": "You become the infrastructure.", "slide": 1}, "filters": {"short": "Filters & transformers", "title": "Filters and transformers", "pts": ["A capacitor passes AC and blocks steady DC. An inductor passes DC and opposes changing current.", "Put an inductor and a capacitor together and you get a resonant (tuned) circuit that passes or traps one frequency (T6D08, T6D11).", "Two coils sharing a magnetic field make a transformer: mutual inductance, no wires touching.", "The ratio of turns steps AC voltage up or down, for example 120 V AC down to a lower voltage (T6D06)."], "hook": "L + C = tuned circuit. Two coils = transformer.", "slide": 3, "g": "T6D"}, "transistor": {"short": "Transistors", "title": "Transistors: BJT and FET", "pts": ["A small signal controls a much larger current, so a transistor can amplify or act as a fast electronic switch (T6B03, T6B10).", "Bipolar junction transistor (BJT) leads: emitter, base, collector (T6B12).", "Field-effect transistor (FET) leads: gate, drain, source (T6B05).", "Gain is output compared with input: voltage, current or power (T6B11)."], "hook": "The gate is the crank on the dam; the drain–source current is the water.", "slide": 5, "g": "T6B"}, "rxchain": {"short": "Receiver chain", "title": "Inside the receiver", "pts": ["Incoming signals are tiny, often millionths of a volt, so an RF amplifier boosts them first.", "Sensitivity is detecting weak signals; selectivity is separating close ones (T7A01, T7A04).", "The chain: RF amplifier → mixer and local oscillator → IF filter → detector (demodulator) → audio amplifier.", "The detector strips off the carrier, leaving the voice or data."], "hook": "Amplify, convert, filter, detect, listen.", "slide": 7, "g": "T7A"}, "mixer": {"short": "Mixer & IF", "title": "Mixer, oscillator and IF", "pts": ["A mixer combines two signals to move a signal to a new frequency (T7A03).", "The local oscillator is a steady signal made inside the radio (T7A05).", "Mixing them produces a fixed intermediate frequency (IF), so the filters only have to work at one frequency.", "The IF filter carves away neighboring signals before the detector."], "hook": "The mixer is the universal translator.", "slide": 8, "g": "T7A"}, "dummy": {"short": "Dummy load", "title": "Testing with a dummy load", "pts": ["A dummy load lets you test a transmitter without sending a signal over the air (T7C01).", "It is a 50-ohm non-inductive resistor on a heat sink (T7C03).", "It turns the transmitter’s RF power into heat.", "If you do test on the air, you must still identify your station (T1D12)."], "hook": "Test into the load, not into the sky.", "slide": 9, "g": "T7C"}, "dmr": {"short": "DMR", "title": "DMR, color codes and talkgroups", "pts": ["DMR time-multiplexes two digital voice signals on one 12.5 kHz repeater channel (TDMA, T8D07).", "A color code is an access code programmed into your radio for a specific repeater (T2B12).", "A talkgroup sorts traffic so you only hear the group you choose (T2B14). Join one by programming its ID (T2B07).", "These settings live in your radio’s code plug (T4B07)."], "hook": "Two time slots, one channel.", "slide": 11, "g": "T8D"}, "aprs": {"short": "APRS & Winlink", "title": "APRS and Winlink", "pts": ["APRS sends GPS position, weather data and short text messages (T8D03).", "It shows stations on a live map for real-time tactical communication (T8D05).", "APRS rides on AX.25 packet radio, which includes a header and a checksum for error detection (T8D08).", "Winlink relays email using addresses based on amateur call signs, even when the internet is down (T2C08)."], "hook": "APRS = where; Winlink = email.", "slide": 11, "g": "T8D"}, "swr": {"short": "SWR & matching", "title": "SWR and the 50-ohm match", "pts": ["Transmitter, coax and antenna are all designed around 50 ohms (T9B02).", "An SWR of 1:1 is a perfect match; any mismatch reflects power back toward the radio (T7C04, T7C06).", "Many solid-state radios cut power as SWR rises to protect the output transistors (T7C05). 2:1 is a rule of thumb, not an FCC limit.", "Erratic SWR usually means a loose connection (T9B09). An antenna tuner matches the system to the radio (T9B04)."], "hook": "Everything at 50 ohms = 1:1.", "slide": 13, "g": "T7C"}, "wrap": {"short": "Numbers to know", "title": "Wrap-up: numbers to know", "pts": ["Pass mark: 26 of 35. Licence term 10 years, 2-year grace period.", "SWR 1:1 is perfect. RF exposure limits are lowest around 30–300 MHz (50 MHz on the exam).", "Dipole ≈ 468 ÷ MHz feet. Quarter-wave vertical ≈ 234 ÷ MHz feet.", "CW ≈ 150 Hz, SSB ≈ 3 kHz, FM 10–15 kHz. ID every 10 minutes and at the end of a contact."], "hook": "Understand the physics, then the numbers stick."}};
+
 function pod(){
-  let u=PODCAST_URL;try{u=u||localStorage.getItem('ham-podcast')||''}catch(e){}
-  const ok=/^https:\/\//i.test(u);
-  $('podBox').innerHTML=ok?`<div class="podcard"><span class="dot" style="background:var(--good)"></span><div><a href="${esc(u)}" target="_blank" rel="noopener">Listen to the podcast on NotebookLM</a><br><span class="sub" style="margin:0;font-size:14px;overflow-wrap:anywhere">${esc(u)}</span></div></div>`:`<div class="podcard"><span class="dot"></span><div><b>Episode link coming soon.</b><br><span class="sub" style="margin:0;font-size:14px">The podcast will be linked here as soon as it is added.</span></div></div>`;
-  if(PODCAST_URL)$('podForm').hidden=true;
+  $('podBox').innerHTML=`<div class="podcard"><span class="dot" style="background:var(--good)"></span><div><a href="${esc(PODCAST_URL)}" target="_blank" rel="noopener">Open the episode on NotebookLM</a><br><span class="sub" style="margin:0;font-size:14px">Same episode, in Google's NotebookLM player.</span></div></div>`;
 }
-$('podForm').onsubmit=e=>{e.preventDefault();const v=$('podUrl').value.trim();if(!/^https:\/\//i.test(v)){$('podUrl').setCustomValidity('Paste a full link starting with https://');$('podUrl').reportValidity();return}$('podUrl').setCustomValidity('');try{localStorage.setItem('ham-podcast',v)}catch(e){}pod()};
-$('podUrl').oninput=()=>$('podUrl').setCustomValidity('');
 pod();
-function init(){H=window.HAM;nav();render()}
+/* ---------- podcast follow-along ---------- */
+const AU=new Audio();AU.preload='metadata';AU.src=window.HAM_AUDIO||'podcast.m4a';
+const CH=POD.chapters,SEG=POD.segs;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const DUR=()=>AU.duration&&isFinite(AU.duration)?AU.duration:POD.dur;
+const chAt=t=>{let k=0;CH.forEach((c,i)=>{if(t>=c.t)k=i});return k};
+let curCh=-1,viewCh=0,following=true,lastSeg=-1;
+function findConcept(g){for(let li=0;li<LESSONS.length;li++){const ci=LESSONS[li].concepts.findIndex(c=>c.g===g);if(ci>=0)return{li,ci,c:LESSONS[li].concepts[ci],l:LESSONS[li]}}return null}
+function refInfo(ch){
+  if(ch.g){const f=findConcept(ch.g);return{kick:`Lesson ${f.l.n} · ${f.l.title}`,title:f.c.title,pts:f.c.pts,hook:f.c.hook,slide:f.c.slide,fig:f.c.fig,f}}
+  const s=SUPP[ch.s];return{kick:'Podcast extra',title:s.title,pts:s.pts,hook:s.hook,slide:s.slide,supp:ch.s}
+}
+function cardHTML(info,compact){
+  const fig=info.slide?`<button class="lfig" data-s="${info.slide}"><img src="${H.slideSrc(info.slide)}" alt="${esc(H.SLIDES[info.slide-1][0])}"><small>Your slide: ${esc(H.SLIDES[info.slide-1][0])}. Tap to enlarge.</small></button>`:info.fig?`<div class="lfig" style="cursor:default">${H.FIG[info.fig]}</div>`:'';
+  return`<div class="lslide${fig&&!compact?'':' solo'}"><div><div class="kick${info.supp?' suppk':''}">${esc(info.kick)}</div><h3>${esc(info.title)}</h3><ol>${info.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${info.hook?`<div class="hook"><span>Remember</span>${esc(info.hook)}</div>`:''}</div>${fig?`<div>${fig}</div>`:''}</div>`;
+}
+function snapTo(k,switchTab){
+  const ch=CH[k];if(!ch)return;
+  if(switchTab&&document.body.dataset.view!=='lessons'){location.hash='lessons'}
+  if(ch.g){const f=findConcept(ch.g);suppId=null;st.li=f.li;st.ci=f.ci;phase='slide';quiz=null;save();nav();render()}
+  else{suppId=ch.s;nav();render()}
+  shownCh=k;$('snapBtn').classList.remove('pulse');
+  if(switchTab){const m=$('lmain');setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+}
+let shownCh=-1;
+function podUI(){
+  const t=AU.currentTime,d=DUR(),k=chAt(t);
+  $('pPlay').textContent=AU.paused?'▶':'❚❚';$('mPlay').textContent=AU.paused?'▶':'❚❚';
+  $('pPlay').setAttribute('aria-label',AU.paused?'Play':'Pause');$('mPlay').setAttribute('aria-label',AU.paused?'Play':'Pause');
+  $('pTime').textContent=`${fmt(t)} / ${fmt(d)}`;$('mTime').textContent=`${fmt(t)} / ${fmt(d)}`;
+  const pc=d?100*t/d:0;homeTick(t,d,k);$('pFill').style.width=pc+'%';$('pThumb').style.left=pc+'%';$('mProg').style.width=pc+'%';
+  if(k!==curCh){
+    curCh=k;$('mTitle').textContent=CH[k].title;
+    document.querySelectorAll('#chaps button').forEach((b,i)=>b.classList.toggle('on',i===k));
+    const on=$('chaps').querySelector('.on');if(on&&!AU.paused){const p=$('chaps');p.scrollTop=on.offsetTop-p.offsetTop-p.clientHeight/3}
+    if(following){viewCh=k;followCard()}
+    const v=document.body.dataset.view;
+    if($('autoF').checked&&v==='lessons'&&!AU.paused)snapTo(k,false);
+    else if(shownCh!==k)$('snapBtn').classList.add('pulse');
+  }
+  let si=0;SEG.forEach((s,i)=>{if(t>=s.t)si=i});
+  if(si!==lastSeg){lastSeg=si;const ls=$('tscript').querySelectorAll('.tl');ls.forEach((b,i)=>b.classList.toggle('on',i===si));const on=ls[si];if(on&&!AU.paused&&document.body.dataset.view==='pod'){const p=$('tscript');p.scrollTop=on.offsetTop-p.offsetTop-p.clientHeight/3}}
+}
+function followCard(){
+  const ch=CH[viewCh],info=refInfo(ch);
+  $('liveTag').className='live'+(following?'':' off');$('liveTag').textContent=following?'Following the podcast':'Browsing';
+  $('fTitle').textContent=`${fmt(ch.t)} · ${ch.title}`;
+  $('fCard').innerHTML=cardHTML(info,true)+`<div class="lact"><button class="btn primary" id="fOpen">${info.supp?'Open this page in Lessons':'Open this concept in Lessons'}</button>${info.f?`<button class="btn" id="fQuiz">Quiz me on it</button>`:''}</div>`;
+  $('fCard').querySelectorAll('.lfig[data-s]').forEach(b=>b.onclick=()=>H.openLB(+b.dataset.s));
+  $('fOpen').onclick=()=>snapTo(viewCh,true);
+  if($('fQuiz'))$('fQuiz').onclick=()=>{snapTo(viewCh,true);setTimeout(()=>{const b=$('startQ');if(b)b.click()},80)};
+}
+function seek(t){AU.currentTime=Math.max(0,Math.min(DUR()-0.5,t));following=true;podUI();viewCh=chAt(AU.currentTime);followCard()}
+function toggle(){if(AU.paused){AU.play().catch(()=>toast2('Tap play again to start the audio.'))}else AU.pause()}
+function toast2(t){const el=$('podErr');el.textContent=t;el.hidden=false}
+function podInit(){
+  const d=POD.dur;
+  $('pTicks').innerHTML=CH.map(c=>`<i class="tk" style="left:${100*c.t/d}%"></i>`).join('');
+  $('chaps').innerHTML=CH.map((c,i)=>`<li><button data-i="${i}"><span class="ts">${fmt(c.t)}</span><span>${esc(c.title)}<span class="tag">${c.g?esc('Lesson '+findConcept(c.g).l.n+' · '+c.g):'Podcast extra'}</span></span></button></li>`).join('');
+  $('chaps').querySelectorAll('button').forEach(b=>b.onclick=()=>{seek(CH[+b.dataset.i].t+0.1);if(AU.paused)toggle()});
+  $('tscript').innerHTML='<h4>Transcript</h4>'+SEG.map((s,i)=>`<button class="tl" data-i="${i}"><span>${fmt(s.t)}</span>${esc(s.x)}</button>`).join('')+'<p class="podnote">Machine transcript; small errors are possible.</p>';
+  $('tscript').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{seek(SEG[+b.dataset.i].t);if(AU.paused)toggle()});
+  ['pPlay','mPlay'].forEach(id=>$(id).onclick=toggle);
+  $('pBack').onclick=()=>seek(AU.currentTime-15);$('pFwd').onclick=()=>seek(AU.currentTime+15);
+  const rates=[1,1.25,1.5,1.75,0.75];let ri=0;$('pRate').onclick=()=>{ri=(ri+1)%rates.length;AU.playbackRate=rates[ri];$('pRate').textContent=rates[ri]+'×'};
+  const sk=$('pSeek');const at=e=>{const r=sk.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*DUR()};
+  let drag=false;sk.onpointerdown=e=>{drag=true;sk.setPointerCapture(e.pointerId);seek(at(e))};sk.onpointermove=e=>{if(drag)seek(at(e))};sk.onpointerup=()=>drag=false;
+  sk.onkeydown=e=>{if(e.key==='ArrowRight'){seek(AU.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){seek(AU.currentTime-5);e.preventDefault()}};
+  $('fPrev').onclick=()=>{following=false;viewCh=Math.max(0,viewCh-1);followCard()};
+  $('fNext').onclick=()=>{following=false;viewCh=Math.min(CH.length-1,viewCh+1);followCard()};
+  $('fSnap').onclick=()=>{following=true;viewCh=chAt(AU.currentTime);followCard()};
+  $('snapBtn').onclick=()=>{following=true;snapTo(chAt(AU.currentTime),true);viewCh=curCh;followCard()};
+  ['timeupdate','play','pause','loadedmetadata','seeked'].forEach(ev=>AU.addEventListener(ev,()=>{if(ev==='play'){document.body.classList.add('has-mini');$('mini').hidden=false}podUI()}));
+  AU.addEventListener('error',()=>toast2('The audio could not load here. Use the NotebookLM link below instead.'));
+  try{const t=+localStorage.getItem('ham-pod-t');if(t>5){AU.addEventListener('loadedmetadata',()=>{if(AU.currentTime<1)AU.currentTime=t},{once:true});$('resume').hidden=false;$('resume').textContent=`Resume at ${fmt(t)}`;$('resume').onclick=()=>{seek(t);toggle();$('resume').hidden=true}}}catch(e){}
+  setInterval(()=>{if(!AU.paused)try{localStorage.setItem('ham-pod-t',String(Math.floor(AU.currentTime)))}catch(e){}},5000);
+  document.addEventListener('keydown',e=>{if(document.body.dataset.view==='pod'&&e.key===' '&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+  viewCh=0;followCard();podUI();
+}
+
+function showSupp(id){suppId=id;nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
+function renderSupp(){
+  const ids=Object.keys(SUPP),s=SUPP[suppId],m=$('lmain');
+  const ch=CH.find(c=>c.s===suppId),rel=s.g?findConcept(s.g):null;
+  m.innerHTML=`<div class="lhead"><h2>Podcast extras</h2><p>Follow-along pages for podcast topics that go beyond a single lesson concept.</p></div>
+  <div class="steps">${ids.map(k=>`<button class="stp${k===suppId?' on':''}" data-k="${k}">${esc(SUPP[k].short||SUPP[k].title)}</button>`).join('')}</div>
+  ${cardHTML({kick:'Podcast extra'+(ch?' · at '+fmt(ch.t):''),title:s.title,pts:s.pts,hook:s.hook,slide:s.slide,supp:suppId},false)}
+  <div class="lact">${ch?`<button class="btn primary" id="sPlay">Play this part of the podcast</button>`:''}${rel?`<button class="btn" id="sRel">Related concept: ${esc(rel.c.title)}</button>`:''}</div>`;
+  m.querySelectorAll('.stp').forEach(b=>b.onclick=()=>showSupp(b.dataset.k));
+  m.querySelectorAll('.lfig[data-s]').forEach(b=>b.onclick=()=>H.openLB(+b.dataset.s));
+  if($('sPlay'))$('sPlay').onclick=()=>{seek(ch.t+0.1);if(AU.paused)toggle()};
+  if($('sRel'))$('sRel').onclick=()=>go(rel.li,rel.ci);
+}
+
+/* ---------- current lesson (home dashboard) ---------- */
+const IC={prev:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',next:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>'};
+const tagOf=c=>c.g?'Lesson '+findConcept(c.g).l.n+' · '+c.g:'Podcast extra';
+function masteredN(){try{const s=JSON.parse(localStorage.getItem('ham-tech-v1')||'null');if(s&&Array.isArray(s.mastered))return s.mastered.length}catch(e){}const m=/^(\d+)/.exec($('ms').textContent);return m?+m[1]:0}
+function gauge(v,max,lab,col,txt){const r=34,C=2*Math.PI*r,p=max?Math.min(1,v/max):0;return`<div class="gauge"><svg viewBox="0 0 84 84" role="img" aria-label="${esc(lab)}: ${esc(txt)}"><circle cx="42" cy="42" r="${r}" fill="none" stroke="#2e2e34" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" fill="#f2f2f4" font-size="${txt.length>5?14:17}" font-weight="800" font-family="Overpass,system-ui,sans-serif">${esc(txt)}</text></svg><span>${esc(lab)}</span></div>`}
+function toLessons(){location.hash='lessons';setTimeout(()=>{const d=document.querySelector('.dash');if(d.getBoundingClientRect().top<0)d.scrollIntoView({behavior:'smooth'})},40)}
+function renderHome(){
+  if(!H)return;
+  const l=LESSONS[st.li],c=l.concepts[st.ci],n=Object.keys(st.done).length,mq=masteredN(),QN=H.D.qs.length;
+  const lessonsDone=LESSONS.filter(L=>L.concepts.every(x=>st.done[x.g])).length;
+  const cur=st.li*100+st.ci,up=[];
+  LESSONS.forEach((L,li)=>L.concepts.forEach((C,ci)=>{const p=li*100+ci;if(!st.done[C.g]&&p!==cur)up.push({li,ci,L,C,p})}));
+  up.sort((a,b)=>((a.p<cur)-(b.p<cur))||a.p-b.p);
+  const k=chAt(AU.currentTime),ch=CH[k],t=AU.currentTime,d=DUR();
+  $('home').innerHTML=`
+  <div class="tile w2 ga">
+    <div class="tk">Current lesson · ${l.n} of ${LESSONS.length}</div>
+    <h3 class="ht">${esc(l.title)}</h3>
+    <p class="hs">Concept ${st.ci+1} of ${l.concepts.length}: <b>${esc(c.title)}</b>${st.done[c.g]?' <span class="okt">✓ complete</span>':''}</p>
+    <div class="cdots">${l.concepts.map((x,i)=>`<i class="${st.done[x.g]?'d':''}${i===st.ci?' c':''}" title="${esc(x.title)}"></i>`).join('')}</div>
+    <p class="hp">${esc(c.pts[0])}</p>
+    <div class="lact"><button class="btn primary" id="hCont">${n||st.ci||st.li?'Continue lesson':'Start lesson 1'}</button><button class="btn" id="hQuiz">Quiz me on this concept</button></div>
+  </div>
+  <div class="tile"><div class="tk">Progress</div><div class="gs">${gauge(n,TOTAL,'Concepts','#ff8a3d',n+'/'+TOTAL)}${gauge(lessonsDone,LESSONS.length,'Lessons done','#8f7bff',lessonsDone+'/'+LESSONS.length)}${gauge(mq,QN,'Questions mastered','#4fd18f',String(mq))}</div></div>
+  <div class="tile w2 gb podt">
+    <div class="part" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg></div>
+    <div>
+      <div class="tk" id="hState">Podcast · ${AU.paused?'Paused':'Now playing'}</div>
+      <b class="pt" id="hTitle" data-k="${k}">${esc(ch.title)}</b><span class="pg" id="hTag">${esc(tagOf(ch))}</span>
+      <div class="hbar"><i id="hFill" style="width:${d?100*t/d:0}%"></i></div>
+      <div class="pctl2"><button class="pbtn" id="hPrev" aria-label="Previous topic">${IC.prev}</button><button class="pbtn big" id="hPlay" aria-label="${AU.paused?'Play':'Pause'}">${AU.paused?'▶':'❚❚'}</button><button class="pbtn" id="hNext" aria-label="Next topic">${IC.next}</button><span class="ptime" id="hTime">${fmt(t)} / ${fmt(d)}</span><button class="snap" id="hSnap">Snap to topic</button></div>
+    </div>
+  </div>
+  <div class="tile"><div class="tk">Up next</div>${up.slice(0,3).map(u=>`<button class="nx" data-li="${u.li}" data-ci="${u.ci}"><span class="nn">${u.L.n}.${u.ci+1}</span><span><b>${esc(u.C.title)}</b><span class="g">Lesson ${u.L.n} · ${u.C.g}</span></span></button>`).join('')||'<p class="hp">All 35 concepts complete. Drill the question bank before exam day.</p>'}</div>
+  <div class="tile qt"><div class="tk">Question bank</div><b>Practice exam</b><p>35 questions, one per topic group, like the real test. You need 26 to pass.</p><button class="btn primary" id="hExam">Start a practice exam</button></div>
+  <div class="tile qt"><div class="tk">Practice radio</div><b>Make your first call</b><p>Call CQ on 146.520, work a repeater and check into a net on a simulated handheld.</p><button class="btn" id="hRadio">Open the radio</button></div>
+  <div class="tile qt"><div class="tk">Podcast extras</div><b>Follow-along pages</b><p>${Object.keys(SUPP).length} pages for podcast topics beyond the lessons, like the receiver chain and SWR.</p><button class="btn" id="hExtra">Browse extras</button></div>`;
+  $('hCont').onclick=()=>{suppId=null;phase='slide';quiz=null;nav();render();toLessons()};
+  $('hQuiz').onclick=()=>{suppId=null;phase='slide';quiz=null;nav();render();toLessons();const b=$('startQ');if(b)b.click()};
+  $('hPlay').onclick=toggle;
+  $('hPrev').onclick=()=>{const k=chAt(AU.currentTime);seek(CH[AU.currentTime-CH[k].t>4?k:Math.max(0,k-1)].t+0.1)};
+  $('hNext').onclick=()=>{const k=chAt(AU.currentTime);seek(CH[Math.min(CH.length-1,k+1)].t+0.1)};
+  $('hSnap').onclick=()=>{following=true;snapTo(chAt(AU.currentTime),true);viewCh=chAt(AU.currentTime);followCard()};
+  $('home').querySelectorAll('.nx').forEach(b=>b.onclick=()=>{go(+b.dataset.li,+b.dataset.ci);toLessons()});
+  $('hExam').onclick=()=>{location.hash='questions';const s=$('deckSel');if(s){s.value='exam';s.dispatchEvent(new Event('change'))}};
+  $('hRadio').onclick=()=>{location.hash='radio';if(window.radioStart)window.radioStart('cq')};
+  $('hExtra').onclick=()=>{location.hash='lessons';showSupp(suppId||'intro')};
+}
+function homeTick(t,d,k){
+  if(!$('hPlay'))return;
+  $('hPlay').textContent=AU.paused?'▶':'❚❚';$('hPlay').setAttribute('aria-label',AU.paused?'Play':'Pause');
+  $('hState').textContent='Podcast · '+(AU.paused?'Paused':'Now playing');
+  $('hFill').style.width=(d?100*t/d:0)+'%';$('hTime').textContent=`${fmt(t)} / ${fmt(d)}`;
+  if(+$('hTitle').dataset.k!==k){$('hTitle').dataset.k=k;$('hTitle').textContent=CH[k].title;$('hTag').textContent=tagOf(CH[k])}
+}
+document.addEventListener('hamview',e=>{if(e.detail==='home')renderHome()});
+
+function init(){H=window.HAM;nav();render();podInit();renderHome()}
 if(window.HAM)init();else document.addEventListener('hamready',init,{once:true});
 }
 </script>
+
+</body></html>
