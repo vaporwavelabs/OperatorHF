@@ -1167,7 +1167,8 @@ body[data-view=faq] .score{display:none}
 .fqscr{font:600 22px/1.1 Caveat,"Segoe Print",cursive;color:var(--fk);margin:0}
 .fqk{font:700 11px/1.2 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fr);margin:0 0 6px}
 .fqstory{position:relative}
-.fqstage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none;z-index:3;display:grid;place-items:center;overflow:hidden}
+.fqstage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none;z-index:3;display:grid;place-items:center;overflow:hidden;mix-blend-mode:multiply}
+#fqCan{display:block;height:min(66vh,640px);width:auto;aspect-ratio:240/652;will-change:transform,opacity;opacity:0}
 .fqrad{width:min(25vw,250px);transform-origin:50% 60%;will-change:transform;filter:drop-shadow(18px 26px 22px rgba(70,20,20,.32)) drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 .fqrad svg{display:block;width:100%;height:auto}
 .fqin{position:relative;z-index:2;padding:0 26px 0 58px}
@@ -1278,6 +1279,44 @@ body[data-view=faq] .score{display:none}
   .fqhero .hsub{max-width:none}
   .sp>div{font-size:11px;width:56%}
   .sp>div b{font-size:18px}
+}
+
+/* v2: snap pages, parallax, gate */
+html.fqsnap{scroll-snap-type:y mandatory}
+.fqpg{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;box-sizing:border-box}
+.fqpg.fqhero{min-height:100vh;min-height:100svh}
+.fqpg.fqrow{padding:7vh 0;align-content:center}
+.fqrowb .fqbig{grid-column:1/-1;padding:0;margin:0 0 2vh}
+[data-par],[data-px]{will-change:transform}
+.fqsm{font-size:13px!important;color:var(--fm)}
+.fqsps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:0 2vw;padding:6vh 0}
+.fqsps .spw:nth-child(1){grid-column:2;grid-row:1}
+.fqsps .spw:nth-child(2){grid-column:3;grid-row:1/3;align-self:center}
+.fqsps .spw:nth-child(3){grid-column:2;grid-row:2}
+.fqspr .spw:nth-child(1){grid-column:1;grid-row:1}
+.fqspr .spw:nth-child(2){grid-column:2;grid-row:1}
+.fqsps .sp{width:min(100%,290px)}
+.fqline,.fqsteps{display:flex;flex-direction:column;justify-content:center}
+.fqqa{max-width:none}
+.fqqa>*{max-width:860px;margin-left:auto;margin-right:auto;width:100%}
+.fqdone{margin-top:34px;padding:22px;border:1.5px solid var(--fk);box-shadow:6px 6px 0 var(--fk);background:var(--fp);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.fqdone p{margin:0;max-width:46ch}
+body.fqgate .rail,body.fqgate #profBtn{visibility:hidden}
+body.fqgate .fq [data-fqgo]{display:none}
+@media (max-width:900px){
+  #fqCan{height:44vh}
+  .fqpg.fqrow{grid-template-columns:minmax(0,1fr) 78px;padding:5vh 0 90px}
+  .fqrowb .fqbig{grid-column:1/-1}
+  .fqsps{grid-template-columns:minmax(0,1fr) 78px;gap:6px 0;padding:4vh 0 84px}
+  .fqsps .spw,.fqspr .spw{grid-column:1!important;grid-row:auto!important;align-self:auto}
+  .fqsps .sp{width:min(100%,215px);margin-bottom:0}
+  .fqline,.fqsteps{padding-bottom:90px}
+  .gear{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 4px 12px;text-align:left;-webkit-overflow-scrolling:touch}
+  .gi{flex:0 0 70%;scroll-snap-align:center}
+  .gi .gart{justify-content:flex-start}
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 14px}
+  .step{flex:0 0 78%;scroll-snap-align:center}
+  .fqqa{padding-bottom:110px}
 }
 </style>
 
@@ -1593,6 +1632,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- view switching ---------- */
 const V={home:'vHome',lessons:'vLessons',radio:'vRadio',cards:'vCards',pod:'vPod',faq:'vFaq'},VN={home:'Home',lessons:'Lessons',radio:'Practice radio',cards:'Question bank',pod:'Podcast',faq:'FAQ'};
 function setView(v){
+  let fd=false;try{fd=!!localStorage.getItem('ham-faq-done')}catch(e){fd=true}
+  document.body.classList.toggle('fqgate',!fd);
+  if(!fd&&v!=='faq'){v='faq';try{history.replaceState(null,'','#faq')}catch(e){}}
   document.body.dataset.view=v;
   Object.keys(V).forEach(x=>$(V[x]).hidden=x!==v);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
@@ -2763,58 +2805,63 @@ function buildFAQ(){
    ['Where do I find an exam session?',`<p>Use the session finders from <a href="https://www.arrl.org/find-an-amateur-radio-license-exam-session" target="_blank" rel="noopener">the ARRL VEC</a> or <a href="https://hamstudy.org/sessions" target="_blank" rel="noopener">HamStudy.org</a>, which list in-person and online sessions near you.</p>`]];
   $('faq').innerHTML=`
   <div class="fqstory" id="fqStory">
-    <div class="fqstage" aria-hidden="true"><div class="fqrad" id="fqRad">${FQ_RADIO('fr')}</div></div>
+    <div class="fqstage" aria-hidden="true"><canvas id="fqCan" width="240" height="652"></canvas></div>
     <div class="fqin">
-      <header class="fqhero" id="fqHero">
-        <p class="fqk">OperatorHF · Field FAQ</p>
-        <h2 class="fqd fqtex"><span>Get on</span><span>the air</span></h2>
-<div class="hwrap">        <p class="fqscr">The Technician license, explained</p>
+      <section class="fqpg fqhero" id="fqHero" data-pos="h">
+        <p class="fqk" data-par="-.3">OperatorHF · Field FAQ</p>
+        <h2 class="fqd fqtex" data-par=".5"><span>Get on</span><span>the air</span></h2>
+        <div class="hwrap" data-par="-.6"><p class="fqscr">The Technician license, explained</p>
         <p class="hsub">Why you need it, what it lets you do, what the FCC asks for, and the gear to start with.</p>
         <div class="fqcue"><i></i>Scroll</div></div>
-      </header>
-      <section class="fqrow">
-        <div class="l"><p class="fqscr">Why a license?</p><h3 class="fqd">Shared<br>airwaves</h3>
+      </section>
+      <section class="fqpg fqrow" data-pos="c">
+        <div class="l" data-par=".5"><p class="fqscr">Why a license?</p><h3 class="fqd">Shared<br>airwaves</h3>
           <p>The amateur bands are shared spectrum, set aside by international agreement and regulated in the US by the FCC under Part 97. Listening is free for anyone. Transmitting takes a license.</p>
-          <p>The exam proves you know how to stay off other people’s signals, keep yourself safe around RF and electricity, and follow the rules every operator shares.</p>
-          ${go('lessons','Start lesson 1')}</div>
-        <div class="r"><div class="fqspec">
+          <p>The exam proves you know how to stay off other people’s signals, keep yourself safe around RF and electricity, and follow the rules every operator shares.</p></div>
+        <div class="r" data-par="-.4"><div class="fqspec">
           <div><small>Exam questions</small><b>35</b><span>Multiple choice, from a pool of ${nQ}</span></div>
           <div><small>To pass</small><b>26</b><span>74 percent. No Morse code test.</span></div>
           <div><small>FCC fee</small><b>$35</b><span>Paid online after you pass</span></div>
           <div><small>License term</small><b>10 yr</b><span>Plus a two-year grace period to renew</span></div>
         </div></div>
       </section>
-      <h2 class="fqd fqbig fqtex" data-px="1">Privileges</h2>
-      <section class="fqrow">
-        <div class="l">${fqSp(3,'#c4202f','tower','Above 50 MHz','Every amateur band, every mode, up to 1,500 W PEP.')}${fqSp(11,'#c4202f','wave','10 m voice','SSB phone on 28.300–28.500 MHz at up to 200 W PEP.')}</div>
-        <div class="r"><p class="fqk">Technician class</p><h3 class="fqd">What you<br>can do</h3>
-          <p>The Technician license opens all of VHF and UHF: local repeaters, simplex, satellites, digital voice and packet. On HF you get a starter slice of the bands.</p>
+      <section class="fqpg fqrow fqrowb" data-pos="c">
+        <h2 class="fqd fqbig fqtex" data-px="1">Privileges</h2>
+        <div class="r" data-par=".45"><p class="fqk">Technician class</p><h3 class="fqd">What you<br>can do</h3>
+          <p>All of VHF and UHF, plus a starter slice of HF.</p>
           <table class="fqtbl"><thead><tr><th>Band</th><th>Frequencies (MHz)</th><th>Modes</th></tr></thead><tbody>
             <tr><td>80 m</td><td>3.525–3.600</td><td>CW only</td></tr>
             <tr><td>40 m</td><td>7.025–7.125</td><td>CW only</td></tr>
             <tr><td>15 m</td><td>21.025–21.200</td><td>CW only</td></tr>
             <tr><td>10 m</td><td>28.000–28.300</td><td>CW, RTTY, data</td></tr>
             <tr><td>10 m</td><td>28.300–28.500</td><td>CW, SSB voice</td></tr>
-            <tr><td>6 m and up</td><td>All amateur bands above 50</td><td>All modes</td></tr></tbody></table>
-          <p>HF segments are limited to 200 W PEP. The ARRL has asked the FCC to widen Technician HF privileges; until the FCC acts, these are the rules.</p>
-          ${go('radio','Try the practice radio')}${fqSp(7,'#171513','key','HF Morse','CW on parts of 80, 40 and 15 m. No Morse test, but it opens these bands.')}</div>
+            <tr><td>6 m and up</td><td>All bands above 50</td><td>All modes</td></tr></tbody></table>
+          <p class="fqsm">HF segments are limited to 200 W PEP. The ARRL has asked the FCC to widen Technician HF privileges; until the FCC acts, these are the rules.</p></div>
       </section>
-      <h2 class="fqd fqbig fqtex" data-px="-1">The rules</h2>
-      <section class="fqrow">
-        <div class="l"><p class="fqk">FCC requirements</p><h3 class="fqd">Getting<br>licensed</h3>
+      <section class="fqpg fqsps" data-pos="l">
+        <div class="spw" data-par=".35">${fqSp(3,'#c4202f','tower','Above 50 MHz','Every amateur band, every mode, up to 1,500 W PEP.')}</div>
+        <div class="spw" data-par="-.2">${fqSp(11,'#c4202f','wave','10 m voice','SSB phone on 28.300–28.500 MHz at up to 200 W PEP.')}</div>
+        <div class="spw" data-par=".6">${fqSp(7,'#171513','key','HF Morse','CW on parts of 80, 40 and 15 m. No Morse test, but it opens these bands.')}</div>
+      </section>
+      <section class="fqpg fqrow fqrowb" data-pos="c">
+        <h2 class="fqd fqbig fqtex" data-px="-1">The rules</h2>
+        <div class="l" data-par=".45"><p class="fqk">FCC requirements</p><h3 class="fqd">Getting<br>licensed</h3>
           <ul class="fqlist"><li>Get a free FRN in the FCC’s CORES system first.</li><li>Pass Element 2 with a team of three Volunteer Examiners, in person or online.</li><li>Pay the $35 FCC fee online after the exam. The FCC emails the link.</li><li>Your call sign appears in the FCC database, usually within days. Then you can transmit.</li><li>No Morse code test, no minimum age, no citizenship requirement. You need a US mailing address and an email address.</li></ul></div>
-        <div class="r">${fqSp(5,'#c4202f','id','Identify','Say your call sign every 10 minutes and at the end of each contact.')}${fqSp(19,'#171513','shield','Play it safe','Minimum power. No encryption, music or business traffic.')}</div>
+      </section>
+      <section class="fqpg fqsps fqspr" data-pos="r">
+        <div class="spw" data-par=".5">${fqSp(5,'#c4202f','id','Identify','Say your call sign every 10 minutes and at the end of each contact.')}</div>
+        <div class="spw" data-par="-.25">${fqSp(19,'#171513','shield','Play it safe','Minimum power. No encryption, music or business traffic.')}</div>
       </section>
     </div>
   </div>
-  <section class="fqline">
+  <section class="fqpg fqline" data-pos="o">
     <p class="fqscr">Operator gear guide</p>
     <h2 class="fqd fqtex">Field kit</h2>
-    <p class="lead">You can pass the exam without owning a radio. When you’re ready to get on the air, this is the usual order to buy in. Prices are typical new US prices and vary a lot.</p>
-    <div class="gear" id="fqGear">${gear.map((g,k)=>`<div class="gi" style="--i:${k}"><div class="gart">${g[0]==='radio'?`<div style="width:80px">${FQ_RADIO('gr')}</div>`:FQ_GEAR[g[0]]}</div><h4>${g[1]}</h4><p class="gp">${g[2]}</p><p>${g[3]}</p></div>`).join('')}</div>
+    <p class="lead" data-par=".3">You can pass the exam without owning a radio. When you’re ready to get on the air, this is the usual order to buy in. Prices are typical new US prices and vary a lot.</p>
+    <div class="gear" id="fqGear">${gear.map((g,k)=>`<div class="gi" style="--i:${k}"><div class="gart">${g[0]==='radio'?`<img src="${FQ_SRC[0]}" alt="" style="height:160px;width:auto;mix-blend-mode:multiply">`:FQ_GEAR[g[0]]}</div><h4>${g[1]}</h4><p class="gp">${g[2]}</p><p>${g[3]}</p></div>`).join('')}</div>
     <p class="gnote">Start with the handheld and a better whip. Add the mobile radio and outdoor antenna once you know which repeaters you use. Lessons on antennas (T9A), feed lines (T9B) and power supplies (T4A) cover what to look for.</p>
   </section>
-  <section class="fqsteps">
+  <section class="fqpg fqsteps" data-pos="o">
     <h2 class="fqd fqtex">How you pass</h2>
     <div class="fqcover">
       <div><b>${nL}</b><span>Lessons</span></div><div><b>${nC}</b><span>Concepts</span></div><div><b>${nT}</b><span>Try-it tools</span></div>
@@ -2827,38 +2874,58 @@ function buildFAQ(){
       <div class="step" style="--i:4"><h4>Sit the sim</h4><p>35 questions, one per group, no hints. Aim for 30 or better a few times running.</p>${go('sim','Simulated exam','red')}</div>
     </div>
   </section>
-  <section class="fqqa">
+  <section class="fqpg fqqa" data-pos="o">
     <h2 class="fqd fqtex">Quick answers</h2>
     ${QA.map((q,k)=>`<details${k===0?' open':''}><summary>${q[0]}</summary><div class="ans">${q[1]}</div></details>`).join('')}
     <p class="fqsrc">Rules from 47 CFR Part 97, the FCC fee filing guide and the ARRL. Checked December 2026. Fees and rules can change, so confirm with the FCC or your exam team before you go.</p>
+    <div class="fqdone"><p>That’s the field briefing. Your lessons, practice radio, question bank and podcast are ready.</p><button class="fqbtn red" id="fqDone">Start studying</button></div>
   </section>`;
   $('faq').querySelectorAll('[data-fqgo]').forEach(b=>b.onclick=()=>{const k=b.dataset.fqgo;
     if(k==='custom'){location.hash='questions';setTimeout(()=>startTest('custom'),60)}
     else if(k==='sim')window.openSim();
     else{location.hash={lessons:'lessons',radio:'radio',pod:'podcast'}[k];window.scrollTo(0,0)}});
+  $('fqDone').onclick=()=>{try{localStorage.setItem('ham-faq-done','1')}catch(e){}document.body.classList.remove('fqgate');location.hash='home';window.scrollTo(0,0)};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
   $('faq').querySelectorAll('[data-sp],#fqGear,#fqSteps').forEach(x=>io.observe(x));
 }
-const fqC=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fqE=t=>1-Math.pow(1-t,3);
+const fqC=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fqE=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const FQ_SRC=window.HAM_SPIN||Array.from({length:81},(_,i)=>'spin/r'+String(i).padStart(3,'0')+'.webp');
+let fqImgs=null,fqLastF=-1,fqIntro=null;
+function fqLoad(){if(fqImgs)return;fqImgs=FQ_SRC.map((s,i)=>{const im=new Image();im.decoding='async';im.onload=()=>{if(i===0||i===fqLastF){fqLastF=-1;fqTick()}};im.src=s;return im})}
+function fqDraw(f){const c=$('fqCan');if(!c||!fqImgs)return;f=((f%81)+81)%81;let im=fqImgs[f];
+  if(!im.complete||!im.naturalWidth){for(let d=1;d<81;d++){const a=fqImgs[(f+d)%81];if(a.complete&&a.naturalWidth){im=a;break}}}
+  if(!im.complete||!im.naturalWidth||f===fqLastF)return;fqLastF=f;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,652);x.drawImage(im,0,0,240,652)}
+const FQ_POS={d:{h:[0,1.08,1],c:[0,.92,1],l:[-.3,.82,1],r:[.3,.82,1],o:[0,.45,0]},p:{h:[0,1,1],c:[1,.42,1],l:[1,.42,1],r:[1,.42,1],o:[1,.3,0]}};
 function fqFrame(){
   fqRaf=0;if(document.body.dataset.view!=='faq')return;
-  const R=$('fqRad'),st=$('fqStory'),hero=$('fqHero');if(!R)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){R.style.transform='';return}
-  const vh=innerHeight,hr=hero.getBoundingClientRect(),sr=st.getBoundingClientRect();
-  const h=fqC(-hr.top/(hr.height*.8)),e=fqE(h),phone=innerWidth<=900;
-  const prog=fqC(-sr.top/Math.max(1,sr.height-vh));
-  let rot=-17*(1-e)+Math.sin(prog*Math.PI*5)*3*e,y=(1-e)*vh*.07,x=0,sc=1.06-.06*e;
-  if(phone){const w=st.clientWidth;x=e*(w/2-62);sc=.9-.3*e;y=(1-e)*vh*.015+e*vh*.04}
-  const end=fqC((sr.bottom-vh*.45)/(vh*.5));
-  sc*=.75+.25*end;
-  R.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-  R.style.opacity=end.toFixed(3);
-  $('faq').querySelectorAll('[data-px]').forEach(t=>{const r=t.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const k=(r.top+r.height/2)/vh-.5;t.style.transform=`translate3d(${(k*+t.dataset.px*14).toFixed(2)}vw,0,0)`});
+  const c=$('fqCan'),st=$('fqStory');if(!c)return;fqLoad();
+  const vh=innerHeight,phone=innerWidth<=900,P=[...$('faq').querySelectorAll('.fqpg')];
+  const tops=P.map(p=>p.getBoundingClientRect().top);
+  let i=0;while(i<P.length-1&&tops[i+1]<=1)i++;
+  let fr=0;if(i<P.length-1&&tops[i]<=0){fr=fqC(-tops[i]/Math.max(1,tops[i+1]-tops[i]))}
+  if(tops[0]>0){i=0;fr=0}
+  const T=phone?FQ_POS.p:FQ_POS.d,A=T[P[i].dataset.pos]||T.c,B=T[(P[i+1]||P[i]).dataset.pos]||A,e=fqE(fr);
+  const w=st.clientWidth,ch=c.offsetHeight,cw=c.offsetWidth;
+  const ax=phone?(A[0]?w/2-cw*A[1]/2-6:0):A[0]*w,bx=phone?(B[0]?w/2-cw*B[1]/2-6:0):B[0]*w;
+  let x=ax+(bx-ax)*e,sc=A[1]+(B[1]-A[1])*e,op=A[2]+(B[2]-A[2])*e;
+  let y=Math.sin(Math.PI*fr)*vh*.1;
+  if(phone&&!(i===0&&fr===0)){y+= (i===0?e:1)*(-vh*.2)}
+  let f=Math.round(fr*80)+(i%2?0:0);
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(fqIntro&&!red){const k=fqC((performance.now()-fqIntro)/1700),ke=1-Math.pow(1-k,3);f+=Math.round((1-ke)*160);y-=(1-ke)*vh*.45;sc*=.55+.45*ke;op*=fqC(k*3);if(k<1)requestAnimationFrame(fqFrame);else fqIntro=null}
+  if(red)f=0;
+  fqDraw(f);
+  c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(3)})`;c.style.opacity=op.toFixed(3);
+  if(red)return;
+  P.forEach((p,k)=>{const top=tops[k];if(top>vh*1.2||top<-p.offsetHeight-vh*.2)return;const off=fqC(top/vh,-1.2,1.2);
+    p.querySelectorAll('[data-par]').forEach(el=>{el.style.transform=`translate3d(0,${(off*+el.dataset.par*140).toFixed(1)}px,0)`});
+    p.querySelectorAll('[data-px]').forEach(el=>{el.style.transform=`translate3d(${(off*+el.dataset.px*18).toFixed(2)}vw,0,0)`})});
 }
 const fqTick=()=>{if(!fqRaf)fqRaf=requestAnimationFrame(fqFrame)};
 addEventListener('scroll',fqTick,{passive:true});addEventListener('resize',fqTick);
-document.addEventListener('hamview',e=>{if(e.detail==='faq'){buildFAQ();fqTick()}});
-if(document.body.dataset.view==='faq'){buildFAQ();fqTick()}
+function fqEnter(){buildFAQ();document.documentElement.classList.add('fqsnap');if(!fqIntro&&fqLastF<0)fqIntro=performance.now();fqTick()}
+document.addEventListener('hamview',e=>{if(e.detail==='faq')fqEnter();else document.documentElement.classList.remove('fqsnap')});
+if(document.body.dataset.view==='faq')fqEnter();
 /* ---------- profile: all progress lives here ---------- */
 function renderProfile(){
   if(!H)return;
