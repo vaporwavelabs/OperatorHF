@@ -3,7 +3,7 @@
 <title>Technician Study Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Share+Tech+Mono&family=Inter+Tight:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Share+Tech+Mono&family=Inter+Tight:wght@700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, calm and focused
    IDEA a stacked deck of license-style cards on blueprint grid paper (from the video and the slide deck)
@@ -711,6 +711,131 @@ body[data-view=pod].has-mini .wrap{padding-bottom:48px}
   .cnav .btn{min-width:96px}
 }
 
+
+/* ---------- home: field-manual layout from the mockup ---------- */
+body[data-view=home] .hero{display:none}
+.hm{--hO:#ff6a13;--hR:#c8161d;--hC:'Barlow Condensed','Inter Tight',Overpass,system-ui,sans-serif;background:#050505;color:#f4f4f4;border-radius:22px;margin-top:12px;overflow:hidden;position:relative;isolation:isolate}
+.hm *{box-sizing:border-box}
+.hm button{font:inherit;color:inherit}
+.hm .hmc{font-family:var(--hC);text-transform:uppercase;letter-spacing:.01em}
+.hmbg{position:absolute;inset:-40% 0 0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%);will-change:transform}
+.hmtop{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #2a2a2a}
+.hmlogo{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.hmlogo svg{width:36px;height:40px;flex:none;color:var(--hO)}
+.hmlogo b{display:block;font:800 26px/1 var(--hC);text-transform:uppercase;letter-spacing:.02em}
+.hmlogo small{display:block;color:#bdbdbd;font-size:13px;margin-top:3px}
+.hmprog{background:none;border:0;padding:0;cursor:pointer;text-align:left;width:min(300px,42%);flex:none}
+.hmprog .r{display:flex;width:100%;justify-content:space-between;gap:10px;font:700 16px/1 var(--hC);text-transform:uppercase;letter-spacing:.03em;color:#e6e6e6}
+.hmprog .bar{display:block;height:9px;border-radius:5px;background:#3a3a3a;margin-top:8px;overflow:hidden}
+.hmprog .bar i{display:block;height:100%;background:var(--hO);border-radius:5px}
+.hmprog:focus-visible,.hm button:focus-visible{outline:3px solid #ffb02e;outline-offset:3px}
+.hmtitle{padding:22px 20px 4px}
+.hmtitle .hmk{font:700 15px/1 var(--hC);text-transform:uppercase;letter-spacing:.08em;color:var(--hO);margin:0 0 6px}
+.hmtitle h2{margin:0;font:800 clamp(46px,11vw,96px)/.9 var(--hC);text-transform:uppercase;letter-spacing:-.005em;display:inline-block;padding-bottom:12px;background:linear-gradient(var(--hO),var(--hO)) 0 100%/calc(100% - 10px) 3px no-repeat;position:relative}
+.hmtitle h2::after{content:"";position:absolute;right:0;bottom:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--hO)}
+.hmtitle p{margin:14px 0 0;color:#cfcfcf;font:500 clamp(17px,3.6vw,22px)/1.25 var(--hC);letter-spacing:.01em}
+.hmgo{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--hO);border:0;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer;color:#111!important;font:800 20px/1 var(--hC)!important;text-transform:uppercase;letter-spacing:.03em}
+.hmgo svg{width:20px;height:20px}
+.hmhero{position:relative;max-width:640px;margin:8px auto 0;height:clamp(330px,92vw,560px)}
+.hmrad{position:absolute;left:34%;top:0;width:46%;aspect-ratio:2/3;will-change:transform}
+.hmrad img{width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(52% 50% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(52% 50% at 50% 48%,#000 62%,transparent 100%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.hmco{position:absolute;display:flex;align-items:center;transform:translateY(-50%);background:none;border:0;padding:4px 0;cursor:pointer;min-height:36px}
+.hmco span{font:800 clamp(15px,3.4vw,22px)/1 var(--hC);text-transform:uppercase;letter-spacing:.03em;color:var(--hO);white-space:nowrap;padding-right:8px;text-align:right;flex:none;min-width:0}
+.hmco i{flex:1;height:1.5px;background:#e8e8e8;opacity:.85;position:relative;min-width:12px}
+.hmco i::after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:#fff}
+.hmco:hover span{color:#ffb07a}
+.hmlines{position:absolute;left:-78%;top:0;width:178%;height:100%;overflow:visible;pointer-events:none}
+.hmlines path{fill:none;stroke:#e8e8e8;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.85}
+.hmdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,106,19,.35);pointer-events:none}
+.hmco{right:calc(100% + 8%);left:auto}
+
+.hmdisp{position:absolute;right:0;top:44%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 14px;background:rgba(0,0,0,.7);cursor:pointer;text-align:left;font-family:'IBM Plex Mono','Share Tech Mono',ui-monospace,monospace;will-change:transform}
+.hmdisp small{display:block;font-size:12px;letter-spacing:.06em;color:#cfcfcf}
+.hmdisp b{display:block;font:500 26px/1.15 'IBM Plex Mono','Share Tech Mono',monospace;color:#fff}
+.hmdisp .sg{display:flex;align-items:center;gap:8px;margin-top:6px}
+.hmdisp .sg i{width:9px;height:9px;border-radius:50%;background:#3bd16f;box-shadow:0 0 8px #3bd16f}
+.hmdisp .sg svg{width:22px;height:12px;color:#fff}
+.hmsec{display:flex;align-items:center;gap:12px;margin:26px 20px 14px;border-top:1px solid #2a2a2a;padding-top:20px}
+.hmsec h3{margin:0;font:800 clamp(22px,4.6vw,28px)/1 var(--hC);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.hmsec::after{content:"";flex:1;min-width:20px;height:10px;background:radial-gradient(circle at 5px 50%,var(--hO) 4.5px,transparent 5px),linear-gradient(var(--hO),var(--hO)) 14px 50%/calc(100% - 14px) 2px no-repeat}
+.hmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px 20px 0}
+.hm .hmcard{background:#fbfbfa;color:#111;border:0;border-radius:6px;padding:14px 14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;min-height:100%;box-shadow:0 10px 24px -14px rgba(0,0,0,.8);transition:transform .15s}
+.hmcard:hover{transform:translateY(-2px)}
+.hmcard .hd{display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1.5px solid #111}
+.hmcard .lt{flex:none;background:#111;color:#fff;border-radius:6px;font:700 18px/1 var(--hC);padding:6px 6px 5px;min-width:34px;text-align:center}
+.hmcard .tt{font:800 clamp(18px,3.6vw,23px)/1 var(--hC);text-transform:uppercase;letter-spacing:.01em}
+.hmcard .bd{display:flex;gap:10px;align-items:flex-start;padding-top:10px;flex:1}
+.hmcard .bd svg{width:38px;height:38px;flex:none;color:#111}
+.hmcard .bd p{margin:0;font-size:14px;line-height:1.35;color:#2a2a2a}
+.hmdots{display:flex;gap:6px;margin-top:10px}
+.hmdots i{width:8px;height:8px;border-radius:50%;background:#d0d0cc}
+.hmdots i.on{background:var(--hO)}
+.hm .hmcard.drill{background:var(--hR);color:#fff;grid-column:span 2}
+.hmcard.drill .hd{border-color:rgba(255,255,255,.7);align-items:center}
+.hmcard.drill .hd svg{width:52px;height:44px;flex:none}
+.hmcard.drill .tt{font-size:clamp(26px,5vw,36px)}
+.hmcard.drill .bd p{color:#fff;font-size:16px}
+.hmcard.drill .hmdots i{background:rgba(255,255,255,.45)}.hmcard.drill .hmdots i.on{background:#fff}
+.hmpath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 12px 0;position:relative}
+.hmpath::before{content:"";position:absolute;left:12.5%;right:12.5%;top:44px;height:2px;background:#5a5a5a;z-index:0}
+.hmstep{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;position:relative;z-index:1;text-align:center}
+.hmstep .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#111;border:2px solid #4d4d4d}
+.hmstep .ic svg{width:36px;height:36px}
+.hmstep.on .ic{background:var(--hO);border-color:var(--hO);color:#fff}
+.hmstep b{font:800 clamp(17px,3.8vw,22px)/1 var(--hC);text-transform:uppercase;margin-top:6px}
+.hmstep small{font-size:13px;color:#bdbdbd;line-height:1.2}
+.hmfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 20px}
+.hmfact{border:1px solid #3a3a3a;border-radius:8px;padding:14px 16px;background:#0d0d0d}
+.hmfact .hmk{font:800 17px/1 var(--hC);text-transform:uppercase;letter-spacing:.04em;color:var(--hO)}
+.hmfact h4{margin:6px 0 6px;font:800 22px/1.05 var(--hC);text-transform:uppercase}
+.hmfact p{margin:0;color:#cfcfcf;font-size:14.5px;line-height:1.4}
+.hmfact.w2{grid-column:span 2}
+.hmflow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;font:700 15px/1 var(--hC);text-transform:uppercase;letter-spacing:.03em}
+.hmflow span{background:#1d1d1d;border:1px solid #3a3a3a;border-radius:4px;padding:6px 8px}
+.hmflow em{font-style:normal;color:var(--hO);align-self:center}
+.hmlist{list-style:none;margin:0;padding:0 20px;display:grid;gap:10px;counter-reset:s}
+.hmlist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;border:1px solid #2c2c2c;border-radius:8px;padding:12px 14px;background:#0d0d0d;font-size:15px;line-height:1.4;color:#dedede}
+.hmlist.num li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:800 26px/1 var(--hC);color:var(--hO)}
+.hmlist.cav li::before{content:"!";font:800 22px/40px var(--hC);width:40px;height:40px;border-radius:50%;border:2px solid #777;color:#ddd;text-align:center}
+.hmlist b{color:#fff}
+.hmlist .lk{background:none;border:0;padding:0;color:#ffa168;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700}
+.hmbl{margin:12px 20px 0;padding:14px 16px;border-left:4px solid var(--hO);background:#121212;color:#e6e6e6;font-size:15px;line-height:1.45;border-radius:0 8px 8px 0}
+.hmbig{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 20px 0;width:calc(100% - 40px);background:var(--hO);border:0;border-radius:8px;min-height:72px;cursor:pointer;color:#fff!important;font:800 clamp(28px,6vw,40px)/1 var(--hC)!important;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 16px 30px -16px rgba(255,106,19,.8)}
+.hmbig svg{width:34px;height:34px}
+.hmfoot{text-align:center;font:600 14px/1 var(--hC);letter-spacing:.08em;text-transform:uppercase;color:#bdbdbd;padding:18px 20px 22px}
+.hmfoot i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hO);margin:0 10px;vertical-align:middle}
+.hm .rv-in{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.hm .rv-in.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hm .rv-in{opacity:1;transform:none;transition:none}.hmcard{transition:none}}
+@media(max-width:900px){.hmfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.hmfact.w2{grid-column:span 2}}
+@media(max-width:760px){
+  .hm{margin-top:10px;border-radius:18px}
+  .hmtop{padding:12px 14px;gap:10px}
+  .hmlogo svg{width:28px;height:32px}
+  .hmlogo b{font-size:21px}.hmlogo small{font-size:11.5px}
+  .hmprog{width:38%}
+  .hmprog .r{font-size:13px;flex-direction:column;gap:3px}
+  .hmtitle{padding:18px 14px 2px}
+  .hmhero{height:clamp(300px,98vw,460px)}
+  .hmrad{left:39%;width:56%}
+  .hmdisp{padding:7px 10px;top:auto;bottom:0;left:0;right:auto}.hmdisp b{font-size:19px}.hmdisp small{font-size:10.5px}
+  .hmgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 14px 0}
+  .hmcard{padding:11px 11px 10px}
+  .hmcard .hd{gap:8px;padding-bottom:8px}
+  .hmcard .lt{font-size:15px;min-width:28px;padding:5px 4px 4px}
+  .hmcard .bd svg{width:28px;height:28px}
+  .hmcard .bd p{font-size:13px}
+  .hmsec{margin:22px 14px 12px;padding-top:16px}
+  .hmpath{padding:4px 2px 0}.hmpath::before{top:36px}
+  .hmstep .ic{width:60px;height:60px}.hmstep .ic svg{width:28px;height:28px}
+  .hmstep small{font-size:11.5px}
+  .hmfacts{grid-template-columns:minmax(0,1fr);padding:0 14px;gap:10px}.hmfact.w2{grid-column:auto}
+  .hmlist{padding:0 14px}.hmlist li{grid-template-columns:32px minmax(0,1fr);font-size:14.5px;padding:11px 12px}
+  .hmlist.cav li::before{width:32px;height:32px;line-height:32px;font-size:18px}
+  .hmbl{margin:12px 14px 0}
+  .hmbig{margin:22px 14px 0;width:calc(100% - 28px);min-height:64px}
+}
+
 </style>
 
 </head><body>
@@ -725,20 +850,20 @@ body[data-view=pod].has-mini .wrap{padding-bottom:48px}
 </header>
 <div class="dash">
   <nav class="rail" role="tablist" aria-label="Sections">
-    <button class="tab" role="tab" data-v="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg><span>Current lesson</span></button>
+    <button class="tab" role="tab" data-v="home" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg><span>Home</span></button>
     <button class="tab" role="tab" data-v="lessons" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10M12 17v4M7 9h6M7 12h10"/></svg><span>Lessons</span></button>
     <button class="tab" role="tab" data-v="radio" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="15" rx="2.5"/><path d="M9 7V2M10 11h4M10 15h.01M12 15h.01M14 15h.01M10 18h.01M12 18h.01M14 18h.01"/></svg><span>Practice radio</span></button>
     <button class="tab" role="tab" data-v="cards" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="14" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/><path d="M11 12.5a2 2 0 1 1 2.5 1.9V15M13.5 17.5h.01"/></svg><span>Question bank</span></button>
     <button class="tab" role="tab" data-v="pod" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>Podcast</span></button>
   </nav>
   <div class="dmain">
-  <div class="sbar"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b id="vName">Current lesson</b><span class="clk"><b id="clkT"></b><span id="clkD"></span></span><button class="profbtn" id="profBtn" aria-label="Your profile and progress">ME</button></div>
+  <div class="sbar"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b id="vName">Home</b><span class="clk"><b id="clkT"></b><span id="clkD"></span></span><button class="profbtn" id="profBtn" aria-label="Your profile and progress">ME</button></div>
   <div class="score" aria-live="polite">
     <div class="stat"><b id="sc">0 / 0</b><span>This round</span></div>
     <div class="stat"><b id="st">0</b><span>Streak</span></div>
     <div class="stat"><b id="ms">0 / 409</b><span>Mastered</span><div class="mbar"><i id="mb"></i></div></div>
   </div>
-  <section id="vHome" hidden><div class="tiles" id="home"></div></section>
+  <section id="vHome" hidden><div class="hm" id="home"></div></section>
   <section id="vLessons" hidden>
   <div class="lprog"><div><b id="lpTxt">0 of 35 concepts complete</b><div class="mbar"><i id="lpBar"></i></div></div><select id="lsel" aria-label="Choose a lesson"></select></div>
   <div class="lgrid">
@@ -1015,7 +1140,7 @@ else fetch('data.json').then(r=>r.json()).then(start).catch(()=>{$('card').inner
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- view switching ---------- */
-const V={home:'vHome',lessons:'vLessons',radio:'vRadio',cards:'vCards',pod:'vPod'},VN={home:'Current lesson',lessons:'Lessons',radio:'Practice radio',cards:'Question bank',pod:'Podcast'};
+const V={home:'vHome',lessons:'vLessons',radio:'vRadio',cards:'vCards',pod:'vPod'},VN={home:'Home',lessons:'Lessons',radio:'Practice radio',cards:'Question bank',pod:'Podcast'};
 function setView(v){
   document.body.dataset.view=v;
   Object.keys(V).forEach(x=>$(V[x]).hidden=x!==v);
@@ -1719,7 +1844,7 @@ qb:`<svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#1d1a10
 pod:`<svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M110 120v-18a50 50 0 0 1 100 0v18"/></g><rect x="98" y="114" width="28" height="48" rx="10" fill="#fff"/><rect x="194" y="114" width="28" height="48" rx="10" fill="#fff"/><g stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round">${[20,34,48,62,240,254,268,282,296].map((x,i)=>`<path d="M${x} ${100-[10,24,14,30,18,28,12,22,8][i]}v${2*[10,24,14,30,18,28,12,22,8][i]}"/>`).join('')}</g></svg>`
 };
 const COURSES={
-lessons:{t:'Radio theory',k:'Lessons',cl:'c-bp',art:'bp',meta:()=>[`${LESSONS.length} lessons`,`${LESSONS.length} quizzes`,'≈ 3 h'],p:()=>Object.keys(st.done).length/TOTAL,pv:()=>`${Object.keys(st.done).length} of ${TOTAL} concepts`,d:'Short slides with one idea each, then a 3-question quiz. Pass 2 of 3 to complete a concept. The lessons follow the order that makes the most sense to learn, from electricity to safety.',learn:()=>LESSONS.map(l=>`${l.n}. ${l.title}`),btn:()=>Object.keys(st.done).length?'Continue lesson '+LESSONS[st.li].n:'Start lesson 1',go:()=>{suppId=null;phase='slide';quiz=null;nav();render();toLessons()}},
+lessons:{t:'Radio theory',k:'Lessons',cl:'c-bp',art:'bp',meta:()=>[`${LESSONS.length} lessons`,`${LESSONS.length} quizzes`,'≈ 3 h'],p:()=>Object.keys(st.done).length/TOTAL,pv:()=>`${Object.keys(st.done).length} of ${TOTAL} concepts`,d:'Each lesson is a swipeable set of pages, one per concept, with a quiz on the last page. Get both questions on a concept right to complete it. The lessons follow the order that makes the most sense to learn, from electricity to safety.',learn:()=>LESSONS.map(l=>`${l.n}. ${l.title}`),btn:()=>Object.keys(st.done).length?'Continue lesson '+LESSONS[st.li].n:'Start lesson 1',go:()=>{suppId=null;phase='slide';quiz=null;nav();render();toLessons()}},
 radio:{t:'On-air practice',k:'Practice radio',cl:'c-gr',art:'img',meta:()=>['4 guided calls','Free tune','≈ 30 min'],p:()=>radioN()/4,pv:()=>`${radioN()} of 4 calls`,d:'A real-feeling handheld you can turn in your hand. Set the frequency, offset and tone, press PTT, and pick what to say. Every choice gets feedback tied to the FCC rules.',learn:()=>['Call CQ on the 2 m calling frequency','Use a repeater: offset, tone and the 10-minute ID','Answer a CQ with Q signals','Check into a directed net','Every part of the radio and what it does'],btn:()=>radioN()?'Keep practicing':'Open the radio',go:()=>{location.hash='radio'}},
 qbank:{t:'Question bank',k:'All 409 questions',cl:'c-ye',art:'qb',meta:()=>['409 questions','35 topics','Practice exam'],p:()=>masteredN()/H.D.qs.length,pv:()=>`${masteredN()} of ${H.D.qs.length} mastered`,d:'Every question in the 2026–2030 Technician pool as a flip card. Choose an answer, flip to check it, and read why when you miss. The practice exam draws 35 questions like the real test; 26 passes.',learn:()=>['Drill one subelement at a time','Retry only the questions you missed','Take a 35-question practice exam','Use the slide deck as visual aids'],btn:()=>'Start a practice exam',go:()=>{location.hash='questions';const s=$('deckSel');if(s){s.value='exam';s.dispatchEvent(new Event('change'))}}},
 pod:{t:'Podcast',k:'Listen and follow along',cl:'c-pu',art:'pod',meta:()=>['1 episode','25 min',`${CH.length} chapters`],p:()=>Math.min(1,podMax()/DUR()),pv:()=>`${fmt(podMax())} of ${fmt(DUR())} heard`,d:'A conversation that walks through the whole exam. As each topic comes up, the matching lesson shows beside the player, and “Snap to topic” takes you straight to it.',learn:()=>CH.slice(0,8).map(c=>c.title),btn:()=>podMax()>5?'Resume the podcast':'Play the podcast',go:()=>{location.hash='podcast';if(AU.paused)toggle()}}
@@ -1736,28 +1861,122 @@ function chartSVG(){
   const tot=days.reduce((a,x)=>a+x.m,0);
   return`<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Minutes studied per day, ${rateRange==='week'?'last 7 days':'last 30 days'}: ${Math.round(tot)} minutes in total"><defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient></defs><path d="${d} L${X(n-1)} ${Hh-20} L${X(0)} ${Hh-20}Z" fill="url(#chg)"/><path d="${d}" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/>${pts.map((p,i)=>i===n-1?`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#ff8a3d" stroke-width="3"/>`:'').join('')}<g fill="#9a9aa2" font-size="12" font-family="Overpass,system-ui,sans-serif">${lab}</g></svg><p class="chcap">${Math.round(tot)} min studied in the ${rateRange==='week'?'last 7 days':'last 30 days'}${tot<1?'. Time adds up here as you study.':''}</p>`;
 }
+/* ---------- home: field-manual layout ---------- */
+const HI={
+bolt:'<svg viewBox="0 0 36 40" aria-hidden="true"><path d="M22 0L2 23h13l-6 17L34 14H20L28 0z" fill="currentColor"/></svg>',
+play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>',
+sig:'<svg viewBox="0 0 22 12" aria-hidden="true" fill="currentColor"><rect x="0" y="9" width="3" height="3"/><rect x="5" y="6" width="3" height="6"/><rect x="10" y="3" width="3" height="9"/><rect x="15" y="0" width="3" height="12"/></svg>',
+siren:'<svg viewBox="0 0 52 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 36V24a10 10 0 0 1 20 0v12"/><path d="M11 36h30v5H11z" fill="currentColor"/><path d="M26 6V2M9 11l-3-3M43 11l3-3M6 22c-2-3-2-7 0-10M46 22c2-3 2-7 0-10M1 26c-3-6-3-14 0-20M51 26c3-6 3-14 0-20"/></svg>'};
+const LIC=[ /* one simple line icon per lesson */
+'<path d="M21 3L7 21h9l-3 14 14-18h-9z"/>',
+'<path d="M2 20h6l3-7 5 14 5-14 5 14 3-7h7"/>',
+'<path d="M6 30a22 22 0 0 1 28 0M10 25a16 16 0 0 1 20 0M14 20a10 10 0 0 1 12 0"/><circle cx="20" cy="33" r="2.5" fill="currentColor"/>',
+'<path d="M2 20c4-12 8-12 12 0s8 12 12 0 8-12 12 0"/>',
+'<path d="M20 36V12M20 12l-9-8M20 12l9-8M20 18l-6-5M20 18l6-5M13 36h14"/>',
+'<path d="M5 28a15 15 0 0 1 30 0"/><path d="M20 28l7-10"/><circle cx="20" cy="28" r="2.5" fill="currentColor"/><path d="M5 34h30"/>',
+'<path d="M8 6v28M20 6v28M32 6v28"/><rect x="4" y="12" width="8" height="5" rx="1" fill="#fff"/><rect x="16" y="22" width="8" height="5" rx="1" fill="#fff"/><rect x="28" y="9" width="8" height="5" rx="1" fill="#fff"/>',
+'<rect x="14" y="3" width="12" height="20" rx="6"/><path d="M8 18a12 12 0 0 0 24 0M20 30v6M13 36h14"/>',
+'<path d="M11 3h13l7 7v27H11z"/><path d="M24 3v7h7M15 18h12M15 24h12M15 30h8"/>',
+'<path d="M20 4L2 36h36z"/><path d="M20 15v10M20 30v.5"/>'];
+const LDESC=['Volts, amps, ohms and watts. Everything else builds on these.','What each part does, and its schematic symbol.','How signals travel, and which band reaches where.','FM, SSB, CW and digital modes, satellites and linking.','Antenna length, coax, SWR and connectors.','Inside the radio, interference fixes and meters.','Wiring a station and using the controls.','Making contacts, repeaters and emergency traffic.','Licenses, privileges and ID rules: 6 exam questions.','Electrical, tower and RF exposure safety.'];
+const licon=k=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LIC[k]}</svg>`;
+const STEPI={
+learn:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c5-2 10-2 14 1v21c-4-3-9-3-14-1zM32 8c-5-2-10-2-14 1v21c4-3 9-3 14-1z" fill="currentColor" fill-opacity=".15"/></svg>',
+practice:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="19" r="13"/><circle cx="17" cy="19" r="8"/><circle cx="17" cy="19" r="3" fill="currentColor"/><path d="M17 19L31 5M26 5h5v5"/></svg>',
+evaluate:'<svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><rect x="5" y="20" width="6" height="11" rx="1"/><rect x="15" y="12" width="6" height="19" rx="1"/><rect x="25" y="5" width="6" height="26" rx="1"/></svg>',
+apply:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l12 5v9c0 8-5 13-12 16C11 30 6 25 6 17V8z"/></svg>'};
+/* callouts on the practice radio photo: part, label, x% and y% of the photo */
+const HMCO=[['antenna','Antenna',36,13],['lcd','Display',31,30],['ptt','PTT',25,41],['speaker','Speaker',42,48],['keypad','Keypad',29,72]];
+function toPart(p){location.hash='radio';setTimeout(()=>{const b=document.querySelector(`#plist button[data-p="${p}"]`);if(b)b.click()},80)}
 function renderHome(){
   if(!H)return;
-  const l=LESSONS[st.li],c=l.concepts[st.ci],n=Object.keys(st.done).length,started=n||st.ci||st.li;
-  const nm=($('myName').value||'').trim(),name=!nm||nm==='Alex'?'':nm;
-  const C=COURSES.lessons;
-  $('home').innerHTML=`
-  <p class="hello w3">${name?`Hi, ${esc(name)}.`:'Welcome.'} ${started?'Pick up where you left off.':'Start with lesson 1. It takes about 10 minutes.'}</p>
-  <div class="start w3 c-bp">
-    <div class="sart">${ART.bp}</div>
-    <div class="stext">
-      <span class="skick2">Lesson ${l.n} of ${LESSONS.length} · concept ${st.ci+1} of ${l.concepts.length}</span>
-      <h2>${esc(l.title)}</h2>
-      <p>${esc(c.title)}</p>
-      <button class="bigbtn" id="hStart">${IC.play}<span>${started?'Continue lesson':'Start lesson'}</span></button>
-    </div>
+  const l=LESSONS[st.li],n=Object.keys(st.done).length,started=n||st.ci||st.li,pct=Math.round(100*n/TOTAL);
+  const C=COURSES.lessons,begin=(started?'Continue lesson ':'Begin lesson ')+l.n;
+  const sec=t=>`<div class="hmsec rv-in"><h3>${t}</h3></div>`;
+  $('home').innerHTML=`<div class="hmbg" data-par="-.25"></div>
+  <div class="hmtop">
+    <div class="hmlogo">${HI.bolt}<div><b>OperatorHF Prep</b><small>Communications. Preparedness. Proficiency.</small></div></div>
+    <button class="hmprog" id="hmProg" aria-label="Lesson ${l.n} of ${LESSONS.length}, ${pct}% complete. Open your profile."><span class="r"><span>Lesson ${l.n} of ${LESSONS.length}</span><span>${pct}% complete</span></span><span class="bar"><i style="width:${Math.max(pct,2)}%"></i></span></button>
   </div>
-  <h3 class="sec w3">Also in the app</h3>
-  <div class="mlist w3">${['radio','qbank','pod'].map(id=>{const c=COURSES[id];return`<div class="mrow ${c.cl}"><button class="mbody" data-c="${id}"><span class="mart">${artHTML(c)}</span><span class="mtxt"><b>${esc(c.t)}</b><span>${esc(c.meta().slice(0,2).join(' · '))}</span></span></button><button class="mgo" data-s="${id}" aria-label="${esc(c.btn())}">${IC.play}</button></div>`}).join('')}</div>`;
-  $('hStart').onclick=()=>C.go();
-  $('home').querySelectorAll('.mbody').forEach(b=>b.onclick=()=>openCourse(b.dataset.c));
-  $('home').querySelectorAll('.mgo').forEach(b=>b.onclick=()=>COURSES[b.dataset.s].go());
+  <div class="hmtitle" data-par=".06">
+    <p class="hmk">Lesson ${l.n} · Pool ${l.sub}</p>
+    <h2>${esc(l.title)}</h2>
+    <p>Core knowledge. Real exam questions. Built for new operators.</p>
+    <button class="hmgo" id="hmGo">${HI.play}<span>${begin}</span></button>
+  </div>
+  <div class="hmhero" aria-label="Parts of the practice radio">
+    <div class="hmrad" data-par=".1"><img src="radio/r-front.webp" alt="The practice handheld radio">
+      <svg class="hmlines" viewBox="0 0 178 100" preserveAspectRatio="none" aria-hidden="true">${HMCO.map((c,k)=>{const ly=12+k*17,ax=c[2]+78;return`<path d="M72 ${ly}H${ax-10}L${ax} ${c[3]}"/>`}).join('')}</svg>
+      ${HMCO.map((c,k)=>`<i class="hmdot" style="left:${c[2]}%;top:${c[3]}%"></i><button class="hmco" data-p="${c[0]}" style="top:${12+k*17}%"><span>${c[1]}</span></button>`).join('')}
+    </div>
+    <button class="hmdisp" data-p="lcd" data-par="-.08" aria-label="Display: 146.520 megahertz, VFO A. Open the practice radio."><small>DISPLAY</small><b>146.520</b><small>VFO A · 2 m FM calling</small><span class="sg"><i></i>${HI.sig}${HI.sig}</span></button>
+  </div>
+  ${sec('Modules')}
+  <div class="hmgrid">${LESSONS.map((L,k)=>`<button class="hmcard rv-in" data-li="${k}"><span class="hd"><span class="lt">(${'abcdefghij'[k]})</span><span class="tt">${esc(L.title)}</span></span><span class="bd">${licon(k)}<p>${esc(LDESC[k])}</p></span><span class="hmdots" aria-label="${L.concepts.filter(c=>st.done[c.g]).length} of ${L.concepts.length} concepts done">${L.concepts.map(c=>`<i class="${st.done[c.g]?'on':''}"></i>`).join('')}</span></button>`).join('')}
+    <button class="hmcard drill rv-in" id="hmDrill"><span class="hd">${HI.siren}<span><span class="lt" style="background:#fff;color:#c8161d;display:inline-block;margin-bottom:4px">(k)</span><br><span class="tt">Start drill</span></span></span><span class="bd"><p>Take a 35-question practice exam, drawn like the real one. 26 correct passes.</p></span><span class="hmdots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></button>
+  </div>
+  ${sec('How this course works')}
+  <div class="hmpath rv-in">
+    <button class="hmstep on" data-s="lessons"><span class="ic">${STEPI.learn}</span><b>Learn</b><small>Key concepts</small></button>
+    <button class="hmstep" data-s="radio"><span class="ic">${STEPI.practice}</span><b>Practice</b><small>Radio drills</small></button>
+    <button class="hmstep" data-s="qbank"><span class="ic">${STEPI.evaluate}</span><b>Evaluate</b><small>Practice exams</small></button>
+    <button class="hmstep" data-s="facts"><span class="ic">${STEPI.apply}</span><b>Apply</b><small>Get licensed</small></button>
+  </div>
+  ${sec('Exam essentials')}
+  <div class="hmfacts" id="hmFacts">
+    <div class="hmfact rv-in"><div class="hmk">The exam</div><h4>35 questions, 26 to pass</h4><p>Multiple choice, one question from each of the 35 topic groups. No Morse code and no prerequisites.</p></div>
+    <div class="hmfact rv-in"><div class="hmk">The pool</div><h4>NCVEC 2026–2030</h4><p>409 questions, used for exams from July 1, 2026 to June 30, 2030, including the February 19, 2026 errata. Every one is in the question bank.</p></div>
+    <div class="hmfact rv-in"><div class="hmk">Study time</div><h4>About 10–20 hours</h4><p>Many people are ready after 2 to 4 weeks of short daily sessions with a current-pool tool.</p></div>
+    <div class="hmfact w2 rv-in"><div class="hmk">Your privileges</div><h4>Every band above 50 MHz</h4><p>Including VHF and UHF repeaters. On HF you get CW on parts of 80, 40, 15 and 10 m, plus SSB voice on 28.300–28.500 MHz and data on 28.000–28.300 MHz, at up to 200 W PEP.</p></div>
+    <div class="hmfact rv-in"><div class="hmk">Getting licensed</div><div class="hmflow"><span>Study</span><em>›</em><span>VE session</span><em>›</em><span>Pass</span><em>›</em><span>$35 FCC fee</span><em>›</em><span>Call sign</span></div><p>Find a Volunteer Examiner session, in person or online. Some VE teams also charge a small session fee. After you pass, pay the FCC fee and your call sign is issued.</p></div>
+  </div>
+  ${sec('Recommended path')}
+  <ol class="hmlist num">
+    <li class="rv-in"><span>Work through the <b>10 lessons</b> in order, or play the <button class="lk" data-s="pod">podcast</button> and snap to each lesson as it comes up.</span></li>
+    <li class="rv-in"><span>Drill your weak topics in the <button class="lk" data-s="qbank">question bank</button>. Retry the ones you miss until they stick.</span></li>
+    <li class="rv-in"><span>Use the <button class="lk" data-s="radio">practice radio</button> for operating (T2) and privilege questions.</span></li>
+    <li class="rv-in"><span>Take <b>full 35-question practice exams</b> until you score in the mid-to-high 80s every time.</span></li>
+    <li class="rv-in"><span>Book a VE session. Pairing this with free HamStudy.org flashcards or a couple of timed exams elsewhere is a strong combination.</span></li>
+  </ol>
+  ${sec('Honest limitations')}
+  <ul class="hmlist cav">
+    <li class="rv-in"><span><b>Concise, not exhaustive.</b> If you like long reading, pair it with a full text such as the ARRL License Manual, Gordon West’s book or the free HamStudy HamBook.</span></li>
+    <li class="rv-in"><span><b>Simple progress tracking.</b> There is no spaced-repetition engine like HamStudy.org or HamTestOnline, and no published pass-rate data.</span></li>
+    <li class="rv-in"><span><b>One podcast episode.</b> It is a single 25-minute overview, not a multi-hour series.</span></li>
+    <li class="rv-in"><span><b>Cross-check anything odd.</b> The notes and slides follow the pool, but compare against the official question text if something looks off.</span></li>
+    <li class="rv-in"><span><b>Practice exams matter most.</b> Many people who fail had the material but too little exam simulation.</span></li>
+  </ul>
+  <p class="hmbl rv-in">Bottom line: used fully, especially the question bank and practice exams, this gets most people to a pass on the first or second try. It is not magic, and no tool guarantees a score.</p>
+  <button class="hmbig" id="hmBig">${HI.play}<span>${begin}</span></button>
+  <p class="hmfoot">OperatorHF<i></i>Train. Prepare. Communicate.</p>`;
+  const R=$('home');
+  $('hmGo').onclick=$('hmBig').onclick=()=>C.go();
+  $('hmProg').onclick=openProfile;
+  $('hmDrill').onclick=()=>COURSES.qbank.go();
+  R.querySelectorAll('.hmcard[data-li]').forEach(b=>b.onclick=()=>{go(+b.dataset.li,0,0);toLessons()});
+  R.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>toPart(b.dataset.p));
+  R.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(s==='facts')$('hmFacts').scrollIntoView({behavior:'smooth',block:'start'});else if(s==='lessons')C.go();else COURSES[s].go()});
+  hmReveal();hmPar();
 }
+/* reveal on scroll, and a light parallax on the hero layers */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let hmIO=null;
+function hmReveal(){
+  const els=$('home').querySelectorAll('.rv-in');
+  if(RM.matches||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  if(hmIO)hmIO.disconnect();
+  hmIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');hmIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  els.forEach((e,k)=>{e.style.transitionDelay=(e.classList.contains('hmcard')?(k%3)*60:0)+'ms';hmIO.observe(e)});
+}
+let hmT=0;
+function hmPar(){
+  if(document.body.dataset.view!=='home'||RM.matches)return;
+  const y=Math.min(700,Math.max(0,-$('home').getBoundingClientRect().top+40));
+  $('home').querySelectorAll('[data-par]').forEach(el=>{el.style.transform=`translate3d(0,${(y*+el.dataset.par).toFixed(1)}px,0)`});
+}
+addEventListener('scroll',()=>{if(!hmT)hmT=requestAnimationFrame(()=>{hmT=0;hmPar()})},{passive:true});
+addEventListener('resize',()=>hmPar());
+
 /* ---------- profile: all progress lives here ---------- */
 function renderProfile(){
   if(!H)return;
