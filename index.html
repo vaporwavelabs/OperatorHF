@@ -1417,6 +1417,7 @@ body.fqgate .fq [data-fqgo]{display:none}
         <div class="scen" id="scen"></div>
         <div id="lesson"></div>
         <label class="voice"><input type="checkbox" id="voice"> Read incoming calls aloud</label>
+        <label class="voice"><input type="checkbox" id="sfx" checked> Radio button sounds</label>
       </div>
     </div>
   </div>
@@ -1728,10 +1729,10 @@ function selPart(p,fromHotspot){
     else if(d==='ptt')$('ptt').click();
     else if(d==='moni')moni();});
 }
-function power(){PWR=!PWR;$('rv').classList.toggle('off',!PWR);if(!PWR){R.tx=false;R.rx=false;draw()}toast(PWR?'Radio on. Volume '+VOL+' of 8.':'Radio off. Turn the knob to switch it back on.')}
-function vol(d){if(!PWR){toast('The radio is off. Turn the knob clockwise to switch it on.');return}VOL=Math.max(0,Math.min(8,VOL+d));window.RVOL=VOL;toast(`Volume ${VOL} of 8`+(VOL===0?'. You will not hear incoming calls.':''))}
+function power(){PWR=!PWR;PWR?SFX.powerOn():SFX.powerOff();$('rv').classList.toggle('off',!PWR);if(!PWR){R.tx=false;R.rx=false;draw()}toast(PWR?'Radio on. Volume '+VOL+' of 8.':'Radio off. Turn the knob to switch it back on.')}
+function vol(d){if(!PWR){toast('The radio is off. Turn the knob clockwise to switch it on.');return}SFX.tick();VOL=Math.max(0,Math.min(8,VOL+d));window.RVOL=VOL;toast(`Volume ${VOL} of 8`+(VOL===0?'. You will not hear incoming calls.':''))}
 let monT;
-function moni(){if(!PWR){toast('The radio is off. Turn the knob to switch it on.');return}clearTimeout(monT);const s0=R.sql;if(s0===0){toast('Squelch is already fully open.');return}R.sql=0;R.lastSql=s0;draw();toast('Monitor: squelch open. You hear the background noise and any weak signal under it.');monT=setTimeout(()=>{R.sql=R.lastSql;draw()},3000)}
+function moni(){if(!PWR){toast('The radio is off. Turn the knob to switch it on.');return}clearTimeout(monT);const s0=R.sql;if(s0===0){toast('Squelch is already fully open.');return}R.sql=0;R.lastSql=s0;SFX.hiss(3000);draw();toast('Monitor: squelch open. You hear the background noise and any weak signal under it.');monT=setTimeout(()=>{R.sql=R.lastSql;draw()},3000)}
 window.RVOL=VOL;
 /* block the controls while the radio is off */
 $('rv').addEventListener('click',e=>{if(PWR)return;const t=e.target.closest('.kk,#pttSide,.hs[data-p=ptt],.hs[data-p=moni]');if(t){e.stopPropagation();e.preventDefault();toast('The radio is off. Turn the knob clockwise to switch it on.')}},true);
@@ -1757,13 +1758,38 @@ st.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==pid)return;con
 const end=()=>{x0=null;st.classList.remove('drag')};st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
 st.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);}
 const cur=()=>R[R.act];
+/* ---------- radio sound effects (synthesized, no audio files) ---------- */
+const SFX=(()=>{let ac=null,en=true;try{en=localStorage.getItem('ham-radio-sfx')!=='0'}catch(e){}
+ const ctx=()=>{if(!en)return null;if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ac=new C()}catch(e){return null}}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+ const tone=(f,d,{t=0,g=.16,type='square',a=.004}={})=>{const c=ctx();if(!c)return;const t0=c.currentTime+t,o=c.createOscillator(),v=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+a);v.gain.setValueAtTime(g,t0+Math.max(a,d-.008));v.gain.linearRampToValueAtTime(0,t0+d);o.connect(lp).connect(v).connect(c.destination);o.start(t0);o.stop(t0+d+.02)};
+ let nb=null;const buf=c=>{if(nb)return nb;nb=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return nb};
+ const noise=(d,{t=0,g=.2,f=2200,q=.7,dec=true,a=.003}={})=>{const c=ctx();if(!c)return;const t0=c.currentTime+t,s=c.createBufferSource(),bp=c.createBiquadFilter(),v=c.createGain();s.buffer=buf(c);s.loop=true;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+a);if(dec)v.gain.exponentialRampToValueAtTime(.001,t0+d);else{v.gain.setValueAtTime(g,t0+d-.03);v.gain.linearRampToValueAtTime(0,t0+d)}s.connect(bp).connect(v).connect(c.destination);s.start(t0);s.stop(t0+d+.05)};
+ const vg=()=>.04+.32*((window.RVOL==null?5:window.RVOL)/8);
+ return{
+  get enabled(){return en},
+  set(v){en=!!v;try{localStorage.setItem('ham-radio-sfx',en?'1':'0')}catch(e){}if(en)this.ok()},
+  key(k){if(/^\d$/.test(k))tone(1180+(+k%3)*25,.055);else if(k==='up'||k==='down')tone(k==='up'?1480:1320,.035);else tone(1000,.07)},
+  ok(){tone(1200,.05);tone(1600,.07,{t:.07})},
+  err(){tone(420,.11,{g:.18});tone(420,.11,{t:.15,g:.18})},
+  click(){noise(.025,{g:.35,f:3500,q:1.2})},
+  pttDown(){noise(.02,{g:.3,f:2800,q:1.5});tone(1750,.04,{t:.02,g:.05,type:'sine'})},
+  tail(){noise(.17,{g:vg(),f:1800,q:.5})},
+  open(){noise(.07,{g:vg()*.8,f:1800,q:.5})},
+  hiss(ms){noise(ms/1000,{g:vg()*.55,f:2000,q:.4,dec:false,a:.02})},
+  powerOn(){this.click();tone(880,.08,{t:.05,type:'sine',g:.14});tone(1320,.1,{t:.14,type:'sine',g:.14})},
+  powerOff(){this.click();tone(1320,.07,{t:.03,type:'sine',g:.12});tone(660,.1,{t:.11,type:'sine',g:.12})},
+  tick(){noise(.012,{g:.25,f:4200,q:2});tone(1100,.03,{t:.015,g:.07})},
+  scan(){for(let i=0;i<6;i++)noise(.012,{t:i*.06,g:.22,f:3800,q:2})}
+ }})();
+window.SFX=SFX;
 const MENU=[
  {k:'SQL',list:[0,1,2,3,4,5,6,7,8,9],get:()=>R.sql,set:v=>R.sql=v,show:v=>'SQL '+v},
  {k:'OFFSET DIR',list:['','+','-'],get:()=>cur().dir,set:v=>cur().dir=v,show:v=>v===''?'OFF':v==='+'?'+ PLUS':'- MINUS'},
  {k:'OFFSET',list:[600,1000,1600,5000],get:()=>cur().off,set:v=>cur().off=v,show:v=>(v/1000).toFixed(3)},
  {k:'CTCSS TONE',list:TONES,get:()=>cur().tone,set:v=>cur().tone=v,show:v=>v?v.toFixed(1)+' Hz':'OFF'},
  {k:'POWER',list:[0,1],get:()=>R.pow,set:v=>R.pow=v,show:v=>v?'HIGH':'LOW'},
- {k:'STEP',list:[5,12.5,25],get:()=>R.step,set:v=>R.step=v,show:v=>v+' kHz'}
+ {k:'STEP',list:[5,12.5,25],get:()=>R.step,set:v=>R.step=v,show:v=>v+' kHz'},
+ {k:'BEEP',list:[1,0],get:()=>SFX.enabled?1:0,set:v=>{SFX.set(!!v);const b=document.getElementById('sfx');if(b)b.checked=!!v},show:v=>v?'ON':'OFF'}
 ];
 const inRange=f=>(f>=136000&&f<=174000)||(f>=400000&&f<=520000);
 const txFreq=s=>{const o=s.dir==='+'?s.off:s.dir==='-'?-s.off:0;return R.rev?s.f:s.f+o};
@@ -1805,12 +1831,12 @@ function toast(t){let el=document.querySelector('.toast');if(!el){el=document.cr
 
 /* ---------- keys ---------- */
 function key(k){
-  const s=cur();
+  SFX.key(k);const s=cur();
   if(/^\d$/.test(k)){
     if(R.menu>=0){toast('Use ▲▼ to change a setting, EXIT to leave the menu.');return}
     if(s.mode==='MR'){toast('Memory mode: use ▲▼ to change channel, or VFO/MR for frequency entry.');return}
     R.entry+=k;
-    if(R.entry.length===6){const f=+R.entry;R.entry='';if(inRange(f)){s.f=f;R.rev=false}else toast(`${mhz(f)} MHz is outside this radio's range (136–174 and 400–520 MHz).`)}
+    if(R.entry.length===6){const f=+R.entry;R.entry='';if(inRange(f)){s.f=f;R.rev=false;SFX.ok()}else SFX.err(),toast(`${mhz(f)} MHz is outside this radio's range (136–174 and 400–520 MHz).`)}
   }else if(k==='menu'){R.entry='';R.menu=(R.menu+1)%MENU.length}
   else if(k==='exit'){R.menu=-1;R.entry=''}
   else if(k==='up'||k==='down'){
@@ -1821,11 +1847,12 @@ function key(k){
   }else if(k==='vfo'){R.menu=-1;R.entry='';if(s.mode==='VFO'){s.save={f:s.f,dir:s.dir,off:s.off,tone:s.tone};s.mode='MR';loadCh(s)}else{s.mode='VFO';Object.assign(s,s.save||{})}}
   else if(k==='ab'){R.menu=-1;R.entry='';R.act=R.act==='A'?'B':'A';R.rev=false}
   else if(k==='rev'){if(!s.dir){toast('Reverse only matters with a repeater offset set.');return}R.rev=!R.rev;toast(R.rev?`Reverse on: listening on the repeater input, ${mhz(rxFreq(s))} MHz (T2B01).`:'Reverse off.')}
-  else if(k==='scan'){const act=[146520,146550,146580,146940,446000];const nx=act.find(f=>f>s.f)||act[0];if(s.mode==='MR')toast('Scan works in VFO mode here.');else{s.f=nx;toast(`Scan stopped on activity: ${mhz(nx)} MHz.`)}}
+  else if(k==='scan'){SFX.scan();const act=[146520,146550,146580,146940,446000];const nx=act.find(f=>f>s.f)||act[0];if(s.mode==='MR')toast('Scan works in VFO mode here.');else{s.f=nx;toast(`Scan stopped on activity: ${mhz(nx)} MHz.`)}}
   draw();progress();
 }
 function loadCh(s){const c=CH[s.ch];Object.assign(s,{f:c.f,dir:c.dir,off:c.off,tone:c.tone})}
 document.querySelectorAll('.rv [data-key]').forEach(b=>b.onclick=()=>key(b.dataset.key));
+$('sfx').checked=SFX.enabled;$('sfx').onchange=e=>SFX.set(e.target.checked);
 
 /* ---------- operator ---------- */
 const NATO={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu',0:'Zero',1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine'};
@@ -1925,7 +1952,7 @@ let cur_L=null,si=0,clock=0,score={ok:0,tot:0},tried=false,opened=false,fb=null,
 const done={};
 try{Object.assign(done,JSON.parse(localStorage.getItem('ham-radio-v1')||'{}'))}catch(e){}
 function speak(t){if(!$('voice').checked)return;try{const u=new SpeechSynthesisUtterance(t);u.rate=1.05;u.volume=(window.RVOL==null?5:window.RVOL)/8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function rx(from,text){R.rx=true;R.sig=4;draw();const t=fill(text);log.push({c:'in',from,t});speak(t);renderLesson();setTimeout(()=>{R.rx=false;R.sig=0;draw()},1800)}
+function rx(from,text){SFX.open();R.rx=true;R.sig=4;draw();const t=fill(text);log.push({c:'in',from,t});speak(t);renderLesson();setTimeout(()=>{R.rx=false;R.sig=0;draw();SFX.tail()},1800)}
 function start(id){cur_L=L.find(l=>l.id===id);si=0;clock=0;score={ok:0,tot:0};fb=null;log=[];enter()}
 function enter(){tried=false;opened=false;const st=cur_L.steps[si];if(st&&st.heard)setTimeout(()=>rx(st.heard[0],st.heard[1]),400);renderLesson();progress()}
 function progress(){
@@ -1934,9 +1961,9 @@ function progress(){
   if(st.checks)renderLesson();
 }
 function ptt(){
-  R.tx=true;draw();setTimeout(()=>{R.tx=false;draw()},900);
+  SFX.pttDown();R.tx=true;draw();setTimeout(()=>{R.tx=false;draw();SFX.tail()},900);
   const s=cur(),bad=txCheck(s);
-  if(bad){fb={t:bad};renderLesson();if(!cur_L)toast(bad);return}
+  if(bad){SFX.err();fb={t:bad};renderLesson();if(!cur_L)toast(bad);return}
   if(!cur_L){const b=bandOf(txFreq(s));toast(`Transmitting on ${mhz(txFreq(s))} MHz (${b.b}). Technicians may use voice here. Remember to identify.`);return}
   const st=cur_L.steps[si];if(!st){toast('Lesson complete. Pick another lesson.');return}
   if(st.need&&!st.need(s)){fb={t:st.hint(s)};renderLesson();return}
