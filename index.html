@@ -836,6 +836,106 @@ body[data-view=home] .hero{display:none}
   .hmbig{margin:22px 14px 0;width:calc(100% - 28px);min-height:64px}
 }
 
+
+/* folder tabs, gating and Try it tools */
+.ftabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;padding:6px 8px 0;margin:0 0 -1px;scrollbar-width:none;position:relative;z-index:1;scroll-behavior:smooth}
+.ftabs::-webkit-scrollbar{display:none}
+.ftab{flex:none;display:flex;align-items:center;gap:8px;max-width:210px;min-height:48px;padding:9px 14px 11px 10px;border:0;border-radius:14px 14px 0 0;background:#bdbab0;color:#1d1d1d;font:600 14px/1.15 'Inter Tight',Overpass,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;text-align:left;position:relative;box-shadow:inset 0 -6px 8px -8px rgba(0,0,0,.5)}
+.ftab::after{content:"";position:absolute;right:-7px;bottom:0;width:14px;height:100%;background:inherit;clip-path:polygon(0 0,0 100%,100% 100%);border-top-right-radius:14px}
+.ftab .fl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.ftab .fn{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#141414;color:#f6f5f1;font:700 12px 'IBM Plex Mono',monospace}
+.ftab .fn svg{width:14px;height:14px}
+.ftab.ov{padding-left:14px}
+.ftab.done .fn{background:#1f8a4c}
+.ftab.lock{background:#4a4a4f;color:#bdbdc2}
+.ftab.lock .fn{background:transparent;color:#d0d0d4}
+.ftab[aria-selected=true]{background:#f6f5f1;color:#111;box-shadow:none;z-index:2}
+.ftab[aria-selected=true].lock{color:#555}.ftab[aria-selected=true].lock .fn{color:#555}
+.ftab:focus-visible{outline:3px solid #ffb02e;outline-offset:-3px}
+#lmain .car{border-radius:0 0 20px 20px}
+.cmid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.cmid .cdots{margin:0}
+.edcell.locked{opacity:.55}
+.edcell.locked .edk::before{content:"🔒 "}
+.edhead{display:block}
+.edhead.big h2{font-size:clamp(40px,7.4vw,68px);line-height:.95}
+.edhead .edk{margin-bottom:8px;color:#e2470f}
+.edcols h3{font-size:clamp(19px,2.2vw,23px);margin:6px 0 8px;letter-spacing:-.02em}
+.edt{font-size:clamp(21px,2.6vw,27px)}
+.edlock{display:flex;gap:14px;align-items:center;border:1.5px dashed #9b9b97;padding:14px;background:#efeee9}
+.edlock svg{width:40px;height:40px;flex:none;color:#141414}
+.bigbtn.edgo:disabled{opacity:.4;cursor:not-allowed}
+/* Try it tools */
+.tw{color:#141414;font:400 15px/1.45 Overpass,system-ui,sans-serif}
+.tw button{font:inherit;cursor:pointer}
+.twseg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.twseg button{border:1.5px solid #141414;background:transparent;color:#141414;padding:8px 12px;min-height:44px;font:600 14px 'IBM Plex Mono',monospace}
+.twseg button[aria-pressed=true]{background:#141414;color:#f6f5f1}
+.twrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.twf{display:flex;flex-direction:column;gap:6px;font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#333}
+.twf.wide{margin-bottom:12px}
+.twi{display:flex;align-items:center;border:1.5px solid #141414;background:#fff}
+.twi input,.twf select{flex:1;min-width:0;border:0;background:#fff;font:500 20px 'IBM Plex Mono',monospace;padding:10px 12px;color:#141414;min-height:48px;width:100%}
+.twf select{border:1.5px solid #141414;font-size:15px}
+.twi b{padding:0 12px;font:600 15px 'IBM Plex Mono',monospace}
+.twf input[type=range]{width:100%;accent-color:#ff5a1f;height:36px}
+.twout{margin-top:14px;background:#141414;color:#f6f5f1;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.twout .twk{font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#ffb38a}
+.twout b{font:600 clamp(24px,5vw,32px)/1.1 'IBM Plex Mono',monospace}
+#bdOut b{font-size:clamp(17px,3.8vw,21px);line-height:1.3}
+.twout b.ph{font-size:clamp(17px,3.8vw,22px);line-height:1.35}
+.twout p{margin:4px 0 0;font-size:15px;color:#e6e6e6}
+.twpre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase}
+.twpre button{color:#141414;border:1px solid #9b9b97;background:#fff;padding:7px 10px;min-height:40px;font:500 13px 'IBM Plex Mono',monospace;text-transform:none}
+.twnote{margin:12px 0 0;font:400 13px/1.5 'IBM Plex Mono',monospace;color:#333;display:flex;gap:12px;align-items:center}
+.twnote .tri{width:96px;flex:none}.tri text{font:700 22px 'Inter Tight',sans-serif;fill:currentColor}
+.twh{margin:20px 0 8px;font:700 18px 'Inter Tight',sans-serif}
+.twtab{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid #9b9b97;border-left:1px solid #9b9b97}
+.twtab>div{padding:9px 10px;border-right:1px solid #9b9b97;border-bottom:1px solid #9b9b97;display:flex;flex-direction:column;gap:2px;min-width:0}
+.twtab>div.on{background:#ffe7d9}
+.twtab span{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.twtab b{font:600 15px 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.twtab.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.twmatch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.twcol{display:flex;flex-direction:column;gap:8px}
+.tsym,.tname{border:1.5px solid #141414;background:#fff;min-height:56px;padding:6px 10px;color:#141414}
+.tsym svg{width:100%;max-width:120px;height:40px}
+.tname{font:600 14px/1.2 'IBM Plex Mono',monospace!important;text-align:left}
+.tsym.sel{background:#ffe7d9;border-color:#ff5a1f;box-shadow:0 0 0 2px #ff5a1f}
+.tsym.ok,.tname.ok{background:#dff3e6;border-color:#1f8a4c;color:#1f6b3c}
+.tname.bad,.twopts button.bad{background:#ffdcdc;border-color:#c8161d;animation:twshake .3s}
+@keyframes twshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.twwave,.twant{margin-top:12px;border:1px solid #9b9b97;background:#fff;color:#141414;padding:6px}
+.twwave svg{width:100%;height:60px;display:block;color:#ff5a1f}
+.twant svg{width:100%;height:70px;display:block}
+.twbars{display:flex;flex-direction:column;gap:8px}
+.twbars button{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid #141414;background:#fff;padding:8px 10px;min-height:48px;text-align:left;color:#141414}
+.twbars button span{font:600 13px 'IBM Plex Mono',monospace}
+.twbars i{height:14px;background:#ff5a1f;display:block}
+.twbars b{font:600 13px 'IBM Plex Mono',monospace}
+.twbars button[aria-pressed=true]{background:#ffe7d9}
+.twbands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.twbands button{border:1.5px solid #141414;background:#fff;padding:8px 4px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#141414}
+.twbands button b{font:700 16px 'Inter Tight',sans-serif}
+.twbands button span{font:500 10px 'IBM Plex Mono',monospace;color:#666}
+.twbands button.hf{border-style:dashed}
+.twbands button[aria-pressed=true]{background:#141414;color:#f6f5f1}.twbands button[aria-pressed=true] span{color:#ffb38a}
+.twdrill{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:stretch}
+.twbig{display:grid;place-items:center;background:#ff5a1f;color:#141414;font:800 56px 'Inter Tight',sans-serif}
+.twopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.twopts button{border:1.5px solid #141414;background:#fff;min-height:48px;font:600 15px 'IBM Plex Mono',monospace;color:#141414}
+.twopts button.ok{background:#dff3e6;border-color:#1f8a4c}
+@media(max-width:760px){
+  .ftab{max-width:170px;min-height:46px;font-size:13px;padding:8px 12px 10px 8px}
+  .ftab .fl{max-width:110px}
+  .edhead.big h2{font-size:42px}
+  .edcols h3{font-size:20px}
+  .twbands{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .twbars button{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}
+  .twdrill{grid-template-columns:74px minmax(0,1fr)}.twbig{font-size:44px}
+  .twnote .tri{width:76px}
+}
+
 </style>
 
 </head><body>
@@ -1589,7 +1689,7 @@ function nav(){
   $('lsel').innerHTML=LESSONS.map((l,k)=>`<option value="${k}"${!suppId&&k===st.li?' selected':''}>Lesson ${l.n}: ${esc(l.title)} (${l.concepts.filter(c=>st.done[c.g]).length}/${l.concepts.length})</option>`).join('')+`<option value="x"${suppId?' selected':''}>Podcast extras (follow-along pages)</option>`;
 }
 $('lsel').onchange=e=>e.target.value==='x'?showSupp(suppId||'intro'):go(+e.target.value,0,0);
-function go(li,ci,pg){suppId=null;st.li=li;st.ci=ci;st.pg=pg??ci+1;phase='slide';quiz=null;save();nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
+function go(li,ci,tab){suppId=null;st.li=li;st.ci=ci;st.tab=tab??ci+1;st.pg=0;phase='slide';quiz=null;save();nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
 const ED={
 T5A:[['The push','Voltage'],['The flow','Current'],[['Voltage','Volts (E)','Electrical pressure'],['Current','Amperes (I)','Flow of electrons'],['Power','Watts (P)','Rate energy is used'],['Frequency','Hertz (Hz)','AC cycles per second'],['Good conductor','Copper, metals','Many free electrons']]],
 T5B:[['Metric steps','Prefixes'],['Ratios','Decibels'],[['Milli','1/1,000','1.5 A = 1,500 mA'],['Micro','1/1,000,000','1,000,000 pF = 1 µF'],['Kilo / Mega','×1,000 / ×1,000,000','3,525 kHz = 3.525 MHz'],['Double power','+3 dB','Half = −3 dB'],['Ten times power','+10 dB','×100 = +20 dB']]],
@@ -1628,21 +1728,137 @@ T0B:[['Climbing','Towers'],['Clearance','Power lines'],[['Climb alone','Never','
 T0C:[['Physics','Non-ionizing'],['Limits','Exposure'],[['RF energy','Non-ionizing','Heats tissue'],['Lowest limits','30–300 MHz','Exam: 50 MHz'],['Depends on','Frequency, power, distance','Pattern, duty cycle'],['Half duty cycle','2× power density',''],['Responsible','Station licensee','Re-evaluate on changes']]]
 };
 
-/* ---------- lessons as editorial carousels: cover, one page per concept, quiz last ---------- */
+/* ---------- interactive "Try it" tools inside lessons ---------- */
+const SIP=[[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+function eng(v,u){if(!isFinite(v))return'—';if(v===0)return'0 '+u;const a=Math.abs(v);for(const [f,p] of SIP)if(a>=f*0.9995)return`${+(v/f).toPrecision(4)} ${p}${u}`;return`${+(v/1e-12).toPrecision(4)} p${u}`}
+const numIn=(id,lab,u,val)=>`<label class="twf"><span>${lab}</span><span class="twi"><input type="number" inputmode="decimal" step="any" id="${id}" value="${val}"><b>${u}</b></span></label>`;
+/* a solver: pick the unknown, type the other two */
+function solver(el,V,F,pre,note){
+  let un=Object.keys(V)[0];
+  el.innerHTML=`<div class="twseg" role="group" aria-label="Solve for">${Object.keys(V).map(k=>`<button data-k="${k}">Find ${V[k][0].toLowerCase()} (${k})</button>`).join('')}</div>
+  <div class="twrow" id="twIns"></div><div class="twout" id="twOut" aria-live="polite"></div>
+  ${pre?`<div class="twpre"><span>Examples:</span>${pre.map((p,k)=>`<button data-p="${k}">${p[0]}</button>`).join('')}</div>`:''}${note?`<p class="twnote">${note}</p>`:''}`;
+  const vals={};Object.keys(V).forEach(k=>vals[k]=V[k][2]);
+  const draw=()=>{el.querySelectorAll('.twseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===un));
+    el.querySelector('#twIns').innerHTML=Object.keys(V).filter(k=>k!==un).map(k=>numIn('tw'+k,`${V[k][0]} (${k})`,V[k][1],vals[k])).join('');
+    el.querySelectorAll('#twIns input').forEach(i=>i.oninput=()=>{vals[i.id.slice(2)]=parseFloat(i.value);calc()});calc()};
+  const calc=()=>{const r=F[un][0](vals);el.querySelector('#twOut').innerHTML=`<span class="twk">${F[un][1]}</span><b>${un} = ${eng(r,V[un][1])}</b>`};
+  el.querySelectorAll('.twseg button').forEach(b=>b.onclick=()=>{un=b.dataset.k;draw()});
+  el.querySelectorAll('.twpre button').forEach(b=>b.onclick=()=>{const p=pre[+b.dataset.p];un=p[1];Object.assign(vals,p[2]);draw()});
+  draw();
+}
+const BANDS=[
+ ['80 m','3.525–3.600 MHz','CW only','200 W PEP. One of four HF slices Technicians get.'],
+ ['40 m','7.025–7.125 MHz','CW only','200 W PEP.'],
+ ['15 m','21.025–21.200 MHz','CW only','200 W PEP.'],
+ ['10 m','28.000–28.500 MHz','CW, RTTY and data on 28.000–28.300; SSB voice and CW on 28.300–28.500','200 W PEP. The only HF band where Technicians may use voice.'],
+ ['6 m','50–54 MHz','All modes; 50.0–50.1 MHz is CW only','The “magic band”: sporadic-E openings in summer.'],
+ ['2 m','144–148 MHz','All modes; 144.0–144.1 MHz is CW only','The most popular band for handhelds and repeaters. 146.520 MHz is the FM calling frequency.'],
+ ['1.25 m','222–225 MHz','All modes','Quieter repeaters and simplex.'],
+ ['70 cm','420–450 MHz','All modes','Amateurs share it as secondary users, so avoid interfering with primary users. 446.000 MHz is the FM calling frequency.'],
+ ['33 cm','902–928 MHz','All modes','Shared with unlicensed devices and industrial users.'],
+ ['23 cm','1240–1300 MHz','All modes','Microwave: line of sight.']];
+const BANDHZ=[[3.5,4],[7,7.3],[21,21.45],[28,29.7],[50,54],[144,148],[222,225],[420,450],[902,928],[1240,1300]];
+const bandOf=f=>{const k=BANDHZ.findIndex(([a,b])=>f>=a&&f<=b);return k<0?null:BANDS[k][0]};
+const SYM={
+'Resistor':'<path d="M0 20H16L20 10L28 30L36 10L44 30L52 10L60 30L64 20H80"/>',
+'Variable resistor':'<path d="M0 20H16L20 10L28 30L36 10L44 30L52 10L60 30L64 20H80"/><path d="M22 36L58 4M58 4l-9 2M58 4l-3 9"/>',
+'Capacitor':'<path d="M0 20H36M36 6V34M44 6V34M44 20H80"/>',
+'Inductor':'<path d="M0 20H14a6.5 6.5 0 0 1 13 0a6.5 6.5 0 0 1 13 0a6.5 6.5 0 0 1 13 0a6.5 6.5 0 0 1 13 0H80"/>',
+'Diode':'<path d="M0 20H30M50 20H80M30 8V32L50 20Z M50 8V32"/>',
+'LED':'<path d="M0 20H28M48 20H80M28 8V32L48 20Z M48 8V32M44 6l8-6M52 10l8-6M52 0h-4M52 0v4M60 4h-4M60 4v4"/>',
+'Battery':'<path d="M0 20H32M32 6V34M40 13V27M48 6V34M56 13V27M56 20H80"/>',
+'Switch':'<path d="M0 20H24M32 18L54 6M58 20H80"/><circle cx="28" cy="20" r="3"/><circle cx="56" cy="20" r="3"/>',
+'NPN transistor':'<circle cx="44" cy="20" r="17"/><path d="M8 20H36M36 9V31M36 15L52 5V0M36 25L52 35V40M52 35l-8-1M52 35l-3-7"/>',
+'Antenna':'<path d="M40 40V14M40 14L26 2M40 14L54 2M40 14V2"/>',
+'Ground':'<path d="M40 0V18M22 18H58M28 25H52M34 32H46"/>',
+'Fuse':'<path d="M0 20H80"/><rect x="24" y="13" width="32" height="14"/>'};
+const PHON='Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu'.split(' ');
+const DIG='Zero One Two Three Four Five Six Seven Eight Nine'.split(' ');
+const spell=s=>[...s.toUpperCase()].map(ch=>/[A-Z]/.test(ch)?PHON[ch.charCodeAt(0)-65]:/[0-9]/.test(ch)?DIG[+ch]:ch==='/'?'Stroke':'').filter(Boolean).join(' · ');
+const TRY={
+T5B:{t:'Prefix converter',d:'Type a value, pick its prefix, and see it in every other unit. Each step is ×1,000.',m(el){
+  el.innerHTML=`<div class="twrow">${numIn('pv','Value','',1.5)}<label class="twf"><span>Unit</span><select id="pu">${[['G','giga'],['M','mega'],['k','kilo'],['','base'],['m','milli'],['µ','micro'],['n','nano'],['p','pico']].map(([p,n],k)=>`<option value="${k}"${p==='m'?'':''}${k===3?' selected':''}>${n} (${p||'—'}) </option>`).join('')}</select></label><label class="twf"><span>Quantity</span><select id="pq"><option>A</option><option>V</option><option>Hz</option><option>F</option><option>Ω</option><option>W</option></select></label></div>
+  <div class="twtab" id="pOut"></div>
+  <h4 class="twh">Decibels</h4><div class="twseg" id="dbs">${[['×2','3'],['×4','6'],['×10','10'],['×100','20'],['½','−3']].map(([a,b])=>`<button data-db="${b}" data-r="${a}">${a} power</button>`).join('')}</div><div class="twout" id="dbOut"><span class="twk">Tap a power change</span><b>—</b></div>`;
+  const f=()=>{const v=parseFloat($('pv').value),k=+$('pu').value,u=$('pq').value,base=v*SIP[k][0];$('pOut').innerHTML=SIP.map(([m,p],j)=>`<div${j===k?' class="on"':''}><span>${p||'base'}${u}</span><b>${isFinite(base)?+(base/m).toPrecision(6):'—'} ${p}${u}</b></div>`).join('')};
+  ['pv','pu','pq'].forEach(id=>$(id).addEventListener('input',f));f();
+  el.querySelectorAll('#dbs button').forEach(b=>b.onclick=()=>{el.querySelectorAll('#dbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('dbOut').innerHTML=`<span class="twk">${b.dataset.r} the power</span><b>${b.dataset.db} dB</b>`});}},
+T5C:{t:'Power calculator',d:'Power equals current times voltage: P = I × E. Pick what to find, then type the other two.',m(el){solver(el,{P:['Power','W',138],I:['Current','A',10],E:['Voltage','V',13.8]},{P:[v=>v.I*v.E,'P = I × E'],I:[v=>v.P/v.E,'I = P ÷ E'],E:[v=>v.P/v.I,'E = P ÷ I']},[['13.8 V at 10 A','P',{I:10,E:13.8}],['120 W at 12 V','I',{P:120,E:12}],['60 W at 120 V','I',{P:60,E:120}]],'Watts Law is often remembered as “PIE”.')}},
+T5D:{t:'Ohm’s law calculator',d:'E = I × R. Cover the one you want on the triangle: E on top, I and R below.',m(el){solver(el,{E:['Voltage','V',12],I:['Current','A',0.5],R:['Resistance','Ω',24]},{E:[v=>v.I*v.R,'E = I × R'],I:[v=>v.E/v.R,'I = E ÷ R'],R:[v=>v.E/v.I,'R = E ÷ I']},[['90 V across 30 Ω','I',{E:90,R:30}],['2 A through 10 Ω','E',{I:2,R:10}],['12 V, 0.25 A','R',{E:12,I:0.25}]],'<svg class="tri" viewBox="0 0 120 92" aria-hidden="true"><path d="M60 4L116 88H4z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 56H94M60 56V88" stroke="currentColor" stroke-width="2.5"/><text x="60" y="46" text-anchor="middle">E</text><text x="40" y="80" text-anchor="middle">I</text><text x="80" y="80" text-anchor="middle">R</text></svg>')}},
+T6C:{t:'Match the symbols',d:'Tap a symbol, then tap its name. Get all six to finish the round.',m(el){
+  let sel=null,done=0,set;
+  const round=()=>{set=shuffled(Object.keys(SYM)).slice(0,6);done=0;sel=null;
+    el.innerHTML=`<div class="twmatch"><div class="twcol">${set.map(n=>`<button class="tsym" data-n="${esc(n)}" aria-label="Symbol"><svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${SYM[n]}</svg></button>`).join('')}</div><div class="twcol">${shuffled(set).map(n=>`<button class="tname" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></div><div class="twout" id="mOut"><span class="twk">Score</span><b>0 / 6</b></div><button class="btn" id="mNew" style="width:100%;margin-top:10px">New round</button>`;
+    el.querySelectorAll('.tsym').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;el.querySelectorAll('.tsym').forEach(x=>x.classList.toggle('sel',x===b));sel=b});
+    el.querySelectorAll('.tname').forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('ok'))return;if(sel.dataset.n===b.dataset.n){sel.classList.add('ok');sel.classList.remove('sel');b.classList.add('ok');done++;sel=null;$('mOut').innerHTML=`<span class="twk">${done===6?'All matched':'Score'}</span><b>${done} / 6</b>`}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500)}});
+    $('mNew').onclick=round};
+  round();}},
+T3B:{t:'Frequency and wavelength',d:'Slide the frequency. Wavelength in meters = 300 ÷ frequency in MHz. Higher frequency, shorter wave.',m(el){
+  el.innerHTML=`<label class="twf wide"><span>Frequency</span><input type="range" id="wf" min="0" max="1000" value="620"></label><div class="twout" id="wOut"></div><div class="twwave"><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path id="wPath" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>`;
+  const f=()=>{const x=+$('wf').value/1000,fr=1.8*Math.pow(1300/1.8,x),lam=300/fr,b=bandOf(fr);
+    $('wOut').innerHTML=`<span class="twk">${fr<10?fr.toFixed(3):fr<100?fr.toFixed(2):fr.toFixed(1)} MHz${b?' · '+b+' band':''}</span><b>λ = ${lam<1?(lam*100).toFixed(1)+' cm':lam.toFixed(2)+' m'}</b>`;
+    const cyc=Math.max(1,Math.min(40,300/(lam*3.2)));let d='M0 30';for(let i=1;i<=300;i++)d+=` L${i} ${(30-22*Math.sin(i/300*cyc*2*Math.PI)).toFixed(1)}`;$('wPath').setAttribute('d',d)};
+  $('wf').oninput=f;f();}},
+T9A:{t:'Antenna length',d:'Slide to a frequency. A half-wave dipole is about 468 ÷ MHz feet; a quarter-wave vertical is 234 ÷ MHz feet.',m(el){
+  el.innerHTML=`<label class="twf wide"><span>Frequency</span><input type="range" id="af" min="0" max="1000" value="560"></label><div class="twtab two" id="aOut"></div><div class="twant"><svg viewBox="0 0 300 70" aria-hidden="true"><rect id="aL" y="30" height="6" fill="currentColor"/><rect id="aR" y="30" height="6" fill="currentColor"/><circle cx="150" cy="33" r="5" fill="#ff5a1f"/><path d="M150 38V70" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg></div><div class="twpre"><span>Jump to:</span>${[['6 m',50.1],['2 m',146],['70 cm',440]].map(([n,f])=>`<button data-f="${f}">${n} (${f} MHz)</button>`).join('')}</div>`;
+  const lo=28,hi=450,toX=f=>Math.log(f/lo)/Math.log(hi/lo)*1000;
+  const f=fr=>{fr=fr||lo*Math.pow(hi/lo,+$('af').value/1000);const hw=468/fr,qw=234/fr,b=bandOf(fr);
+    $('aOut').innerHTML=`<div><span>Frequency</span><b>${fr.toFixed(fr<100?2:1)} MHz${b?' · '+b:''}</b></div><div><span>Half-wave dipole</span><b>${hw.toFixed(2)} ft · ${(hw*12).toFixed(0)} in</b></div><div><span>Quarter-wave vertical</span><b>${qw.toFixed(2)} ft · ${(qw*12).toFixed(1)} in</b></div><div><span>Each dipole leg</span><b>${(hw/2).toFixed(2)} ft</b></div>`;
+    const w=Math.max(6,Math.min(140,hw/(468/lo)*140));$('aL').setAttribute('x',150-w);$('aL').setAttribute('width',w);$('aR').setAttribute('x',150);$('aR').setAttribute('width',w)};
+  $('af').oninput=()=>f();el.querySelectorAll('.twpre button').forEach(b=>b.onclick=()=>{$('af').value=toX(+b.dataset.f);f(+b.dataset.f)});f(146);$('af').value=toX(146);}},
+T8A:{t:'Signal bandwidth',d:'Tap a mode to compare how much spectrum it takes. The bars use a log scale.',m(el){
+  const M=[['CW','150 Hz',150,'Morse code: the narrowest common mode.'],['SSB voice','3 kHz',3000,'Single sideband removes the carrier and one sideband, so it is narrow and efficient. Used for weak-signal voice on HF and VHF.'],['FM voice (repeater)','10–15 kHz',12500,'Wider than SSB, but clear and simple. The usual mode on 2 m and 70 cm repeaters.'],['Fast-scan TV (AM)','6 MHz',6e6,'Amateur television is about as wide as a broadcast TV channel, so it lives on 70 cm and up.']];
+  el.innerHTML=`<div class="twbars">${M.map((m,k)=>`<button data-k="${k}"><span>${m[0]}</span><i style="width:${(8+92*Math.log10(m[2]/100)/Math.log10(6e6/100)).toFixed(1)}%"></i><b>${m[1]}</b></button>`).join('')}</div><div class="twout" id="bOut"><span class="twk">Tap a mode</span><b>—</b></div>`;
+  el.querySelectorAll('.twbars button').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.k];el.querySelectorAll('.twbars button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('bOut').innerHTML=`<span class="twk">${m[0]} · ${m[1]}</span><p>${m[3]}</p>`});}},
+T1B:{t:'Band explorer',d:'Tap a band to see where Technicians may operate and which modes are allowed.',m(el){
+  el.innerHTML=`<div class="twbands">${BANDS.map((b,k)=>`<button data-k="${k}" class="${k<4?'hf':'vu'}"><b>${b[0]}</b><span>${k<4?'HF':k<7?'VHF':'UHF'}</span></button>`).join('')}</div><div class="twout" id="bdOut"></div><p class="twnote">On all bands above 50 MHz, Technicians have full privileges, up to 1,500 W PEP.</p>`;
+  const sh=k=>{const b=BANDS[k];el.querySelectorAll('.twbands button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===k));$('bdOut').innerHTML=`<span class="twk">${b[0]} · ${b[1]}</span><b>${b[2]}</b><p>${b[3]}</p>`};
+  el.querySelectorAll('.twbands button').forEach(b=>b.onclick=()=>sh(+b.dataset.k));sh(5);}},
+T2A:{t:'Phonetic alphabet',d:'Spell your call sign the way you would on the air, then drill the letters.',m(el){
+  const myc=(($('myCall')&&$('myCall').value)||'KF1ABC').toUpperCase();
+  el.innerHTML=`<label class="twf wide"><span>Call sign</span><span class="twi"><input id="phC" value="${esc(myc)}" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10"></span></label><div class="twout" id="phOut"></div>
+  <h4 class="twh">Drill</h4><div class="twdrill"><div class="twbig" id="phL"></div><div class="twopts" id="phO"></div></div><div class="twout" id="phS"><span class="twk">Streak</span><b>0</b></div>`;
+  const s=()=>{$('phOut').innerHTML=`<span class="twk">Say it like this</span><b class="ph">${esc(spell($('phC').value))||'—'}</b>`};$('phC').oninput=s;s();
+  let streak=0;const q=()=>{const k=Math.floor(Math.random()*26),opts=shuffled([k,...shuffled([...Array(26).keys()].filter(x=>x!==k)).slice(0,3)]);
+    $('phL').textContent=String.fromCharCode(65+k);$('phO').innerHTML=opts.map(o=>`<button data-o="${o}">${PHON[o]}</button>`).join('');
+    $('phO').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===k;b.classList.add(ok?'ok':'bad');streak=ok?streak+1:0;$('phS').innerHTML=`<span class="twk">${ok?'Correct':'It is '+PHON[k]}</span><b>Streak ${streak}</b>`;setTimeout(q,ok?450:1100)})};q();}},
+T2B:{t:'Repeater offset',d:'A repeater listens on one frequency and transmits on another. Type its output and pick the offset direction to find where you transmit.',m(el){
+  el.innerHTML=`<div class="twseg" id="roB"><button data-b="2" aria-pressed="true">2 m (600 kHz)</button><button data-b="70">70 cm (5 MHz)</button></div><div class="twrow">${numIn('roF','Repeater output (you listen)','MHz',146.94)}</div><div class="twseg" id="roD"><button data-d="-1" aria-pressed="true">− offset</button><button data-d="1">+ offset</button></div><div class="twout" id="roOut"></div><p class="twnote">Many repeaters also need a CTCSS (PL) tone on your transmit signal before they will respond.</p>`;
+  let bd='2',dir=-1;const f=()=>{const o=bd==='2'?0.6:5,fr=parseFloat($('roF').value),tx=fr+dir*o;$('roOut').innerHTML=`<span class="twk">You transmit on</span><b>${isFinite(tx)?tx.toFixed(3):'—'} MHz</b>`};
+  el.querySelectorAll('#roB button').forEach(b=>b.onclick=()=>{bd=b.dataset.b;el.querySelectorAll('#roB button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('roF').value=bd==='2'?146.94:442.1;f()});
+  el.querySelectorAll('#roD button').forEach(b=>b.onclick=()=>{dir=+b.dataset.d;el.querySelectorAll('#roD button').forEach(x=>x.setAttribute('aria-pressed',x===b));f()});
+  $('roF').oninput=f;f();}}
+};
+
+/* ---------- lessons: a folder tab per concept, gated in order; each concept = learn, try it, mini quiz ---------- */
 const XSLIDE={T7A:[8],T7C:[9],T9B:[15]},COVER={1:1,7:2};
 const pad2=n=>String(n).padStart(2,'0');
 const ARROW='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32L30 10M14 10h16v16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 function slideBox(s,cap){const S=H.SLIDES[s-1];return`<button class="edfig" data-s="${s}"><img src="${H.slideSrc(s)}" alt="${esc(S[0])}" loading="lazy"><span class="edcap"><b>${esc(S[0])}</b>${esc(cap||S[1])}</span><span class="edzoom">Tap to enlarge</span></button>`}
 function band(l){return`<div class="edband" aria-hidden="true"><span class="edmark">${l.sub}</span><span class="edvert">Lesson ${pad2(l.n)} · ${esc(l.title)}</span>${ARROW}</div>`}
+/* gating: a concept opens once the one before it (across the whole course) is complete */
+const FLAT=LESSONS.flatMap((l,li)=>l.concepts.map((c,ci)=>({li,ci,g:c.g})));
+const fIdx=(li,ci)=>FLAT.findIndex(x=>x.li===li&&x.ci===ci);
+function isOpen(li,ci){const k=fIdx(li,ci);return k<=0||!!st.done[FLAT[k].g]||!!st.done[FLAT[k-1].g]}
+function nextUp(){const x=FLAT.find(x=>!st.done[x.g]&&isOpen(x.li,x.ci));return x||FLAT[FLAT.length-1]}
+const shortT=t=>t.split(/,| and /)[0];
+const seen={};
+function tabPages(li,tab){if(tab===0)return['cover'];const c=LESSONS[li].concepts[tab-1];if(!isOpen(li,tab-1))return['lock'];return['learn',...(TRY[c.g]?['try']:[]),'quiz']}
 function coverPage(l){
-  const qn=g=>H.D.qs.filter(q=>q.g===g).length;
+  const qn=g=>H.D.qs.filter(q=>q.g===g).length,nu=nextUp(),here=nu.li===st.li;
+  const stat=(c,i)=>st.done[c.g]?'Done':isOpen(st.li,i)?'Open':'Locked';
   return`<article class="ed">${band(l)}<div class="edmain">
   <div class="edtop">Lesson ${l.n} of ${LESSONS.length} · Pool ${l.sub}</div>
   <header class="edhead"><h2>${esc(l.title)}</h2><p class="edsub">${esc(l.why)}</p></header>
-  <div class="edcols">${l.concepts.map((c,i)=>`<button class="edcell" data-pg="${i+1}"><span class="edk">Concept ${i+1} · ${c.g}${st.done[c.g]?' · ✓':''}</span><span class="edt">${esc(c.title)}</span><span class="edb">${esc(c.hook)}</span></button>`).join('')}</div>
+  <div class="edcols">${l.concepts.map((c,i)=>`<button class="edcell${isOpen(st.li,i)?'':' locked'}" data-tab="${i+1}"><span class="edk">Concept ${i+1} · ${c.g} · ${stat(c,i)}</span><span class="edt">${esc(c.title)}</span><span class="edb">${esc(c.hook)}</span></button>`).join('')}</div>
   ${COVER[l.n]?`<div class="edaids one">${slideBox(COVER[l.n])}</div>`:''}
-  <div class="edtw"><table class="edtab"><thead><tr><th>In this lesson</th><th>Group</th><th>Status</th></tr></thead><tbody>${l.concepts.map(c=>`<tr><td>${esc(c.title)}</td><td>${c.g} · ${qn(c.g)} Q</td><td>${st.done[c.g]?'Done':'—'}</td></tr>`).join('')}<tr><td>Lesson quiz</td><td>${2*l.concepts.length} questions</td><td>Last page</td></tr></tbody></table></div>
-  <p class="edswipe">Swipe or tap Next to begin →</p></div></article>`;
+  <div class="edtw"><table class="edtab"><thead><tr><th>Concept</th><th>Pool</th><th>Status</th></tr></thead><tbody>${l.concepts.map((c,i)=>`<tr><td>${esc(c.title)}</td><td>${c.g} · ${qn(c.g)} Q</td><td>${stat(c,i)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="edpad"><p class="edb" style="margin-bottom:12px">Each concept has a lesson page${l.concepts.some(c=>TRY[c.g])?', a hands-on “Try it” page':''} and a 3-question mini quiz. Pass the quiz (2 of 3) to open the next concept.</p>
+  ${here?`<button class="bigbtn edgo" id="cvGo">${l.concepts.some(c=>st.done[c.g])?'Continue':'Start'} concept ${nu.ci+1}</button>`:l.concepts.every(c=>st.done[c.g])?`<p class="edb"><b>Lesson complete.</b></p>`:`<button class="bigbtn edgo" id="cvNu">Go to your next concept: lesson ${LESSONS[nu.li].n}, concept ${nu.ci+1}</button>`}</div>
+  </div></article>`;
 }
 function conceptPage(l,c,i){
   const E=ED[c.g]||[['Key idea',''],['Know it',''],[]],slides=[...(c.slide?[c.slide]:[]),...(XSLIDE[c.g]||[])];
@@ -1651,20 +1867,32 @@ function conceptPage(l,c,i){
   const safety=l.sub==='T0';
   const call=`<div class="edcall${safety?' haz':''}"><b>${safety?'Safety rule':'Remember'}</b>${esc(c.hook)}</div>${note?`<p class="edref">${esc(note)}</p>`:''}${c.radio?`<button class="edbtn" data-radio="${c.radio}">Practice it on the radio ↗</button>`:''}`;
   return`<article class="ed">${band(l)}<div class="edmain">
-  <div class="edtop">L${l.n} · ${c.g} · Concept ${i+1} of ${l.concepts.length}</div>
-  <header class="edhead"><h2>${esc(c.title)}</h2><p class="edsub">${esc(l.title)} · pool group ${c.g}</p></header>
+  <div class="edtop">L${l.n} · ${c.g} · Concept ${i+1} of ${l.concepts.length} · Learn</div>
+  <header class="edhead big"><p class="edk">Concept ${i+1}</p><h2>${esc(c.title)}</h2><p class="edsub">${esc(l.title)} · pool group ${c.g}</p></header>
   <div class="edcols two"><section><p class="edk">${esc(E[0][0])}</p><h3>${esc(E[0][1])}</h3><p class="edb">${esc(c.pts[0])} ${esc(c.pts[1])}</p></section><section><p class="edk">${esc(E[1][0])}</p><h3>${esc(E[1][1])}</h3><p class="edb">${esc(c.pts[2])} ${esc(c.pts[3])}</p></section></div>
   <div class="edaids${vis?'':' one'}">${vis?`<div class="edbox">${vis}</div>`:''}<div class="edbox">${call}</div></div>
   ${E[2].length?`<div class="edtw"><table class="edtab"><thead><tr><th>Key fact</th><th>Value</th><th>Remember</th></tr></thead><tbody>${E[2].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`:''}
   </div></article>`;
 }
-function quizPage(l){return`<article class="ed">${band(l)}<div class="edmain"><div class="edtop">L${l.n} · Lesson quiz</div><div id="qzBody"></div></div></article>`}
+function tryPage(l,c,i){const T=TRY[c.g];return`<article class="ed">${band(l)}<div class="edmain">
+  <div class="edtop">L${l.n} · ${c.g} · Concept ${i+1} · Try it</div>
+  <header class="edhead big"><p class="edk">Try it</p><h2>${esc(T.t)}</h2><p class="edsub">${esc(T.d)}</p></header>
+  <div class="edpad tw" id="tryBox"></div></div></article>`}
+function quizPage(l,c,i){return`<article class="ed">${band(l)}<div class="edmain"><div class="edtop">L${l.n} · ${c.g} · Concept ${i+1} · Mini quiz</div><div id="qzBody"></div></div></article>`}
+function lockPage(l,i){const k=fIdx(st.li,i),p=FLAT[k-1],pl=LESSONS[p.li],pc=pl.concepts[p.ci];
+  return`<article class="ed">${band(l)}<div class="edmain"><div class="edtop">L${l.n} · Concept ${i+1} · Locked</div>
+  <header class="edhead big"><p class="edk">Locked</p><h2>${esc(l.concepts[i].title)}</h2><p class="edsub">Finish the concept before this one to open it.</p></header>
+  <div class="edpad"><div class="edlock">${LOCK}<p class="edb">Complete <b>${esc(pc.title)}</b>${p.li!==st.li?` (lesson ${pl.n})`:''} and pass its mini quiz first.</p></div>
+  <button class="bigbtn edgo" id="lkGo" style="margin-top:14px">Go to ${esc(pc.title)}</button></div></div></article>`}
+function newQuiz(c){return{g:c.g,items:shuffled(H.D.qs.filter(q=>q.g===c.g)).slice(0,3),i:0,ans:[]}}
 function renderQuiz(){
-  const l=LESSONS[st.li],b=$('qzBody');if(!b)return;
+  const l=LESSONS[st.li],ci=st.tab-1,c=l.concepts[ci],b=$('qzBody');if(!b||!c)return;
+  if(quiz&&quiz.g!==c.g)quiz=null;
+  const pages=tabPages(st.li,st.tab),need=pages.length-1,sn=seen[c.g]||new Set(),ready=st.done[c.g]||[...Array(need).keys()].every(k=>sn.has(k));
   if(!quiz){
-    b.innerHTML=`<header class="edhead"><h2>Lesson quiz</h2><p class="edsub">${2*l.concepts.length} questions, 2 from each concept. Score 70% to pass.</p></header>
-    <div class="edpad"><button class="bigbtn edgo" id="startQ">Start the quiz</button><p class="edb" style="margin-top:12px">A concept is complete when you get both of its questions right, or one of them and pass the quiz overall.</p></div>`;
-    $('startQ').onclick=()=>{quiz={items:l.concepts.flatMap(c=>shuffled(H.D.qs.filter(q=>q.g===c.g)).slice(0,2)),i:0,ans:[]};renderQuiz();fitCar()};return;
+    b.innerHTML=`<header class="edhead big"><p class="edk">Mini quiz</p><h2>${esc(c.title)}</h2><p class="edsub">3 questions from pool group ${c.g}. Get 2 right to complete this concept${ci+1<l.concepts.length?' and open the next tab':''}.</p></header>
+    <div class="edpad">${st.done[c.g]?`<p class="edb" style="margin-bottom:12px">✓ You have completed this concept. You can retake the quiz any time.</p>`:''}<button class="bigbtn edgo" id="startQ"${ready?'':' disabled'}>Start the mini quiz</button>${ready?'':`<p class="edb" style="margin-top:10px">Go through the ${need>1?'lesson and Try it pages':'lesson page'} first.</p>`}</div>`;
+    $('startQ').onclick=()=>{quiz=newQuiz(c);renderQuiz();fitCar()};return;
   }
   if(quiz.i<quiz.items.length){
     const q=quiz.items[quiz.i],a=quiz.ans[quiz.i],fig=q.f?`<div class="qfig">${H.FIG[q.f]}</div>`:'';
@@ -1672,47 +1900,54 @@ function renderQuiz(){
     <p class="qq">${esc(q.q)}</p>${fig}<div class="qopts">${q.o.map((t,k)=>{let cl='';if(a!=null){if(k===q.a)cl=' right';else if(k===a)cl=' wrong'}return`<button class="qo${cl}" data-k="${k}"${a!=null?' disabled':''}><span class="l">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}</div>
     ${a!=null?`<div class="fb ${a===q.a?'good':'bad'}"><b>${a===q.a?'Correct':'Not quite. The answer is '+'ABCD'[q.a]+'.'}</b>${esc(q.e)}</div><button class="bigbtn edgo" id="nextQ">${quiz.i+1<quiz.items.length?'Next question':'See result'}</button>`:''}</div>`;
     b.querySelectorAll('.qo:not([disabled])').forEach(x=>x.onclick=()=>{quiz.ans[quiz.i]=+x.dataset.k;document.dispatchEvent(new CustomEvent('hamact',{detail:{q:1}}));renderQuiz();fitCar()});
-    if($('nextQ'))$('nextQ').onclick=()=>{quiz.i++;if(quiz.i>=quiz.items.length)finishQuiz();renderQuiz();fitCar();$('lmain').scrollIntoView({behavior:'smooth'})};
+    if($('nextQ'))$('nextQ').onclick=()=>{quiz.i++;if(quiz.i>=quiz.items.length){finishQuiz(c);render();return}renderQuiz();fitCar()};
     return;
   }
-  const sc=quiz.ans.filter((a,k)=>a===quiz.items[k].a).length,tot=quiz.items.length,pass=sc/tot>=0.7;
-  const per=l.concepts.map((c,ci)=>{const r=quiz.items.map((q,k)=>[q,k]).filter(([q])=>q.g===c.g);return{c,ci,ok:r.filter(([q,k])=>quiz.ans[k]===q.a).length,n:r.length}});
-  b.innerHTML=`<header class="edhead"><h2>${sc} / ${tot}</h2><p class="edsub">${pass?'Lesson passed. Nice work.':'Not a pass yet. Review the concepts marked below, then try again.'}</p></header>
-  <div class="edtw"><table class="edtab"><thead><tr><th>Concept</th><th>Score</th><th></th></tr></thead><tbody>${per.map(p=>`<tr><td>${esc(p.c.title)}</td><td>${p.ok} / ${p.n}</td><td>${st.done[p.c.g]?'✓ Done':`<button class="edlink" data-pg="${p.ci+1}">Review</button>`}</td></tr>`).join('')}</tbody></table></div>
-  <div class="edpad">${st.li+1<LESSONS.length?`<button class="bigbtn edgo" id="nextL">${pass?'Next lesson':'Skip to next lesson'}</button>`:''}<button class="btn" id="again" style="margin-top:10px;width:100%">Try new questions</button></div>`;
-  b.querySelectorAll('.edlink').forEach(x=>x.onclick=()=>toPage(+x.dataset.pg));
-  if($('nextL'))$('nextL').onclick=()=>go(st.li+1,0,0);
-  $('again').onclick=()=>{quiz={items:l.concepts.flatMap(c=>shuffled(H.D.qs.filter(q=>q.g===c.g)).slice(0,2)),i:0,ans:[]};renderQuiz();fitCar()};
+  const sc=quiz.ans.filter((a,k)=>a===quiz.items[k].a).length,pass=sc>=2;
+  const nx=FLAT[fIdx(st.li,ci)+1];
+  b.innerHTML=`<header class="edhead big"><p class="edk">Mini quiz result</p><h2>${sc} / ${quiz.items.length}</h2><p class="edsub">${pass?(nx?'Concept complete. The next tab is open.':'Concept complete. That was the last concept in the course.'):'Not yet. You need 2 of 3. Review the lesson page, then try new questions.'}</p></header>
+  <div class="edpad">${pass&&nx?`<button class="bigbtn edgo" id="nextC">Next: ${nx.li===st.li?'concept '+(nx.ci+1):'lesson '+LESSONS[nx.li].n} ›</button>`:''}${pass?'':`<button class="bigbtn edgo" id="review">Review the lesson page</button>`}<button class="btn" id="again" style="margin-top:10px;width:100%">Try new questions</button></div>`;
+  if($('nextC'))$('nextC').onclick=()=>nx.li===st.li?setTab(nx.ci+1):go(nx.li,nx.ci,nx.ci+1);
+  if($('review'))$('review').onclick=()=>{quiz=null;toPage(0)};
+  $('again').onclick=()=>{quiz=newQuiz(c);renderQuiz();fitCar()};
 }
-function finishQuiz(){
-  const l=LESSONS[st.li],sc=quiz.ans.filter((a,k)=>a===quiz.items[k].a).length,pass=sc/quiz.items.length>=0.7;
-  l.concepts.forEach(c=>{const r=quiz.items.map((q,k)=>[q,k]).filter(([q])=>q.g===c.g),ok=r.filter(([q,k])=>quiz.ans[k]===q.a).length;
-    if(ok===r.length||(ok>=1&&pass)){if(!st.done[c.g])document.dispatchEvent(new CustomEvent('hamact',{detail:{c:1}}));st.done[c.g]=Math.max(st.done[c.g]||0,ok)}});
-  save();nav();
-}
+function finishQuiz(c){const sc=quiz.ans.filter((a,k)=>a===quiz.items[k].a).length;if(sc>=2){if(!st.done[c.g])document.dispatchEvent(new CustomEvent('hamact',{detail:{c:1}}));st.done[c.g]=Math.max(st.done[c.g]||0,sc);save();nav()}}
 let carT=null,carLock=null,carLT=null;
 function fitCar(){const car=$('car');if(!car)return;const p=car.children[st.pg||0];if(p)car.style.height=p.offsetHeight+'px';car.scrollTop=0}
-function pageCount(){return LESSONS[st.li].concepts.length+2}
-function syncDots(){const n=pageCount(),p=st.pg||0;document.querySelectorAll('#cdots button').forEach((b,k)=>b.setAttribute('aria-current',k===p));
-  if($('pPrev')){$('pPrev').disabled=p===0;$('pNext').disabled=p===n-1;$('pNext').textContent=p===n-2?'Quiz ›':'Next ›';$('pLab').textContent=p===0?'Cover':p===n-1?'Quiz':`Concept ${p} of ${n-2}`}}
+function pageCount(){return tabPages(st.li,st.tab).length}
+const PLAB={cover:'Overview',learn:'Learn',try:'Try it',quiz:'Mini quiz',lock:'Locked'};
+function syncDots(){const pg=tabPages(st.li,st.tab),n=pg.length,p=st.pg||0;document.querySelectorAll('#cdots button').forEach((b,k)=>b.setAttribute('aria-current',k===p));
+  if($('pPrev')){$('pPrev').disabled=p===0;$('pNext').disabled=p===n-1;$('pNext').textContent=p<n-1?PLAB[pg[p+1]]+' ›':'Next ›';$('pLab').textContent=PLAB[pg[p]]}}
 function toPage(p,smooth=true){const car=$('car');if(!car)return;p=Math.max(0,Math.min(pageCount()-1,p));carLock=p;clearTimeout(carLT);carLT=setTimeout(()=>carLock=null,1500);car.scrollTo({left:p*car.clientWidth,behavior:smooth?'smooth':'auto'});setPg(p);const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:smooth?'smooth':'auto'})}
-function setPg(p){if(p===st.pg&&$('car').dataset.ok)return;st.pg=p;st.ci=Math.max(0,Math.min(LESSONS[st.li].concepts.length-1,p-1));save();syncDots();fitCar();$('car').dataset.ok=1}
+function setPg(p){st.pg=p;if(st.tab>0){const g=LESSONS[st.li].concepts[st.tab-1].g;(seen[g]=seen[g]||new Set()).add(p);if(tabPages(st.li,st.tab)[p]==='quiz')renderQuiz()}save();syncDots();fitCar()}
+function setTab(t){st.tab=t;st.ci=Math.max(0,t-1);st.pg=0;quiz=null;save();nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
 function render(){
   if(suppId){renderSupp();return}
-  const l=LESSONS[st.li],m=$('lmain');if(st.pg==null)st.pg=Object.keys(st.done).length?st.ci+1:0;
-  m.innerHTML=`<div class="cdots" id="cdots" role="tablist" aria-label="Pages in this lesson">${['Cover',...l.concepts.map((c,i)=>'Concept '+(i+1)),'Quiz'].map((t,k)=>`<button data-pg="${k}" aria-label="${t}"></button>`).join('')}</div>
-  <div class="car" id="car" tabindex="0" aria-label="Lesson pages. Swipe or use the arrow keys.">${[coverPage(l),...l.concepts.map((c,i)=>conceptPage(l,c,i)),quizPage(l)].map(x=>`<div class="cpg">${x}</div>`).join('')}</div>
-  <div class="cnav"><button class="btn" id="pPrev">‹ Back</button><span id="pLab"></span><button class="btn primary" id="pNext">Next ›</button></div>`;
-  renderQuiz();
+  const l=LESSONS[st.li],m=$('lmain');
+  if(st.tab==null||st.tab>l.concepts.length)st.tab=Object.keys(st.done).length?st.ci+1:0;
+  const pages=tabPages(st.li,st.tab);if(!(st.pg<pages.length))st.pg=0;
+  const ci=st.tab-1,c=l.concepts[ci];
+  m.innerHTML=`<div class="ftabs" id="ftabs" role="tablist" aria-label="Concepts in this lesson">
+    <button class="ftab ov" role="tab" data-tab="0" aria-selected="${st.tab===0}"><span class="fl">Overview</span></button>
+    ${l.concepts.map((x,i)=>{const o=isOpen(st.li,i),d=st.done[x.g];return`<button class="ftab${o?'':' lock'}${d?' done':''}" role="tab" data-tab="${i+1}" aria-selected="${st.tab===i+1}" aria-label="Concept ${i+1}: ${esc(x.title)}${d?', complete':o?'':', locked'}"><span class="fn">${d?CHECK:o?i+1:LOCK}</span><span class="fl">${esc(x.title)}</span></button>`}).join('')}
+  </div>
+  <div class="car" id="car" tabindex="0" aria-label="Pages. Swipe or use the arrow keys.">${pages.map(p=>`<div class="cpg">${p==='cover'?coverPage(l):p==='lock'?lockPage(l,ci):p==='learn'?conceptPage(l,c,ci):p==='try'?tryPage(l,c,ci):quizPage(l,c,ci)}</div>`).join('')}</div>
+  ${pages.length>1?`<div class="cnav"><button class="btn" id="pPrev">‹ Back</button><span class="cmid"><span id="pLab"></span><span class="cdots" id="cdots">${pages.map((p,k)=>`<button data-pg="${k}" aria-label="${PLAB[p]}"></button>`).join('')}</span></span><button class="btn primary" id="pNext">Next ›</button></div>`:''}`;
   const car=$('car');
   car.addEventListener('scroll',()=>{if(car.scrollTop)car.scrollTop=0;clearTimeout(carT);carT=setTimeout(()=>{const p=Math.round(car.scrollLeft/car.clientWidth);if(carLock!=null){if(p===carLock)carLock=null;return}if(p!==st.pg)setPg(p)},90)},{passive:true});
+  m.querySelectorAll('.ftab').forEach(b=>b.onclick=()=>setTab(+b.dataset.tab));
+  m.querySelectorAll('.edcell').forEach(b=>b.onclick=()=>setTab(+b.dataset.tab));
   m.querySelectorAll('#cdots button').forEach(b=>b.onclick=()=>toPage(+b.dataset.pg));
-  $('pPrev').onclick=()=>toPage(st.pg-1);$('pNext').onclick=()=>toPage(st.pg+1);
-  m.querySelectorAll('.edcell').forEach(b=>b.onclick=()=>toPage(+b.dataset.pg));
+  if($('pPrev')){$('pPrev').onclick=()=>toPage(st.pg-1);$('pNext').onclick=()=>toPage(st.pg+1)}
+  if($('cvGo'))$('cvGo').onclick=()=>{const nu=nextUp();setTab(nu.ci+1)};
+  if($('cvNu'))$('cvNu').onclick=()=>{const nu=nextUp();go(nu.li,nu.ci,nu.ci+1)};
+  if($('lkGo'))$('lkGo').onclick=()=>{const p=FLAT[fIdx(st.li,ci)-1];p.li===st.li?setTab(p.ci+1):go(p.li,p.ci,p.ci+1)};
   m.querySelectorAll('.edfig[data-s]').forEach(b=>b.onclick=()=>H.openLB(+b.dataset.s));
   m.querySelectorAll('[data-radio]').forEach(b=>b.onclick=()=>{location.hash='radio';if(window.radioStart)window.radioStart(b.dataset.radio);window.scrollTo(0,0)});
   m.querySelectorAll('.cpg img').forEach(im=>im.addEventListener('load',fitCar));
-  delete car.dataset.ok;
+  if($('tryBox')&&c&&TRY[c.g]){TRY[c.g].m($('tryBox'));$('tryBox').addEventListener('click',()=>setTimeout(fitCar,0));$('tryBox').addEventListener('input',()=>setTimeout(fitCar,0))}
+  renderQuiz();
+  const at=m.querySelector('.ftab[aria-selected=true]');if(at)$('ftabs').scrollLeft=Math.max(0,at.offsetLeft-40);
   requestAnimationFrame(()=>{car.scrollLeft=(st.pg||0)*car.clientWidth;setPg(st.pg||0)});
 }
 addEventListener('resize',()=>{if(document.body.dataset.view==='lessons'&&$('car')){$('car').scrollLeft=(st.pg||0)*$('car').clientWidth;fitCar()}});
@@ -1743,7 +1978,7 @@ function cardHTML(info,compact){
 function snapTo(k,switchTab){
   const ch=CH[k];if(!ch)return;
   if(switchTab&&document.body.dataset.view!=='lessons'){location.hash='lessons'}
-  if(ch.g){const f=findConcept(ch.g);suppId=null;if(st.li!==f.li)quiz=null;st.li=f.li;st.ci=f.ci;st.pg=f.ci+1;phase='slide';save();nav();render()}
+  if(ch.g){const f=findConcept(ch.g);suppId=null;quiz=null;st.li=f.li;st.ci=f.ci;st.tab=f.ci+1;st.pg=0;phase='slide';save();nav();render()}
   else{suppId=ch.s;nav();render()}
   shownCh=k;$('snapBtn').classList.remove('pulse');
   if(switchTab){const m=$('lmain');setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),60)}
@@ -1844,7 +2079,7 @@ qb:`<svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#1d1a10
 pod:`<svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M110 120v-18a50 50 0 0 1 100 0v18"/></g><rect x="98" y="114" width="28" height="48" rx="10" fill="#fff"/><rect x="194" y="114" width="28" height="48" rx="10" fill="#fff"/><g stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round">${[20,34,48,62,240,254,268,282,296].map((x,i)=>`<path d="M${x} ${100-[10,24,14,30,18,28,12,22,8][i]}v${2*[10,24,14,30,18,28,12,22,8][i]}"/>`).join('')}</g></svg>`
 };
 const COURSES={
-lessons:{t:'Radio theory',k:'Lessons',cl:'c-bp',art:'bp',meta:()=>[`${LESSONS.length} lessons`,`${LESSONS.length} quizzes`,'≈ 3 h'],p:()=>Object.keys(st.done).length/TOTAL,pv:()=>`${Object.keys(st.done).length} of ${TOTAL} concepts`,d:'Each lesson is a swipeable set of pages, one per concept, with a quiz on the last page. Get both questions on a concept right to complete it. The lessons follow the order that makes the most sense to learn, from electricity to safety.',learn:()=>LESSONS.map(l=>`${l.n}. ${l.title}`),btn:()=>Object.keys(st.done).length?'Continue lesson '+LESSONS[st.li].n:'Start lesson 1',go:()=>{suppId=null;phase='slide';quiz=null;nav();render();toLessons()}},
+lessons:{t:'Radio theory',k:'Lessons',cl:'c-bp',art:'bp',meta:()=>[`${LESSONS.length} lessons`,`${TOTAL} mini quizzes`,'≈ 3 h'],p:()=>Object.keys(st.done).length/TOTAL,pv:()=>`${Object.keys(st.done).length} of ${TOTAL} concepts`,d:'Each concept has its own folder tab with a lesson page, a hands-on Try it page and a 3-question mini quiz. Pass the quiz to open the next concept. The lessons follow the order that makes the most sense to learn, from electricity to safety.',learn:()=>LESSONS.map(l=>`${l.n}. ${l.title}`),btn:()=>Object.keys(st.done).length?'Continue lesson '+LESSONS[nextUp().li].n:'Start lesson 1',go:()=>{const nu=nextUp();go(nu.li,nu.ci,Object.keys(st.done).length?nu.ci+1:0);toLessons()}},
 radio:{t:'On-air practice',k:'Practice radio',cl:'c-gr',art:'img',meta:()=>['4 guided calls','Free tune','≈ 30 min'],p:()=>radioN()/4,pv:()=>`${radioN()} of 4 calls`,d:'A real-feeling handheld you can turn in your hand. Set the frequency, offset and tone, press PTT, and pick what to say. Every choice gets feedback tied to the FCC rules.',learn:()=>['Call CQ on the 2 m calling frequency','Use a repeater: offset, tone and the 10-minute ID','Answer a CQ with Q signals','Check into a directed net','Every part of the radio and what it does'],btn:()=>radioN()?'Keep practicing':'Open the radio',go:()=>{location.hash='radio'}},
 qbank:{t:'Question bank',k:'All 409 questions',cl:'c-ye',art:'qb',meta:()=>['409 questions','35 topics','Practice exam'],p:()=>masteredN()/H.D.qs.length,pv:()=>`${masteredN()} of ${H.D.qs.length} mastered`,d:'Every question in the 2026–2030 Technician pool as a flip card. Choose an answer, flip to check it, and read why when you miss. The practice exam draws 35 questions like the real test; 26 passes.',learn:()=>['Drill one subelement at a time','Retry only the questions you missed','Take a 35-question practice exam','Use the slide deck as visual aids'],btn:()=>'Start a practice exam',go:()=>{location.hash='questions';const s=$('deckSel');if(s){s.value='exam';s.dispatchEvent(new Event('change'))}}},
 pod:{t:'Podcast',k:'Listen and follow along',cl:'c-pu',art:'pod',meta:()=>['1 episode','25 min',`${CH.length} chapters`],p:()=>Math.min(1,podMax()/DUR()),pv:()=>`${fmt(podMax())} of ${fmt(DUR())} heard`,d:'A conversation that walks through the whole exam. As each topic comes up, the matching lesson shows beside the player, and “Snap to topic” takes you straight to it.',learn:()=>CH.slice(0,8).map(c=>c.title),btn:()=>podMax()>5?'Resume the podcast':'Play the podcast',go:()=>{location.hash='podcast';if(AU.paused)toggle()}}
@@ -1890,7 +2125,7 @@ const HMCO=[['antenna','Antenna',36,13],['lcd','Display',31,30],['ptt','PTT',25,
 function toPart(p){location.hash='radio';setTimeout(()=>{const b=document.querySelector(`#plist button[data-p="${p}"]`);if(b)b.click()},80)}
 function renderHome(){
   if(!H)return;
-  const l=LESSONS[st.li],n=Object.keys(st.done).length,started=n||st.ci||st.li,pct=Math.round(100*n/TOTAL);
+  const l=LESSONS[nextUp().li],n=Object.keys(st.done).length,started=n||st.ci||st.li,pct=Math.round(100*n/TOTAL);
   const C=COURSES.lessons,begin=(started?'Continue lesson ':'Begin lesson ')+l.n;
   const sec=t=>`<div class="hmsec rv-in"><h3>${t}</h3></div>`;
   $('home').innerHTML=`<div class="hmbg" data-par="-.25"></div>
