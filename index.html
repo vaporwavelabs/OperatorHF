@@ -1318,6 +1318,53 @@ body.fqgate .fq [data-fqgo]{display:none}
   .step{flex:0 0 78%;scroll-snap-align:center}
   .fqqa{padding-bottom:110px}
 }
+/* v3: still-radio pages (Sim lab, splats) */
+.fqin{z-index:auto}
+.fqpg>*{position:relative;z-index:2}
+.fqsim{display:grid;grid-template-columns:minmax(0,1fr) min(26vw,300px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:2vh 2vw;padding:4vh 0 6vh;align-content:start}
+.fqsim .fqbig{grid-column:1/-1;margin:0;padding:0;line-height:.85;z-index:1}
+.fqsim .simtxt{grid-column:1;grid-row:2;align-self:center}
+.fqsim .simtxt h3.fqd{font-size:clamp(40px,5vw,66px);color:var(--fk);margin:0 0 12px}
+.fqsim .simtxt p{font-size:18px;margin:0}
+.fqsim .simtbl{grid-column:3;grid-row:2;align-self:center;z-index:4;background:rgba(242,236,225,.94);padding:10px 12px}
+.simgrid{position:absolute!important;z-index:0!important;left:50%;top:22%;width:min(60vw,560px);height:62%;transform:translateX(-50%);background-image:linear-gradient(rgba(23,21,19,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(23,21,19,.12) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent);pointer-events:none}
+.fqsps2{display:grid;grid-template-columns:minmax(0,1fr) min(26vw,300px) minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;padding:5vh 0}
+.fqsps2 .spw{z-index:4}
+.fqsps2 .s1{grid-column:1;grid-row:1}.fqsps2 .s2{grid-column:1;grid-row:2}.fqsps2 .s3{grid-column:3;grid-row:1/3}
+.fqsps2 .sp{width:min(100%,300px)}
+.spdeco{position:absolute!important;z-index:1!important;pointer-events:none}
+.spdeco svg{width:100%;height:100%;overflow:visible}
+.spd1{width:min(22vw,240px);aspect-ratio:1;left:56%;top:22%}
+.spd2{width:min(30vw,330px);aspect-ratio:1;left:54%;top:52%}
+@media (max-width:900px){
+  .fqsim{display:block;padding:3vh 0 100px}
+  .fqsim .fqbig{font-size:clamp(70px,24vw,130px);text-align:center;white-space:nowrap}
+  .fqsim .simtxt{max-width:44%;margin-top:2vh}
+  .fqsim .simtxt h3.fqd{font-size:34px}
+  .fqsim .simtxt p{font-size:15px}
+  .simgrid{top:18%;height:48vh;width:100%}
+  .fqsim .simtbl{margin-top:34vh}
+  .fqsps2{display:block;padding:2vh 0 90px}
+  .fqsps2 .spw{width:56%}
+  .fqsps2 .sp{width:100%;margin:0}
+  .fqsps2 .s2{margin-top:-10px}
+  .fqsps2 .s3{margin:-14px 0 0 14%}
+  .spd1{width:42%;left:58%;top:28%}
+  .spd2{width:62%;left:48%;top:50%}
+}
+@media (max-width:900px){
+  .fqsim .simtbl{margin-top:46vh}
+  .fqsps2 .spw{width:62%}
+  .fqsps2 .sp>div{width:60%;font-size:10.5px;line-height:1.3}
+  .fqsps2 .sp>div b{font-size:17px;margin:2px 0 4px}
+  .fqsps2 .s2{margin-top:-18px}
+  .fqsps2 .s3{margin:4vh 0 0 2%}
+  .spd1{width:36%;left:66%;top:30%}
+  .spd2{width:52%;left:60%;top:56%}
+}
+@media (max-width:900px){
+  .fqsps2 .s3{position:absolute;left:3%;bottom:84px;margin:0;width:58%}
+}
 </style>
 
 </head><body>
@@ -2852,11 +2899,12 @@ function buildFAQ(){
           <div><small>License term</small><b>10 yr</b><span>Plus a two-year grace period to renew</span></div>
         </div></div>
       </section>
-      <section class="fqpg fqrow fqrowb" data-pos="c">
-        <h2 class="fqd fqbig fqtex" data-px="1">Privileges</h2>
-        <div class="r" data-par=".45"><p class="fqk">Technician class</p><h3 class="fqd">What you<br>can do</h3>
-          <p>All of VHF and UHF, plus a starter slice of HF.</p>
-          <table class="fqtbl"><thead><tr><th>Band</th><th>Frequencies (MHz)</th><th>Modes</th></tr></thead><tbody>
+      <section class="fqpg fqsim" data-pos="s">
+        <h2 class="fqd fqbig fqtex" data-px="1">Sim lab</h2>
+        <div class="simtxt" data-par=".25"><p class="fqk">Technician class</p><h3 class="fqd">What you<br>can do</h3>
+          <p>All of VHF and UHF, plus a starter slice of HF.</p></div>
+        <div class="simgrid" aria-hidden="true"></div>
+        <div class="simtbl"><table class="fqtbl"><thead><tr><th>Band</th><th>Frequencies (MHz)</th><th>Modes</th></tr></thead><tbody>
             <tr><td>80 m</td><td>3.525–3.600</td><td>CW only</td></tr>
             <tr><td>40 m</td><td>7.025–7.125</td><td>CW only</td></tr>
             <tr><td>15 m</td><td>21.025–21.200</td><td>CW only</td></tr>
@@ -2865,10 +2913,12 @@ function buildFAQ(){
             <tr><td>6 m and up</td><td>All bands above 50</td><td>All modes</td></tr></tbody></table>
           <p class="fqsm">HF segments are limited to 200 W PEP. The ARRL has asked the FCC to widen Technician HF privileges; until the FCC acts, these are the rules.</p></div>
       </section>
-      <section class="fqpg fqsps" data-pos="l">
-        <div class="spw" data-par=".35">${fqSp(3,'#c4202f','tower','Above 50 MHz','Every amateur band, every mode, up to 1,500 W PEP.')}</div>
-        <div class="spw" data-par="-.2">${fqSp(11,'#c4202f','wave','10 m voice','SSB phone on 28.300–28.500 MHz at up to 200 W PEP.')}</div>
-        <div class="spw" data-par=".6">${fqSp(7,'#171513','key','HF Morse','CW on parts of 80, 40 and 15 m. No Morse test, but it opens these bands.')}</div>
+      <section class="fqpg fqsps2" data-pos="s">
+        <div class="spdeco spd1" aria-hidden="true">${fqSplat(23,'#171513')}</div>
+        <div class="spdeco spd2" aria-hidden="true">${fqSplat(29,'#c4202f')}</div>
+        <div class="spw s1" data-par=".3">${fqSp(3,'#c4202f','tower','Above 50 MHz','Every amateur band, every mode, up to 1,500 W PEP.')}</div>
+        <div class="spw s2" data-par=".1">${fqSp(11,'#c4202f','wave','10 m voice','SSB voice on 28.300–28.500 MHz, up to 200 W PEP.')}</div>
+        <div class="spw s3" data-par="-.15">${fqSp(7,'#171513','key','HF Morse','CW on parts of 80, 40 and 15 m. No code test needed.')}</div>
       </section>
       <section class="fqpg fqrow fqrowb" data-pos="c">
         <h2 class="fqd fqbig fqtex" data-px="-1">The rules</h2>
@@ -2922,22 +2972,24 @@ function fqLoad(){if(fqImgs)return;fqImgs=FQ_SRC.map((s,i)=>{const im=new Image(
 function fqDraw(f){const c=$('fqCan');if(!c||!fqImgs)return;f=((f%81)+81)%81;let im=fqImgs[f];
   if(!im.complete||!im.naturalWidth){for(let d=1;d<81;d++){const a=fqImgs[(f+d)%81];if(a.complete&&a.naturalWidth){im=a;break}}}
   if(!im.complete||!im.naturalWidth||f===fqLastF)return;fqLastF=f;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,652);x.drawImage(im,0,0,240,652)}
-const FQ_POS={d:{h:[0,1.08,1],c:[0,.92,1],l:[-.3,.82,1],r:[.3,.82,1],o:[0,.45,0]},p:{h:[0,1,1],c:[1,.42,1],l:[1,.42,1],r:[1,.42,1],o:[1,.3,0]}};
+const FQ_POS={d:{h:[0,1.08,1],c:[0,.92,1],l:[-.3,.82,1],r:[.3,.82,1],s:[0,1.08,1],o:[0,.45,0]},p:{h:[0,1,1],c:[1,.42,1],l:[1,.42,1],r:[1,.42,1],s:[.13,1.32,1],o:[1,.3,0]}};
 function fqFrame(){
   fqRaf=0;if(document.body.dataset.view!=='faq')return;
   const c=$('fqCan'),st=$('fqStory');if(!c)return;fqLoad();
   const vh=innerHeight,phone=innerWidth<=900,P=[...$('faq').querySelectorAll('.fqpg')];
   const tops=P.map(p=>p.getBoundingClientRect().top);
   let i=0;while(i<P.length-1&&tops[i+1]<=1)i++;
-  let fr=0;if(i<P.length-1&&tops[i]<=0){fr=fqC(-tops[i]/Math.max(1,tops[i+1]-tops[i]))}
+  let fr=0;if(i<P.length-1&&tops[i]<=0){const span=tops[i+1]-tops[i],lead=Math.max(0,span-vh);fr=fqC((-tops[i]-lead)/Math.max(1,span-lead))}
   if(tops[0]>0){i=0;fr=0}
   const T=phone?FQ_POS.p:FQ_POS.d,A=T[P[i].dataset.pos]||T.c,B=T[(P[i+1]||P[i]).dataset.pos]||A,e=fqE(fr);
   const w=st.clientWidth,ch=c.offsetHeight,cw=c.offsetWidth;
-  const ax=phone?(A[0]?w/2-cw*A[1]/2-6:0):A[0]*w,bx=phone?(B[0]?w/2-cw*B[1]/2-6:0):B[0]*w;
+  const px=(Q,k)=>phone?(Q[0]===1?w/2-cw*Q[1]/2-6:Q[0]*w):Q[0]*w;
+  const ax=px(A),bx=px(B);
+  const still=P[i].dataset.pos==='s'&&(P[i+1]||P[i]).dataset.pos==='s';
   let x=ax+(bx-ax)*e,sc=A[1]+(B[1]-A[1])*e,op=A[2]+(B[2]-A[2])*e;
-  let y=Math.sin(Math.PI*fr)*vh*.1;
-  if(phone&&!(i===0&&fr===0)){y+= (i===0?e:1)*(-vh*.2)}
-  let f=Math.round(fr*80)+(i%2?0:0);
+  const yo=Q=>phone&&Q[0]===1?-vh*.2:0;
+  let y=yo(A)+(yo(B)-yo(A))*(i===0&&phone?e:e)+(still?0:Math.sin(Math.PI*fr)*vh*.1);
+  let f=still?0:Math.round(fr*80);
   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fqIntro&&!red){const k=fqC((performance.now()-fqIntro)/1700),ke=1-Math.pow(1-k,3);f+=Math.round((1-ke)*160);y-=(1-ke)*vh*.45;sc*=.55+.45*ke;op*=fqC(k*3);if(k<1)requestAnimationFrame(fqFrame);else fqIntro=null}
   if(red)f=0;
