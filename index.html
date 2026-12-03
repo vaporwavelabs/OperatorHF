@@ -3,7 +3,7 @@
 <title>Technician Study Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Share+Tech+Mono&family=Inter+Tight:wght@700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Share+Tech+Mono&family=Inter+Tight:wght@700;800&family=Barlow+Condensed:wght@500;600;700;800&family=Saira:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, calm and focused
    IDEA a stacked deck of license-style cards on blueprint grid paper (from the video and the slide deck)
@@ -712,131 +712,6 @@ body[data-view=pod].has-mini .wrap{padding-bottom:48px}
 }
 
 
-/* ---------- home: field-manual layout from the mockup ---------- */
-body[data-view=home] .hero{display:none}
-.hm{--hO:#ff6a13;--hR:#c8161d;--hC:'Barlow Condensed','Inter Tight',Overpass,system-ui,sans-serif;background:#050505;color:#f4f4f4;border-radius:22px;margin-top:12px;overflow:hidden;position:relative;isolation:isolate}
-.hm *{box-sizing:border-box}
-.hm button{font:inherit;color:inherit}
-.hm .hmc{font-family:var(--hC);text-transform:uppercase;letter-spacing:.01em}
-.hmbg{position:absolute;inset:-40% 0 0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%);will-change:transform}
-.hmtop{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid #2a2a2a}
-.hmlogo{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.hmlogo svg{width:36px;height:40px;flex:none;color:var(--hO)}
-.hmlogo b{display:block;font:800 26px/1 var(--hC);text-transform:uppercase;letter-spacing:.02em}
-.hmlogo small{display:block;color:#bdbdbd;font-size:13px;margin-top:3px}
-.hmprog{background:none;border:0;padding:0;cursor:pointer;text-align:left;width:min(300px,42%);flex:none}
-.hmprog .r{display:flex;width:100%;justify-content:space-between;gap:10px;font:700 16px/1 var(--hC);text-transform:uppercase;letter-spacing:.03em;color:#e6e6e6}
-.hmprog .bar{display:block;height:9px;border-radius:5px;background:#3a3a3a;margin-top:8px;overflow:hidden}
-.hmprog .bar i{display:block;height:100%;background:var(--hO);border-radius:5px}
-.hmprog:focus-visible,.hm button:focus-visible{outline:3px solid #ffb02e;outline-offset:3px}
-.hmtitle{padding:22px 20px 4px}
-.hmtitle .hmk{font:700 15px/1 var(--hC);text-transform:uppercase;letter-spacing:.08em;color:var(--hO);margin:0 0 6px}
-.hmtitle h2{margin:0;font:800 clamp(46px,11vw,96px)/.9 var(--hC);text-transform:uppercase;letter-spacing:-.005em;display:inline-block;padding-bottom:12px;background:linear-gradient(var(--hO),var(--hO)) 0 100%/calc(100% - 10px) 3px no-repeat;position:relative}
-.hmtitle h2::after{content:"";position:absolute;right:0;bottom:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--hO)}
-.hmtitle p{margin:14px 0 0;color:#cfcfcf;font:500 clamp(17px,3.6vw,22px)/1.25 var(--hC);letter-spacing:.01em}
-.hmgo{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--hO);border:0;border-radius:10px;padding:12px 18px;min-height:48px;cursor:pointer;color:#111!important;font:800 20px/1 var(--hC)!important;text-transform:uppercase;letter-spacing:.03em}
-.hmgo svg{width:20px;height:20px}
-.hmhero{position:relative;max-width:640px;margin:8px auto 0;height:clamp(330px,92vw,560px)}
-.hmrad{position:absolute;left:34%;top:0;width:46%;aspect-ratio:2/3;will-change:transform}
-.hmrad img{width:100%;height:100%;display:block;-webkit-mask-image:radial-gradient(52% 50% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(52% 50% at 50% 48%,#000 62%,transparent 100%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
-.hmco{position:absolute;display:flex;align-items:center;transform:translateY(-50%);background:none;border:0;padding:4px 0;cursor:pointer;min-height:36px}
-.hmco span{font:800 clamp(15px,3.4vw,22px)/1 var(--hC);text-transform:uppercase;letter-spacing:.03em;color:var(--hO);white-space:nowrap;padding-right:8px;text-align:right;flex:none;min-width:0}
-.hmco i{flex:1;height:1.5px;background:#e8e8e8;opacity:.85;position:relative;min-width:12px}
-.hmco i::after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:#fff}
-.hmco:hover span{color:#ffb07a}
-.hmlines{position:absolute;left:-78%;top:0;width:178%;height:100%;overflow:visible;pointer-events:none}
-.hmlines path{fill:none;stroke:#e8e8e8;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.85}
-.hmdot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,106,19,.35);pointer-events:none}
-.hmco{right:calc(100% + 8%);left:auto}
-
-.hmdisp{position:absolute;right:0;top:44%;border:1.5px solid #e8e8e8;border-radius:8px;padding:10px 14px;background:rgba(0,0,0,.7);cursor:pointer;text-align:left;font-family:'IBM Plex Mono','Share Tech Mono',ui-monospace,monospace;will-change:transform}
-.hmdisp small{display:block;font-size:12px;letter-spacing:.06em;color:#cfcfcf}
-.hmdisp b{display:block;font:500 26px/1.15 'IBM Plex Mono','Share Tech Mono',monospace;color:#fff}
-.hmdisp .sg{display:flex;align-items:center;gap:8px;margin-top:6px}
-.hmdisp .sg i{width:9px;height:9px;border-radius:50%;background:#3bd16f;box-shadow:0 0 8px #3bd16f}
-.hmdisp .sg svg{width:22px;height:12px;color:#fff}
-.hmsec{display:flex;align-items:center;gap:12px;margin:26px 20px 14px;border-top:1px solid #2a2a2a;padding-top:20px}
-.hmsec h3{margin:0;font:800 clamp(22px,4.6vw,28px)/1 var(--hC);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
-.hmsec::after{content:"";flex:1;min-width:20px;height:10px;background:radial-gradient(circle at 5px 50%,var(--hO) 4.5px,transparent 5px),linear-gradient(var(--hO),var(--hO)) 14px 50%/calc(100% - 14px) 2px no-repeat}
-.hmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px 20px 0}
-.hm .hmcard{background:#fbfbfa;color:#111;border:0;border-radius:6px;padding:14px 14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;min-height:100%;box-shadow:0 10px 24px -14px rgba(0,0,0,.8);transition:transform .15s}
-.hmcard:hover{transform:translateY(-2px)}
-.hmcard .hd{display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1.5px solid #111}
-.hmcard .lt{flex:none;background:#111;color:#fff;border-radius:6px;font:700 18px/1 var(--hC);padding:6px 6px 5px;min-width:34px;text-align:center}
-.hmcard .tt{font:800 clamp(18px,3.6vw,23px)/1 var(--hC);text-transform:uppercase;letter-spacing:.01em}
-.hmcard .bd{display:flex;gap:10px;align-items:flex-start;padding-top:10px;flex:1}
-.hmcard .bd svg{width:38px;height:38px;flex:none;color:#111}
-.hmcard .bd p{margin:0;font-size:14px;line-height:1.35;color:#2a2a2a}
-.hmdots{display:flex;gap:6px;margin-top:10px}
-.hmdots i{width:8px;height:8px;border-radius:50%;background:#d0d0cc}
-.hmdots i.on{background:var(--hO)}
-.hm .hmcard.drill{background:var(--hR);color:#fff;grid-column:span 2}
-.hmcard.drill .hd{border-color:rgba(255,255,255,.7);align-items:center}
-.hmcard.drill .hd svg{width:52px;height:44px;flex:none}
-.hmcard.drill .tt{font-size:clamp(26px,5vw,36px)}
-.hmcard.drill .bd p{color:#fff;font-size:16px}
-.hmcard.drill .hmdots i{background:rgba(255,255,255,.45)}.hmcard.drill .hmdots i.on{background:#fff}
-.hmpath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 12px 0;position:relative}
-.hmpath::before{content:"";position:absolute;left:12.5%;right:12.5%;top:44px;height:2px;background:#5a5a5a;z-index:0}
-.hmstep{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;position:relative;z-index:1;text-align:center}
-.hmstep .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#111;border:2px solid #4d4d4d}
-.hmstep .ic svg{width:36px;height:36px}
-.hmstep.on .ic{background:var(--hO);border-color:var(--hO);color:#fff}
-.hmstep b{font:800 clamp(17px,3.8vw,22px)/1 var(--hC);text-transform:uppercase;margin-top:6px}
-.hmstep small{font-size:13px;color:#bdbdbd;line-height:1.2}
-.hmfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 20px}
-.hmfact{border:1px solid #3a3a3a;border-radius:8px;padding:14px 16px;background:#0d0d0d}
-.hmfact .hmk{font:800 17px/1 var(--hC);text-transform:uppercase;letter-spacing:.04em;color:var(--hO)}
-.hmfact h4{margin:6px 0 6px;font:800 22px/1.05 var(--hC);text-transform:uppercase}
-.hmfact p{margin:0;color:#cfcfcf;font-size:14.5px;line-height:1.4}
-.hmfact.w2{grid-column:span 2}
-.hmflow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;font:700 15px/1 var(--hC);text-transform:uppercase;letter-spacing:.03em}
-.hmflow span{background:#1d1d1d;border:1px solid #3a3a3a;border-radius:4px;padding:6px 8px}
-.hmflow em{font-style:normal;color:var(--hO);align-self:center}
-.hmlist{list-style:none;margin:0;padding:0 20px;display:grid;gap:10px;counter-reset:s}
-.hmlist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;border:1px solid #2c2c2c;border-radius:8px;padding:12px 14px;background:#0d0d0d;font-size:15px;line-height:1.4;color:#dedede}
-.hmlist.num li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:800 26px/1 var(--hC);color:var(--hO)}
-.hmlist.cav li::before{content:"!";font:800 22px/40px var(--hC);width:40px;height:40px;border-radius:50%;border:2px solid #777;color:#ddd;text-align:center}
-.hmlist b{color:#fff}
-.hmlist .lk{background:none;border:0;padding:0;color:#ffa168;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700}
-.hmbl{margin:12px 20px 0;padding:14px 16px;border-left:4px solid var(--hO);background:#121212;color:#e6e6e6;font-size:15px;line-height:1.45;border-radius:0 8px 8px 0}
-.hmbig{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 20px 0;width:calc(100% - 40px);background:var(--hO);border:0;border-radius:8px;min-height:72px;cursor:pointer;color:#fff!important;font:800 clamp(28px,6vw,40px)/1 var(--hC)!important;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 16px 30px -16px rgba(255,106,19,.8)}
-.hmbig svg{width:34px;height:34px}
-.hmfoot{text-align:center;font:600 14px/1 var(--hC);letter-spacing:.08em;text-transform:uppercase;color:#bdbdbd;padding:18px 20px 22px}
-.hmfoot i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--hO);margin:0 10px;vertical-align:middle}
-.hm .rv-in{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.hm .rv-in.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.hm .rv-in{opacity:1;transform:none;transition:none}.hmcard{transition:none}}
-@media(max-width:900px){.hmfacts{grid-template-columns:repeat(2,minmax(0,1fr))}.hmfact.w2{grid-column:span 2}}
-@media(max-width:760px){
-  .hm{margin-top:10px;border-radius:18px}
-  .hmtop{padding:12px 14px;gap:10px}
-  .hmlogo svg{width:28px;height:32px}
-  .hmlogo b{font-size:21px}.hmlogo small{font-size:11.5px}
-  .hmprog{width:38%}
-  .hmprog .r{font-size:13px;flex-direction:column;gap:3px}
-  .hmtitle{padding:18px 14px 2px}
-  .hmhero{height:clamp(300px,98vw,460px)}
-  .hmrad{left:39%;width:56%}
-  .hmdisp{padding:7px 10px;top:auto;bottom:0;left:0;right:auto}.hmdisp b{font-size:19px}.hmdisp small{font-size:10.5px}
-  .hmgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 14px 0}
-  .hmcard{padding:11px 11px 10px}
-  .hmcard .hd{gap:8px;padding-bottom:8px}
-  .hmcard .lt{font-size:15px;min-width:28px;padding:5px 4px 4px}
-  .hmcard .bd svg{width:28px;height:28px}
-  .hmcard .bd p{font-size:13px}
-  .hmsec{margin:22px 14px 12px;padding-top:16px}
-  .hmpath{padding:4px 2px 0}.hmpath::before{top:36px}
-  .hmstep .ic{width:60px;height:60px}.hmstep .ic svg{width:28px;height:28px}
-  .hmstep small{font-size:11.5px}
-  .hmfacts{grid-template-columns:minmax(0,1fr);padding:0 14px;gap:10px}.hmfact.w2{grid-column:auto}
-  .hmlist{padding:0 14px}.hmlist li{grid-template-columns:32px minmax(0,1fr);font-size:14.5px;padding:11px 12px}
-  .hmlist.cav li::before{width:32px;height:32px;line-height:32px;font-size:18px}
-  .hmbl{margin:12px 14px 0}
-  .hmbig{margin:22px 14px 0;width:calc(100% - 28px);min-height:64px}
-}
-
-
 /* folder tabs, gating and Try it tools */
 .ftabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;padding:6px 8px 0;margin:0 0 -1px;scrollbar-width:none;position:relative;z-index:1;scroll-behavior:smooth}
 .ftabs::-webkit-scrollbar{display:none}
@@ -936,6 +811,273 @@ body[data-view=home] .hero{display:none}
   .twnote .tri{width:76px}
 }
 
+
+/* ================= embossed light theme: home + lessons ================= */
+:root{--nb:#e7e7ea;--nhi:#ffffff;--nlo:#c3c4ca;--nink:#2c2d32;--nmut:#6c6d74;--nor:#f26a21;--nor2:#e2551a}
+body:is([data-view=home],[data-view=lessons]){background:var(--nb);background-image:none}
+body:is([data-view=home],[data-view=lessons]) .hero{display:none}
+body:is([data-view=home],[data-view=lessons]) .dash{background:var(--nb);box-shadow:none;color-scheme:light;--bg:#ececef;--grid:transparent;--ink:#2c2d32;--muted:#6c6d74;--panel:#f3f3f5;--edge:#d0d1d6;--accent:#e2551a;--good:#1f8a4c;--bad:#c8161d}
+body:is([data-view=home],[data-view=lessons]) .dmain{background:transparent;padding-left:6px;padding-right:6px}
+body:is([data-view=home],[data-view=lessons]) .rail{background:#ececef;box-shadow:8px 8px 18px var(--nlo),-8px -8px 18px var(--nhi)}
+body:is([data-view=home],[data-view=lessons]) .rail .tab{color:var(--nmut)}
+body:is([data-view=home],[data-view=lessons]) .rail .tab:hover{background:#e2e2e6;color:var(--nink)}
+body:is([data-view=home],[data-view=lessons]) .rail .tab[aria-selected=true]{background:#f6f6f8;color:var(--nink);box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi)}
+body:is([data-view=home],[data-view=lessons]) .rail .tab[aria-selected=true] svg{color:var(--nor);filter:none}
+body:is([data-view=home],[data-view=lessons]) .sbar{color:var(--nmut);border-color:#d6d7dc}
+body:is([data-view=home],[data-view=lessons]) #dots i{background:#c9cacf}
+body:is([data-view=home],[data-view=lessons]) .profbtn{background:#f3f3f5;color:var(--nor2);border-color:var(--nor);box-shadow:4px 4px 10px var(--nlo),-4px -4px 10px var(--nhi)}
+body:is([data-view=home],[data-view=lessons]) .lnav .lbtn{color:var(--nink)}
+body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:var(--nink);border-color:#d0d1d6}
+@media(max-width:760px){body:is([data-view=home],[data-view=lessons]) .rail{background:#ececef;box-shadow:0 -6px 20px rgba(0,0,0,.12)}}
+.neu{background:linear-gradient(145deg,#f3f3f5,#e3e3e7);border-radius:18px;box-shadow:9px 9px 20px var(--nlo),-9px -9px 20px var(--nhi),inset 0 1px 0 rgba(255,255,255,.7)}
+.neu-in{background:#e9e9ec;box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi)}
+.obtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:linear-gradient(#ff8040,#e5561b);color:#fff;font:600 17px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;min-height:52px;padding:0 22px;cursor:pointer;box-shadow:0 8px 16px -6px rgba(226,85,26,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12);text-shadow:0 1px 1px rgba(0,0,0,.2)}
+.obtn:active{transform:translateY(1px)}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:linear-gradient(145deg,#f6f6f8,#e4e4e8);color:var(--nink);font:500 16px/1 Inter,system-ui,sans-serif;min-height:52px;padding:0 22px;cursor:pointer;box-shadow:6px 6px 14px var(--nlo),-6px -6px 14px var(--nhi)}
+.obtn:focus-visible,.gbtn:focus-visible,.nt:focus-visible,.nhm button:focus-visible{outline:3px solid #ffb02e;outline-offset:3px}
+.ext{font-family:Saira,'Inter Tight',system-ui,sans-serif;font-weight:800;color:#4b4c53;letter-spacing:-.01em;text-shadow:0 -1px 0 #fff,1px 1px 0 #3f4046,2px 2px 0 #3b3c42,3px 3px 0 #37383e,4px 4px 0 #33343a,5px 6px 10px rgba(0,0,0,.28),8px 14px 22px rgba(0,0,0,.14)}
+/* ---------- home ---------- */
+.nhm{color:var(--nink);font:400 15px/1.45 Inter,system-ui,sans-serif;padding:8px 2px 24px}
+.nhm button{font-family:inherit;color:inherit}
+.nhtop{display:flex;align-items:center;gap:10px;margin:4px 4px 6px}
+.nhtop svg{width:30px;height:30px}
+.nhtop b{font:600 19px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.nhtitle{font-size:clamp(54px,13vw,150px);line-height:.95;margin:6px 0 22px;white-space:nowrap}
+.nhgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.nhleft{display:flex;flex-direction:column;gap:26px;position:relative}
+.nck{background:linear-gradient(160deg,#55565c,#3f4045);color:#f1f1f3;border-radius:24px;padding:20px 22px 12px;box-shadow:10px 12px 24px rgba(0,0,0,.28),-6px -6px 16px var(--nhi),inset 0 1px 0 rgba(255,255,255,.18)}
+.nck h3{margin:0 0 6px;font:600 23px Inter,sans-serif;letter-spacing:-.01em}
+.nck button{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.12);padding:11px 0;font:400 17px Inter,sans-serif!important;color:#e9e9ec!important;cursor:pointer;text-align:left;min-height:46px}
+.nck button:first-of-type{border-top:0}
+.nck button svg{width:26px;height:26px;color:#5b8def;flex:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.nck button.dn span{color:#fff}
+.nck button:not(.dn) svg{color:rgba(255,255,255,.18)}
+.ncount small{display:block;font:500 15px Inter,sans-serif;color:var(--nmut)}
+.ncount b{display:block;font-size:56px;line-height:1}
+.ndecor{position:absolute;right:-62px;top:-44px;width:86px;opacity:.95;pointer-events:none}
+.nstat{padding:0 22px 22px;position:relative}
+.nstat .tabs{display:flex;gap:0;margin:0 0 0 -2px;transform:translateY(-1px)}
+.nstat .tabs span{font:500 14px Inter,sans-serif;padding:7px 12px;background:#f3f3f5;box-shadow:inset 0 -1px 0 #d6d7dc;border-radius:0 0 8px 8px}
+.nstat .tabs span:first-child{background:var(--nor);color:#fff;border-radius:0 0 0 8px}
+.nstat .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:16px 0 16px;border-bottom:1px solid #d3d4d9}
+.nstat .hd svg{width:50px;height:50px}
+.nstat .hd b{display:block;font:600 19px/1.15 Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#45464c}
+.nstat .hd p{margin:4px 0 0;font:400 13.5px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:#55565c}
+.nstat .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:14px 0 12px}
+.nstat .row>div{padding:0 10px;border-left:1px solid #d3d4d9}
+.nstat .row>div:first-child{border-left:0;padding-left:0}
+.nstat .row small{display:block;font:500 13px Inter,sans-serif;color:#4b4c52}
+.nstat .row b{display:block;font:700 30px/1.1 Saira,sans-serif;color:#3b3c42;margin-top:6px}
+.nbar{height:14px;border-radius:8px;padding:2px;margin:4px 0 6px}
+.nbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(#8fb2f5,#5b8def);box-shadow:0 1px 3px rgba(91,141,239,.5)}
+.nstat .barl{display:flex;justify-content:space-between;font:500 12.5px 'IBM Plex Mono',monospace;color:var(--nmut);margin-bottom:14px}
+.nstat .obtn{width:100%;font-size:21px;min-height:58px}
+.nsec{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 4px 16px}
+.nsec h3{margin:0;font:600 22px Inter,sans-serif;color:#3b3c42}
+.nsec span{font:500 13px 'IBM Plex Mono',monospace;color:var(--nmut)}
+.ntiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.nt{display:flex;flex-direction:column;text-align:left;border:0;padding:0;cursor:pointer;overflow:hidden;min-width:0}
+.nt .top{padding:14px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1;min-height:170px}
+.nt .lab{align-self:flex-start;font:500 14px Inter,sans-serif;color:#3b3c42}
+.nt .tt{font:700 clamp(21px,2.3vw,30px)/1.08 Saira,sans-serif;color:#45464c;text-align:center;text-shadow:0 1px 0 #fff,1px 2px 3px rgba(0,0,0,.18);margin:auto 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 18px;font:500 17px Inter,sans-serif;color:#fff;box-shadow:0 6px 12px -4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.pill svg{width:16px;height:16px}
+.pill.or{background:linear-gradient(#ff8040,#e5561b)}
+.pill.lk{background:linear-gradient(#5c5d63,#45464c)}
+.pill.dn{background:linear-gradient(#41a86a,#2a8a52)}
+.nt .st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px;border-top:1px solid #d6d7dc}
+.nt .st>div{padding:10px 12px;border-right:1px solid #d6d7dc;border-bottom:1px solid #d6d7dc;min-width:0}
+.nt .st b{display:block;font:500 19px 'IBM Plex Mono',monospace;color:#4b4c52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt .st small{display:block;font:400 12.5px 'IBM Plex Mono',monospace;color:#5d5e64}
+.nt .st .go{grid-column:3;grid-row:1/3;display:grid;place-items:center;border-bottom:0;border-right:0}
+.nt .st .go svg{width:24px;height:24px}
+.nt.radio .top{background:radial-gradient(70% 70% at 50% 45%,rgba(91,141,239,.16),transparent 70%),linear-gradient(rgba(91,141,239,.08) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(91,141,239,.08) 1px,transparent 1px) 0 0/16px 16px;position:relative}
+.nt.radio img{height:150px;width:auto;margin:-2px auto -10px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.nt .big{font-size:clamp(52px,6vw,78px);line-height:1;margin:auto 0}
+.nt .cnt{display:flex;align-items:center;gap:12px;margin:auto 0}
+.nt .cnt svg{width:52px;height:56px;color:#4b4c52}
+.nt .cnt b{font:700 clamp(40px,4.6vw,56px)/1 Saira,sans-serif;color:#3b3c42;text-shadow:0 1px 0 #fff,2px 3px 4px rgba(0,0,0,.25)}
+.nt .cnt small{font:600 .55em Saira,sans-serif;color:#5b5c62}
+.nact{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:22px 24px;align-items:center}
+.nact .q{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:500 16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#45464c}
+.nact .q span{display:flex;align-items:center;gap:8px}.nact .q svg{width:14px;height:14px}
+.nact .q i{font-style:normal;background:#4b4c52;color:#e7e7ea;padding:6px 12px;border-radius:4px;box-shadow:inset 2px 2px 4px rgba(0,0,0,.5)}
+.nact .b{display:flex;flex-direction:column;gap:14px}
+.nact .b button{width:100%;font:500 16px 'IBM Plex Mono',monospace!important;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:1000px){.ntiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ndecor{display:none}}
+@media(max-width:760px){
+  .nhtitle{font-size:clamp(46px,14.5vw,80px);margin:2px 0 18px}
+  .nhgrid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .nhleft{order:2}
+  .nstat{padding:0 16px 18px}
+  .nstat .row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  .nstat .row>div:nth-child(3){border-left:0;padding-left:0}
+  .nstat .row b{font-size:26px}
+  .ntiles{gap:14px}
+  .nt .top{min-height:150px;padding:12px 12px 14px;gap:10px}
+  .nt .lab{font-size:12.5px}
+  .nt .tt{font-size:clamp(18px,5vw,22px)}
+  .pill{font-size:14.5px;padding:7px 12px}
+  .nt .st{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .nt .st>div{padding:8px 9px}
+  .nt .st b{font-size:15px}.nt .st small{font-size:11px}
+  .nt .st .go{display:none}
+  .nt.radio img{height:118px}
+  .nt .cnt svg{width:38px;height:42px}
+  .nact{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}
+}
+@media(max-width:370px){.ntiles{grid-template-columns:minmax(0,1fr)}}
+/* ---------- lessons: embossed orange template ---------- */
+#lmain .ed{background:#ececef;border-radius:0 0 22px 22px;grid-template-columns:96px minmax(0,1fr)}
+#lmain .edband{background:linear-gradient(180deg,#f47a2c,#ea5f1c 60%,#e4581a);color:#fff;position:relative;overflow:hidden;justify-content:flex-start;padding-top:22px;box-shadow:inset -6px 0 12px rgba(0,0,0,.12)}
+#lmain .edband::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px);pointer-events:none}
+#lmain .edmark{font:800 20px Saira,sans-serif;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.25)}
+#lmain .edvert{font:800 44px/1 Saira,'Inter Tight',sans-serif;color:#fff;text-shadow:-1px -1px 0 rgba(255,255,255,.4),2px 3px 4px rgba(120,40,0,.45);max-height:none;flex:none;margin-top:10px;letter-spacing:.01em}
+#lmain .edband svg.tower{width:84px;height:auto;margin-top:auto;color:#ffb27f;opacity:.85}
+#lmain .edband>svg:not(.tower){display:none}
+#lmain .edtop{background:transparent;border:0;padding:18px 26px 0;color:#77787f;font-size:12px}
+#lmain .edhead{border:0;padding:8px 26px 18px}
+#lmain .edhead h2{font-family:Saira,'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.015em;color:#2f3035;text-shadow:0 1px 0 #fff,1px 2px 0 #c9cace,3px 5px 8px rgba(0,0,0,.25)}
+#lmain .edhead h2::after{content:"";display:block;height:3px;margin-top:14px;background:linear-gradient(90deg,var(--nor) calc(100% - 26px),transparent calc(100% - 26px) calc(100% - 18px),var(--nor) calc(100% - 18px));clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%);max-width:640px}
+#lmain .edsub{font:600 clamp(17px,2vw,21px)/1.35 Inter,sans-serif;color:#2f3035;letter-spacing:0;margin-top:14px}
+#lmain .edhead .edk{font:600 13px Inter,sans-serif;letter-spacing:.12em;color:var(--nor2)}
+#lmain .edcols{border:0;gap:22px;padding:6px 26px 8px}
+#lmain .edcols>section,#lmain .edcell{border:0;margin:0;padding:20px 20px 18px;background:linear-gradient(145deg,#f4f4f6,#e4e4e8);border-radius:18px;box-shadow:8px 8px 18px var(--nlo),-8px -8px 18px var(--nhi);position:relative}
+#lmain .edcols>section::after,#lmain .edcell::after{content:"";display:block;margin-top:16px;height:12px;background:linear-gradient(#b9bac0,#b9bac0) 0 50%/calc(100% - 64px) 1px no-repeat,repeating-linear-gradient(120deg,transparent 0 6px,#a3a4aa 6px 7.5px,transparent 7.5px 10px) right/56px 100% no-repeat}
+#lmain .edcell:hover{background:linear-gradient(145deg,#f7f7f9,#e7e7eb)}
+#lmain .edcell.locked{opacity:.6}
+#lmain .pkick{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#lmain .pkick svg{width:46px;height:46px;color:var(--nor);flex:none}
+#lmain .edk{font:600 13px Inter,sans-serif;letter-spacing:.06em;color:var(--nor2);text-transform:uppercase}
+#lmain .edcols h3,#lmain .edt{font-family:Saira,sans-serif;font-weight:700;font-size:clamp(24px,2.8vw,32px);color:#2f3035;text-shadow:0 1px 0 #fff,1px 2px 3px rgba(0,0,0,.2);margin:6px 0 0}
+#lmain .edcols h3::after,#lmain .edt::after{content:"";display:block;width:56px;height:3px;background:var(--nor);margin:12px 0 12px}
+#lmain .edb{font:400 16px/1.55 Inter,sans-serif;color:#45464c}
+#lmain .edaids{padding:18px 26px 4px;gap:22px}
+#lmain .edbox{border:0;background:linear-gradient(145deg,#f4f4f6,#e4e4e8);border-radius:18px;box-shadow:8px 8px 18px var(--nlo),-8px -8px 18px var(--nhi);padding:14px}
+#lmain .edfig{background:#fff;border-radius:12px;overflow:hidden}
+#lmain .ktake{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+#lmain .ktake .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ff8040,#e5561b);color:#fff;box-shadow:0 8px 14px -6px rgba(226,85,26,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+#lmain .ktake .ic.o{background:none;box-shadow:none;color:var(--nor)}
+#lmain .ktake .ic svg{width:36px;height:36px}
+#lmain .ktake.o .ic{background:transparent;color:var(--nor);box-shadow:none}
+#lmain .ktake b{display:block;font:700 22px Saira,sans-serif;color:var(--nor2);text-transform:uppercase;letter-spacing:.01em}
+#lmain .ktake p{margin:4px 0 0;font:400 16px/1.45 Inter,sans-serif;color:#3b3c42}
+#lmain .ktake.haz{background:linear-gradient(#ffe48a,#ffd75e);border-radius:14px;padding:14px;box-shadow:inset 0 0 0 2px #f5b23d}
+#lmain .ktake.haz .ic{background:none;box-shadow:none;color:#e5561b}
+#lmain .ktake.haz b{color:#d4440f}
+#lmain .edbtn{border:0;border-radius:12px;background:linear-gradient(145deg,#f6f6f8,#e4e4e8);box-shadow:5px 5px 12px var(--nlo),-5px -5px 12px var(--nhi);font:500 15px Inter,sans-serif;color:var(--nink)}
+#lmain .edbtn:hover{background:#fff;color:var(--nink)}
+#lmain .edtw{padding:22px 26px 8px}
+#lmain .edtab{font:400 15px/1.4 Inter,sans-serif;border-radius:16px;overflow:hidden;box-shadow:8px 8px 18px var(--nlo),-8px -8px 18px var(--nhi);background:#f1f1f3;border-collapse:separate;border-spacing:0}
+#lmain .edtab th{background:linear-gradient(#f0742d,#e45a1b);color:#fff;font:600 13.5px Inter,sans-serif;letter-spacing:.06em;padding:13px 14px;border-right:1px solid rgba(255,255,255,.25)}
+#lmain .edtab th:last-child{border-right:0}
+#lmain .edtab td{padding:13px 14px;border-bottom:1px solid #d6d7dc;border-right:1px solid #e0e1e5;color:#3b3c42}
+#lmain .edtab td:last-child{border-right:0}
+#lmain .edtab tr:last-child td{border-bottom:0}
+#lmain .edtab td:first-child{font-weight:600;color:#2f3035}
+#lmain .edpad{padding:20px 26px}
+#lmain .edfoot{display:flex;align-items:center;gap:14px;padding:18px 26px 24px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#55565c}
+#lmain .edfoot::before,#lmain .edfoot::after{content:"";flex:1;height:1px;background:#b9bac0}
+#lmain .bigbtn.edgo{background:linear-gradient(#ff8040,#e5561b);color:#fff;border-radius:12px;box-shadow:0 8px 16px -6px rgba(226,85,26,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#lmain .bigbtn.edgo:disabled{background:#c9cacf;box-shadow:none}
+#lmain .edlock{border:0;background:#e3e3e7;border-radius:14px;box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi)}
+/* lesson audio bar */
+.labar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:14px;align-items:center;margin:20px 26px 0;background:linear-gradient(#3a3b40,#26272b);color:#f1f1f3;border-radius:999px;padding:10px 12px 10px 24px;box-shadow:0 12px 22px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.labar>b{font:500 17px Inter,sans-serif;white-space:nowrap}
+.labar .t{font:500 15px 'IBM Plex Mono',monospace;color:#d8d8dc}
+.labar .wv{display:flex;align-items:center;gap:3px;height:34px;min-width:0;overflow:hidden}
+.labar .wv i{flex:1;min-width:2px;max-width:4px;border-radius:2px;background:#ffd23e;opacity:.45;box-shadow:0 0 6px rgba(255,210,62,.5)}
+.labar .wv i.on{opacity:1}
+.labar.play .wv i.on{animation:wv 1s ease-in-out infinite alternate}
+.labar .wv i:nth-child(3n){animation-delay:-.3s}.labar .wv i:nth-child(4n){animation-delay:-.6s}
+@keyframes wv{to{transform:scaleY(.55)}}
+.labar .ct{display:flex;gap:8px}
+.labar button{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;background:linear-gradient(#45464c,#2b2c30);color:#fff;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+.labar button svg{width:20px;height:20px}
+.labar button.pp{width:56px;height:56px;color:#ffd23e}
+.labar button.pp svg{width:24px;height:24px}
+.labar .tt2{display:none}
+@media(prefers-reduced-motion:reduce){.labar.play .wv i.on{animation:none}}
+/* folder tabs, embossed */
+#lmain .ftab{background:#d9dade;color:#3b3c42;box-shadow:inset 0 -6px 8px -8px rgba(0,0,0,.25)}
+#lmain .ftab .fn{background:#4b4c52}
+#lmain .ftab.done .fn{background:#2a8a52}
+#lmain .ftab.lock{background:#c3c4ca;color:#6c6d74}
+#lmain .ftab.lock .fn{background:transparent;color:#6c6d74}
+#lmain .ftab[aria-selected=true]{background:#ececef;color:#2f3035}
+#lmain .ftab[aria-selected=true] .fn{background:var(--nor)}
+#lmain .ftab[aria-selected=true].done .fn{background:#2a8a52}
+#lmain .cnav .btn{background:linear-gradient(145deg,#f6f6f8,#e4e4e8);color:var(--nink);border:0;border-radius:12px;box-shadow:5px 5px 12px var(--nlo),-5px -5px 12px var(--nhi)}
+#lmain .cnav .btn.primary{background:linear-gradient(#ff8040,#e5561b);color:#fff;box-shadow:0 8px 16px -6px rgba(226,85,26,.55)}
+#lmain #pLab{color:#6c6d74}
+#lmain .cdots button::before{background:#b9bac0}
+#lmain .cdots button[aria-current=true]::before{background:var(--nor)}
+#lmain .twout{background:linear-gradient(#3a3b40,#26272b);border-radius:14px}
+#lmain .twi,#lmain .twf select{border:0;border-radius:12px;box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi);background:#e9e9ec;overflow:hidden}
+#lmain .twi input{background:transparent}
+#lmain .twseg button,#lmain .twbands button,#lmain .twbars button,#lmain .tsym,#lmain .tname,#lmain .twopts button,#lmain .twpre button{border:0;border-radius:12px;background:linear-gradient(145deg,#f6f6f8,#e4e4e8);box-shadow:4px 4px 10px var(--nlo),-4px -4px 10px var(--nhi)}
+#lmain .twseg button[aria-pressed=true],#lmain .twbands button[aria-pressed=true]{background:#3b3c42;color:#fff;box-shadow:inset 2px 2px 6px rgba(0,0,0,.4)}
+#lmain .tsym.ok,#lmain .tname.ok,#lmain .twopts button.ok{background:#d6f0de;color:#1f6b3c}
+#lmain .tsym.sel{background:#ffe2cf;box-shadow:0 0 0 2px var(--nor)}
+#lmain .twbig{border-radius:14px;background:linear-gradient(#ff8040,#e5561b);color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.25)}
+#lmain .twwave,#lmain .twant,#lmain .twtab{border:0;border-radius:14px;box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi);background:#e9e9ec;overflow:hidden}
+#lmain .twtab>div{border-color:#d3d4d9}
+/* pre-lesson podcast screen */
+.pin{text-align:center;padding:26px 18px 30px;color:var(--nink);font-family:Inter,system-ui,sans-serif}
+.pin .pk{font:500 16px Inter,sans-serif;letter-spacing:.08em;color:#55565c;text-transform:uppercase}
+.pin h2{margin:12px 0 14px;font:700 clamp(34px,7vw,60px)/1.02 Inter,sans-serif;color:#45464d;letter-spacing:-.02em;text-shadow:0 1px 0 #fff,1px 2px 0 #cfd0d4,2px 4px 8px rgba(0,0,0,.2)}
+.pin>p{max-width:520px;margin:0 auto;font-size:17px;line-height:1.55;color:#76777e}
+.pcd{max-width:440px;margin:30px auto 0;border-radius:34px;padding:24px 22px 26px;background:linear-gradient(160deg,#77787e,#505157 40%,#3f4045);box-shadow:16px 20px 36px rgba(0,0,0,.3),-10px -10px 24px var(--nhi),inset 0 1px 0 rgba(255,255,255,.3);text-align:left}
+.pcd h3{margin:0 0 18px 6px;font:600 21px Inter,sans-serif;color:#f1f1f3}
+.pscr{background:#1d1d20;border-radius:24px;padding:16px 16px 18px;box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.12)}
+.pscr .r{display:flex;justify-content:space-between;align-items:baseline;font:600 26px 'IBM Plex Mono',monospace;color:#ffb347;text-shadow:0 0 10px rgba(255,150,40,.55)}
+.pscr .r small{font-size:15px;color:#ffb347}
+.pbars{display:flex;align-items:flex-end;gap:5px;height:100px;margin:12px 2px 16px}
+.pbars i{flex:1;border-radius:3px;background:#ff9a2e;box-shadow:0 0 8px rgba(255,140,30,.6);opacity:.55}
+.pbars i.on{opacity:1}
+.pbars i.cur{background:#fff;opacity:1}
+.pcd.play .pbars i.on{animation:wv 1.1s ease-in-out infinite alternate}
+.pbars i:nth-child(2n){animation-delay:-.4s}.pbars i:nth-child(3n){animation-delay:-.7s}
+.pcl{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.pcl button{height:56px;border:0;border-radius:999px;background:linear-gradient(#ff8a3d,#e5561b);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 14px rgba(255,120,40,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.pcl button svg{width:26px;height:26px}
+.pcl button.pp{width:56px;background:none;box-shadow:none;color:#ffb347}
+.pcl button.pp svg{width:34px;height:34px;filter:drop-shadow(0 0 6px rgba(255,150,40,.7))}
+.pbtns{display:flex;justify-content:center;gap:22px;margin-top:30px;flex-wrap:wrap}
+.pbtns button{min-width:190px;min-height:64px;font-size:20px;border-radius:18px}
+.pnb{margin-top:26px}
+.pnb a{display:inline-flex;align-items:center;gap:8px;color:var(--nor2);font-weight:600;font-size:16px;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.pnb small{display:block;margin-top:6px;color:#7b7c83;font-size:13px}
+.pnone{max-width:440px;margin:24px auto 0;padding:18px;border-radius:18px;color:#55565c}
+@media(max-width:760px){
+  #lmain .ed{grid-template-columns:56px minmax(0,1fr)}
+  #lmain .edvert{font-size:30px}
+  #lmain .edband svg.tower{width:50px}
+  #lmain .edmark{font-size:15px}
+  #lmain .edtop{padding:14px 14px 0;font-size:10.5px}
+  #lmain .edhead{padding:6px 14px 14px}
+  #lmain .edcols{padding:4px 12px 6px;gap:14px}
+  #lmain .edcols>section,#lmain .edcell{padding:16px 15px 14px}
+  #lmain .pkick svg{width:36px;height:36px}
+  #lmain .edaids{padding:14px 12px 4px;gap:14px}
+  #lmain .edtw{padding:16px 12px 6px}
+  #lmain .edtab{font-size:13.5px}#lmain .edtab th,#lmain .edtab td{padding:10px 9px}#lmain .edtab th{font-size:11.5px}
+  #lmain .edpad{padding:16px 14px}
+  #lmain .ktake{grid-template-columns:48px minmax(0,1fr)}#lmain .ktake .ic{width:48px;height:48px}#lmain .ktake .ic svg{width:28px;height:28px}
+  #lmain .ktake b{font-size:19px}#lmain .ktake p{font-size:15px}
+  .labar{grid-template-columns:minmax(0,1fr) auto;margin:16px 12px 0;padding:10px 10px 10px 18px;gap:8px 10px;border-radius:26px}
+  .labar>b{grid-column:1;font-size:15px}
+  .labar .t{display:none}
+  .labar .wv{grid-column:1;grid-row:2;height:26px}
+  .labar .ct{grid-column:2;grid-row:1/3}
+  .labar button{width:40px;height:40px}.labar button.pp{width:50px;height:50px}
+  .labar>b{display:flex;flex-direction:column;gap:2px;min-width:0}.labar .tt2{display:block;margin:0!important;font:500 13px 'IBM Plex Mono',monospace;color:#cfcfd3;margin-left:8px}
+  #lmain .edfoot{padding:14px 14px 18px;font-size:10px;letter-spacing:.1em}
+  .pbtns{gap:14px}.pbtns button{min-width:0;flex:1;font-size:18px;white-space:nowrap;padding:0 12px}
+  .pbars{height:80px;gap:4px}
+}
+
+.nblm{margin:10px 0 0}.nblm a{color:#ffb07a;font-weight:700;text-decoration:underline;text-underline-offset:3px}.nblm small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
 </style>
 
 </head><body>
@@ -1052,6 +1194,7 @@ body[data-view=home] .hero{display:none}
       <div class="player">
         <h3>Master the Ham Radio Technician Exam</h3>
         <p class="meta">Podcast episode · 24 min · the matching lesson shows as each topic comes up</p>
+        <p class="nblm"><a href="https://notebooklm.link.google/4s93cUkLPeSV" target="_blank" rel="noopener">Open interactive podcast ↗</a><small>Opens in NotebookLM in a new tab. It needs a Google account.</small></p>
         <div class="seek" id="pSeek" tabindex="0" role="slider" aria-label="Seek in the episode"><div class="tr"></div><div id="pTicks"></div><div class="fl" id="pFill"></div><div class="th" id="pThumb"></div></div>
         <div class="pctl"><button class="pbtn big" id="pPlay" aria-label="Play">▶</button><button class="pbtn" id="pBack" aria-label="Back 15 seconds">−15</button><button class="pbtn" id="pFwd" aria-label="Forward 15 seconds">+15</button><button class="pbtn" id="pRate" aria-label="Playback speed">1×</button><span class="ptime" id="pTime">0:00</span></div>
         <button class="pbtn" id="resume" hidden style="margin-top:12px"></button>
@@ -1160,7 +1303,7 @@ function render(dir){
   const card=$('card');card.classList.remove('flipped');
   scoreUI();
   if(!order.length){setColors('T1');card.innerHTML=`<div class="face done"><p class="verdict">Nothing here yet</p><p>${deckKey==='missed'?'You have no missed questions. Answer some cards and any you get wrong will collect here.':'Every question in this deck is mastered. Pick another deck.'}</p></div>`;return}
-  if(i>=order.length){setColors('T1');const pct=round.n?Math.round(100*round.c/round.n):0;const exam=deckKey==='exam';const pass=round.c>=26;
+  if(i>=order.length){setColors('T1');const pct=round.n?Math.round(100*round.c/round.n):0;const exam=deckKey==='exam';const pass=round.c>=26;if(exam&&!round.saved&&round.n){round.saved=1;try{const E=JSON.parse(localStorage.getItem('ham-exams-v1')||'[]');E.push({c:round.c,n:round.n,t:Date.now()});localStorage.setItem('ham-exams-v1',JSON.stringify(E.slice(-50)))}catch(e){}}
     card.innerHTML=`<div class="face done"><div class="top"><span class="chip">Round complete</span></div><div class="big">${round.c} / ${round.n}</div><p class="verdict">${exam?(pass?'You would pass.':'Not a pass yet.'):pct>=74?'Exam-ready on this deck.':'Keep going.'}</p><p>${exam?'The real exam needs 26 of 35 correct.':'The exam pass mark is about 74%.'} You scored ${pct}% this round. Missed cards are saved in the “Missed questions” deck.</p><div class="foot"><button class="flip" id="again">Start a new round</button></div></div>`;
     $('again').onclick=build;return}
   const q=BY[order[i]];const sub=q.id.slice(0,2);setColors(sub);
@@ -1182,7 +1325,7 @@ function flip(){
   if(card.classList.contains('flipped')){card.classList.remove('flipped');return}
   let r=round.ans[q.id];
   if(!r&&sel!==null){
-    r={pick:sel,ok:sel===q.a};round.ans[q.id]=r;round.n++;document.dispatchEvent(new CustomEvent('hamact',{detail:{q:1}}));
+    r={pick:sel,ok:sel===q.a};round.ans[q.id]=r;round.n++;document.dispatchEvent(new CustomEvent('hamact',{detail:{q:1,qb:1,qc:sel===q.a?1:0}}));
     const m=mset(),x=xset();
     if(r.ok){round.c++;round.streak++;m.add(q.id);x.delete(q.id)}else{round.streak=0;x.add(q.id);m.delete(q.id)}
     store.mastered=[...m];store.missed=[...x];save();scoreUI();
@@ -1689,7 +1832,7 @@ function nav(){
   $('lsel').innerHTML=LESSONS.map((l,k)=>`<option value="${k}"${!suppId&&k===st.li?' selected':''}>Lesson ${l.n}: ${esc(l.title)} (${l.concepts.filter(c=>st.done[c.g]).length}/${l.concepts.length})</option>`).join('')+`<option value="x"${suppId?' selected':''}>Podcast extras (follow-along pages)</option>`;
 }
 $('lsel').onchange=e=>e.target.value==='x'?showSupp(suppId||'intro'):go(+e.target.value,0,0);
-function go(li,ci,tab){suppId=null;st.li=li;st.ci=ci;st.tab=tab??ci+1;st.pg=0;phase='slide';quiz=null;save();nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
+function go(li,ci,tab){suppId=null;intro=introSeen.has(li)?null:li;st.li=li;st.ci=ci;st.tab=tab??ci+1;st.pg=0;phase='slide';quiz=null;save();nav();render();const m=$('lmain');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'})}
 const ED={
 T5A:[['The push','Voltage'],['The flow','Current'],[['Voltage','Volts (E)','Electrical pressure'],['Current','Amperes (I)','Flow of electrons'],['Power','Watts (P)','Rate energy is used'],['Frequency','Hertz (Hz)','AC cycles per second'],['Good conductor','Copper, metals','Many free electrons']]],
 T5B:[['Metric steps','Prefixes'],['Ratios','Decibels'],[['Milli','1/1,000','1.5 A = 1,500 mA'],['Micro','1/1,000,000','1,000,000 pF = 1 µF'],['Kilo / Mega','×1,000 / ×1,000,000','3,525 kHz = 3.525 MHz'],['Double power','+3 dB','Half = −3 dB'],['Ten times power','+10 dB','×100 = +20 dB']]],
@@ -1838,7 +1981,7 @@ const ARROW='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32L30 10M14
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 function slideBox(s,cap){const S=H.SLIDES[s-1];return`<button class="edfig" data-s="${s}"><img src="${H.slideSrc(s)}" alt="${esc(S[0])}" loading="lazy"><span class="edcap"><b>${esc(S[0])}</b>${esc(cap||S[1])}</span><span class="edzoom">Tap to enlarge</span></button>`}
-function band(l){return`<div class="edband" aria-hidden="true"><span class="edmark">${l.sub}</span><span class="edvert">Lesson ${pad2(l.n)} · ${esc(l.title)}</span>${ARROW}</div>`}
+function band(l){return`<div class="edband" aria-hidden="true"><span class="edmark">${l.sub}</span><span class="edvert">Lesson ${pad2(l.n)}</span>${ARROW}${TOWER}</div>`}
 /* gating: a concept opens once the one before it (across the whole course) is complete */
 const FLAT=LESSONS.flatMap((l,li)=>l.concepts.map((c,ci)=>({li,ci,g:c.g})));
 const fIdx=(li,ci)=>FLAT.findIndex(x=>x.li===li&&x.ci===ci);
@@ -1865,14 +2008,14 @@ function conceptPage(l,c,i){
   const note=slides.map(s=>H.SLIDES[s-1][2]).filter(Boolean)[0];
   const vis=slides.length?slides.map(s=>slideBox(s)).join(''):c.fig?`<div class="edfig nofig">${H.FIG[c.fig]}<span class="edcap"><b>Figure ${c.fig}</b>Simplified redraw of the exam figure.</span></div>`:'';
   const safety=l.sub==='T0';
-  const call=`<div class="edcall${safety?' haz':''}"><b>${safety?'Safety rule':'Remember'}</b>${esc(c.hook)}</div>${note?`<p class="edref">${esc(note)}</p>`:''}${c.radio?`<button class="edbtn" data-radio="${c.radio}">Practice it on the radio ↗</button>`:''}`;
+  const call=`<div class="ktake${safety?' haz':''}"><span class="ic">${safety?NI.haz:NI.bulb}</span><div><b>${safety?'Safety rule':'Key takeaway'}</b><p>${esc(c.hook)}</p></div></div>${note?`<div class="ktake o"><span class="ic">${NI.target}</span><div><b>Exam tip</b><p>${esc(note)}</p></div></div>`:''}${c.radio?`<button class="edbtn" data-radio="${c.radio}">Practice it on the radio ↗</button>`:''}`;
   return`<article class="ed">${band(l)}<div class="edmain">
   <div class="edtop">L${l.n} · ${c.g} · Concept ${i+1} of ${l.concepts.length} · Learn</div>
   <header class="edhead big"><p class="edk">Concept ${i+1}</p><h2>${esc(c.title)}</h2><p class="edsub">${esc(l.title)} · pool group ${c.g}</p></header>
-  <div class="edcols two"><section><p class="edk">${esc(E[0][0])}</p><h3>${esc(E[0][1])}</h3><p class="edb">${esc(c.pts[0])} ${esc(c.pts[1])}</p></section><section><p class="edk">${esc(E[1][0])}</p><h3>${esc(E[1][1])}</h3><p class="edb">${esc(c.pts[2])} ${esc(c.pts[3])}</p></section></div>
+  <div class="edcols two"><section><div class="pkick">${NI.gear}<p class="edk">${esc(E[0][0])}</p></div><h3>${esc(E[0][1])}</h3><p class="edb">${esc(c.pts[0])} ${esc(c.pts[1])}</p></section><section><div class="pkick">${NI.wave}<p class="edk">${esc(E[1][0])}</p></div><h3>${esc(E[1][1])}</h3><p class="edb">${esc(c.pts[2])} ${esc(c.pts[3])}</p></section></div>
   <div class="edaids${vis?'':' one'}">${vis?`<div class="edbox">${vis}</div>`:''}<div class="edbox">${call}</div></div>
   ${E[2].length?`<div class="edtw"><table class="edtab"><thead><tr><th>Key fact</th><th>Value</th><th>Remember</th></tr></thead><tbody>${E[2].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`:''}
-  </div></article>`;
+  ${laHTML(c)}<p class="edfoot">Learn it · Try it · Pass it</p></div></article>`;
 }
 function tryPage(l,c,i){const T=TRY[c.g];return`<article class="ed">${band(l)}<div class="edmain">
   <div class="edtop">L${l.n} · ${c.g} · Concept ${i+1} · Try it</div>
@@ -1924,6 +2067,7 @@ function setTab(t){st.tab=t;st.ci=Math.max(0,t-1);st.pg=0;quiz=null;save();nav()
 function render(){
   if(suppId){renderSupp();return}
   const l=LESSONS[st.li],m=$('lmain');
+  if(intro===st.li){m.innerHTML=introHTML(l);bindIntro(l);return}
   if(st.tab==null||st.tab>l.concepts.length)st.tab=Object.keys(st.done).length?st.ci+1:0;
   const pages=tabPages(st.li,st.tab);if(!(st.pg<pages.length))st.pg=0;
   const ci=st.tab-1,c=l.concepts[ci];
@@ -1946,7 +2090,7 @@ function render(){
   m.querySelectorAll('[data-radio]').forEach(b=>b.onclick=()=>{location.hash='radio';if(window.radioStart)window.radioStart(b.dataset.radio);window.scrollTo(0,0)});
   m.querySelectorAll('.cpg img').forEach(im=>im.addEventListener('load',fitCar));
   if($('tryBox')&&c&&TRY[c.g]){TRY[c.g].m($('tryBox'));$('tryBox').addEventListener('click',()=>setTimeout(fitCar,0));$('tryBox').addEventListener('input',()=>setTimeout(fitCar,0))}
-  renderQuiz();
+  renderQuiz();bindLA(m);
   const at=m.querySelector('.ftab[aria-selected=true]');if(at)$('ftabs').scrollLeft=Math.max(0,at.offsetLeft-40);
   requestAnimationFrame(()=>{car.scrollLeft=(st.pg||0)*car.clientWidth;setPg(st.pg||0)});
 }
@@ -1978,7 +2122,7 @@ function cardHTML(info,compact){
 function snapTo(k,switchTab){
   const ch=CH[k];if(!ch)return;
   if(switchTab&&document.body.dataset.view!=='lessons'){location.hash='lessons'}
-  if(ch.g){const f=findConcept(ch.g);suppId=null;quiz=null;st.li=f.li;st.ci=f.ci;st.tab=f.ci+1;st.pg=0;phase='slide';save();nav();render()}
+  if(ch.g){const f=findConcept(ch.g);suppId=null;quiz=null;intro=null;introSeen.add(f.li);st.li=f.li;st.ci=f.ci;st.tab=f.ci+1;st.pg=0;phase='slide';save();nav();render()}
   else{suppId=ch.s;nav();render()}
   shownCh=k;$('snapBtn').classList.remove('pulse');
   if(switchTab){const m=$('lmain');setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),60)}
@@ -1996,7 +2140,7 @@ function podUI(){
     const on=$('chaps').querySelector('.on');if(on&&!AU.paused){const p=$('chaps');p.scrollTop=on.offsetTop-p.offsetTop-p.clientHeight/3}
     if(following){viewCh=k;followCard()}
     const v=document.body.dataset.view;
-    if($('autoF').checked&&v==='lessons'&&!AU.paused)snapTo(k,false);
+    if($('autoF').checked&&v==='lessons'&&!AU.paused&&intro==null&&!LA)snapTo(k,false);
     else if(shownCh!==k)$('snapBtn').classList.add('pulse');
   }
   let si=0;SEG.forEach((s,i)=>{if(t>=s.t)si=i});
@@ -2096,112 +2240,131 @@ function chartSVG(){
   const tot=days.reduce((a,x)=>a+x.m,0);
   return`<svg class="chart" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Minutes studied per day, ${rateRange==='week'?'last 7 days':'last 30 days'}: ${Math.round(tot)} minutes in total"><defs><linearGradient id="chg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient></defs><path d="${d} L${X(n-1)} ${Hh-20} L${X(0)} ${Hh-20}Z" fill="url(#chg)"/><path d="${d}" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/>${pts.map((p,i)=>i===n-1?`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#ff8a3d" stroke-width="3"/>`:'').join('')}<g fill="#9a9aa2" font-size="12" font-family="Overpass,system-ui,sans-serif">${lab}</g></svg><p class="chcap">${Math.round(tot)} min studied in the ${rateRange==='week'?'last 7 days':'last 30 days'}${tot<1?'. Time adds up here as you study.':''}</p>`;
 }
-/* ---------- home: field-manual layout ---------- */
-const HI={
-bolt:'<svg viewBox="0 0 36 40" aria-hidden="true"><path d="M22 0L2 23h13l-6 17L34 14H20L28 0z" fill="currentColor"/></svg>',
-play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>',
-sig:'<svg viewBox="0 0 22 12" aria-hidden="true" fill="currentColor"><rect x="0" y="9" width="3" height="3"/><rect x="5" y="6" width="3" height="6"/><rect x="10" y="3" width="3" height="9"/><rect x="15" y="0" width="3" height="12"/></svg>',
-siren:'<svg viewBox="0 0 52 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 36V24a10 10 0 0 1 20 0v12"/><path d="M11 36h30v5H11z" fill="currentColor"/><path d="M26 6V2M9 11l-3-3M43 11l3-3M6 22c-2-3-2-7 0-10M46 22c2-3 2-7 0-10M1 26c-3-6-3-14 0-20M51 26c3-6 3-14 0-20"/></svg>'};
-const LIC=[ /* one simple line icon per lesson */
-'<path d="M21 3L7 21h9l-3 14 14-18h-9z"/>',
-'<path d="M2 20h6l3-7 5 14 5-14 5 14 3-7h7"/>',
-'<path d="M6 30a22 22 0 0 1 28 0M10 25a16 16 0 0 1 20 0M14 20a10 10 0 0 1 12 0"/><circle cx="20" cy="33" r="2.5" fill="currentColor"/>',
-'<path d="M2 20c4-12 8-12 12 0s8 12 12 0 8-12 12 0"/>',
-'<path d="M20 36V12M20 12l-9-8M20 12l9-8M20 18l-6-5M20 18l6-5M13 36h14"/>',
-'<path d="M5 28a15 15 0 0 1 30 0"/><path d="M20 28l7-10"/><circle cx="20" cy="28" r="2.5" fill="currentColor"/><path d="M5 34h30"/>',
-'<path d="M8 6v28M20 6v28M32 6v28"/><rect x="4" y="12" width="8" height="5" rx="1" fill="#fff"/><rect x="16" y="22" width="8" height="5" rx="1" fill="#fff"/><rect x="28" y="9" width="8" height="5" rx="1" fill="#fff"/>',
-'<rect x="14" y="3" width="12" height="20" rx="6"/><path d="M8 18a12 12 0 0 0 24 0M20 30v6M13 36h14"/>',
-'<path d="M11 3h13l7 7v27H11z"/><path d="M24 3v7h7M15 18h12M15 24h12M15 30h8"/>',
-'<path d="M20 4L2 36h36z"/><path d="M20 15v10M20 30v.5"/>'];
-const LDESC=['Volts, amps, ohms and watts. Everything else builds on these.','What each part does, and its schematic symbol.','How signals travel, and which band reaches where.','FM, SSB, CW and digital modes, satellites and linking.','Antenna length, coax, SWR and connectors.','Inside the radio, interference fixes and meters.','Wiring a station and using the controls.','Making contacts, repeaters and emergency traffic.','Licenses, privileges and ID rules: 6 exam questions.','Electrical, tower and RF exposure safety.'];
-const licon=k=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LIC[k]}</svg>`;
-const STEPI={
-learn:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c5-2 10-2 14 1v21c-4-3-9-3-14-1zM32 8c-5-2-10-2-14 1v21c4-3 9-3 14-1z" fill="currentColor" fill-opacity=".15"/></svg>',
-practice:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="19" r="13"/><circle cx="17" cy="19" r="8"/><circle cx="17" cy="19" r="3" fill="currentColor"/><path d="M17 19L31 5M26 5h5v5"/></svg>',
-evaluate:'<svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><rect x="5" y="20" width="6" height="11" rx="1"/><rect x="15" y="12" width="6" height="19" rx="1"/><rect x="25" y="5" width="6" height="26" rx="1"/></svg>',
-apply:'<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l12 5v9c0 8-5 13-12 16C11 30 6 25 6 17V8z"/></svg>'};
-/* callouts on the practice radio photo: part, label, x% and y% of the photo */
-const HMCO=[['antenna','Antenna',36,13],['lcd','Display',31,30],['ptt','PTT',25,41],['speaker','Speaker',42,48],['keypad','Keypad',29,72]];
-function toPart(p){location.hash='radio';setTimeout(()=>{const b=document.querySelector(`#plist button[data-p="${p}"]`);if(b)b.click()},80)}
+/* ---------- embossed home, lesson audio and the pre-lesson podcast screen ---------- */
+const NI={
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>',
+arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>',
+ring:'<svg viewBox="0 0 50 50" aria-hidden="true"><g fill="none" stroke="#3b3c42" stroke-width="7" stroke-linecap="butt"><path d="M25 6a19 19 0 0 1 16.5 9.5"/><path d="M44 25a19 19 0 0 1-9.5 16.5"/><path d="M25 44a19 19 0 0 1-16.5-9.5"/><path d="M6 25a19 19 0 0 1 9.5-16.5"/></g></svg>',
+cube:'<svg viewBox="0 0 52 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M26 3L48 15V41L26 53L4 41V15Z"/><path d="M4 15L26 27L48 15M26 27V53"/><path d="M15 9L37 21V33" opacity=".5"/></svg>',
+play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="13.5" y="4" width="4.5" height="16" rx="1"/></svg>',
+rew:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg>',
+ffw:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 6v12l9-6zM3 6v12l9-6z"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+loc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+tri:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>',
+bulb:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 24a9 9 0 1 1 12 0c-1.4 1.2-2 2.5-2 4h-8c0-1.5-.6-2.8-2-4z"/><path d="M16 32h8M17 36h6M20 3v2M6 9l1.5 1.5M34 9l-1.5 1.5M3 19h2M35 19h2"/></svg>',
+target:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="5"/><circle cx="20" cy="20" r="1.5" fill="currentColor"/><path d="M20 2v8M20 30v8M2 20h8M30 20h8"/></svg>',
+haz:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4L38 35H2z" fill="#ffd75e" stroke="#e5561b" stroke-width="3" stroke-linejoin="round"/><path d="M20 15v10M20 29.5v.5" stroke="#2c2d32" stroke-width="3.4" stroke-linecap="round"/></svg>',
+gear:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l3 5 6-1 1 6 5 3-3 5 3 5-5 3-1 6-6-1-3 5-3-5-6 1-1-6-5-3 3-5-3-5 5-3 1-6 6 1z"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="5"/><path d="M24 12v24M12 24h24"/></svg>',
+wave:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="4"/><path d="M16 16a11 11 0 0 0 0 16M32 16a11 11 0 0 1 0 16M10 10a20 20 0 0 0 0 28M38 10a20 20 0 0 1 0 28"/></svg>'};
+const TOWER='<svg class="tower" viewBox="0 0 80 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M40 4V30M34 30h12M36 30L24 196M44 30L56 196M36 30l14 24-20 26 24 28-28 30 32 30-36 28M44 30L30 54l20 26-24 28 28 30-32 30 36 28"/><path d="M28 70h-10v20h10M52 70h10v20H52M20 120h-8v24h8M60 120h8v24h-8" /><path d="M8 196h64M14 176h20v20M46 168h22v28"/></svg>';
+/* real numbers for the home stats */
+const exams=()=>LS.get('ham-exams-v1',[])||[];
+function qbStats(){let a=0,c=0;Object.values(ACT.d).forEach(r=>{a+=r.qb||0;c+=r.qc||0});return{a,c}}
+const MIN_PER=6; /* minutes per concept: lesson page, try it and a 3-question quiz */
+const lessonDone=l=>l.concepts.every(c=>st.done[c.g]);
+const lessonOpen=(li)=>isOpen(li,0)||LESSONS[li].concepts.some(c=>st.done[c.g]);
 function renderHome(){
   if(!H)return;
-  const l=LESSONS[nextUp().li],n=Object.keys(st.done).length,started=n||st.ci||st.li,pct=Math.round(100*n/TOTAL);
-  const C=COURSES.lessons,begin=(started?'Continue lesson ':'Begin lesson ')+l.n;
-  const sec=t=>`<div class="hmsec rv-in"><h3>${t}</h3></div>`;
-  $('home').innerHTML=`<div class="hmbg" data-par="-.25"></div>
-  <div class="hmtop">
-    <div class="hmlogo">${HI.bolt}<div><b>OperatorHF Prep</b><small>Communications. Preparedness. Proficiency.</small></div></div>
-    <button class="hmprog" id="hmProg" aria-label="Lesson ${l.n} of ${LESSONS.length}, ${pct}% complete. Open your profile."><span class="r"><span>Lesson ${l.n} of ${LESSONS.length}</span><span>${pct}% complete</span></span><span class="bar"><i style="width:${Math.max(pct,2)}%"></i></span></button>
-  </div>
-  <div class="hmtitle" data-par=".06">
-    <p class="hmk">Lesson ${l.n} · Pool ${l.sub}</p>
-    <h2>${esc(l.title)}</h2>
-    <p>Core knowledge. Real exam questions. Built for new operators.</p>
-    <button class="hmgo" id="hmGo">${HI.play}<span>${begin}</span></button>
-  </div>
-  <div class="hmhero" aria-label="Parts of the practice radio">
-    <div class="hmrad" data-par=".1"><img src="radio/r-front.webp" alt="The practice handheld radio">
-      <svg class="hmlines" viewBox="0 0 178 100" preserveAspectRatio="none" aria-hidden="true">${HMCO.map((c,k)=>{const ly=12+k*17,ax=c[2]+78;return`<path d="M72 ${ly}H${ax-10}L${ax} ${c[3]}"/>`}).join('')}</svg>
-      ${HMCO.map((c,k)=>`<i class="hmdot" style="left:${c[2]}%;top:${c[3]}%"></i><button class="hmco" data-p="${c[0]}" style="top:${12+k*17}%"><span>${c[1]}</span></button>`).join('')}
+  const nu=nextUp(),l=LESSONS[nu.li],n=Object.keys(st.done).length,started=n>0;
+  const ex=exams(),best=ex.length?Math.max(...ex.map(e=>Math.round(100*e.c/e.n))):null,qb=qbStats();
+  const hrs=Object.values(ACT.d).reduce((a,r)=>a+(r.s||0),0)/3600,ld=LESSONS.filter(lessonDone).length;
+  const pc=Math.round(100*n/TOTAL),passed=ex.some(e=>e.n>=35&&e.c>=26),heard=podMax()>=0.9*DUR();
+  const CK=[['Finish lesson 1',lessonDone(LESSONS[0]),()=>go(0,0,0)],['Make a call on the radio',radioN()>0,()=>COURSES.radio.go()],['Hear the podcast',heard,()=>COURSES.pod.go()],['Pass a practice exam',passed,()=>COURSES.qbank.go()],['Finish all 10 lessons',ld===LESSONS.length,()=>COURSES.lessons.go()]];
+  const qn=sub=>H.D.qs.filter(q=>q.g.startsWith(sub)).length;
+  const tile=(L,li)=>{const d=L.concepts.filter(c=>st.done[c.g]).length,all=d===L.concepts.length,open=lessonOpen(li),left=(L.concepts.length-d)*MIN_PER;
+    const pill=all?`<span class="pill dn">${NI.check}Done</span>`:!open?`<span class="pill lk">${NI.lock}Locked</span>`:`<span class="pill or">${d?'In progress':'Start'}</span>`;
+    return`<button class="nt neu" data-li="${li}"><span class="top"><span class="lab">Lesson ${L.n} · ${L.sub}</span><span class="tt">${esc(L.title)}</span>${pill}</span>
+    <span class="st"><div><b>${d}/${L.concepts.length}</b><small>Concepts</small></div><div><b>${all?'Done':left+'m'}</b><small>Time left</small></div><div><b>${qn(L.sub)}</b><small>Pool Qs</small></div><div><b>${L.concepts.length}</b><small>On exam</small></div><div class="go">${NI.arrow}</div></span></button>`};
+  const last=ex.length?ex[ex.length-1]:null;
+  $('home').innerHTML=`<div class="nhm">
+  <div class="nhtop"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h14l6 6v6h-6v-4l-2-2H10v12h8v-3h-4v-5h10v12l-2 2H6l-2-2V6z" fill="#2c2d32"/><path d="M20 4l6 6h-6z" fill="#f26a21"/></svg><b>FCC Technician · 2026–2030</b></div>
+  <h1 class="nhtitle ext">OperatorHF</h1>
+  <div class="nhgrid">
+    <div class="nhleft">
+      <div class="nck"><h3>Operator checklist</h3>${CK.map((c,k)=>`<button data-ck="${k}" class="${c[1]?'dn':''}"><span>${c[0]}</span>${NI.check}</button>`).join('')}</div>
+      <svg class="ndecor" viewBox="0 0 120 110" aria-hidden="true"><defs><linearGradient id="dcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4d5da"/></linearGradient></defs><g transform="rotate(-25 60 55)"><path d="M45 20h22v24h24v22H67v24H45V66H21V44h24z" fill="url(#dcg)" stroke="#c9cacf"/><path d="M67 20l6-5v24l-6 5zM91 44l6-5v22l-6 5zM67 90l6-5V66" fill="#b9bac0"/></g></svg>
+      <div class="ncount"><small>Lessons</small><b class="ext">${pad2(LESSONS.length)}</b></div>
     </div>
-    <button class="hmdisp" data-p="lcd" data-par="-.08" aria-label="Display: 146.520 megahertz, VFO A. Open the practice radio."><small>DISPLAY</small><b>146.520</b><small>VFO A · 2 m FM calling</small><span class="sg"><i></i>${HI.sig}${HI.sig}</span></button>
+    <div class="nstat neu">
+      <div class="tabs"><span>${started?'Active':'New'}</span><span>Technician</span></div>
+      <div class="hd">${NI.ring}<div><b>Technician exam prep</b><p>35 questions, 26 to pass. 2026–2030 pool, 409 questions. No Morse code.</p></div></div>
+      <div class="row"><div><small>Best exam</small><b>${best==null?'—':best+'%'}</b></div><div><small>QBank score</small><b>${qb.a?Math.round(100*qb.c/qb.a)+'%':'—'}</b></div><div><small>Lessons done</small><b>${ld}/${LESSONS.length}</b></div><div><small>Study hours</small><b>${hrs<10?hrs.toFixed(1):Math.round(hrs)}</b></div></div>
+      <div class="nbar neu-in"><i style="width:${Math.max(2,pc)}%"></i></div>
+      <div class="barl"><span>Course progress</span><span>${n}/${TOTAL} concepts · ${pc}%</span></div>
+      <button class="obtn" id="nGo">${started?'Continue: lesson '+l.n:'Get started'}</button>
+    </div>
   </div>
-  ${sec('Modules')}
-  <div class="hmgrid">${LESSONS.map((L,k)=>`<button class="hmcard rv-in" data-li="${k}"><span class="hd"><span class="lt">(${'abcdefghij'[k]})</span><span class="tt">${esc(L.title)}</span></span><span class="bd">${licon(k)}<p>${esc(LDESC[k])}</p></span><span class="hmdots" aria-label="${L.concepts.filter(c=>st.done[c.g]).length} of ${L.concepts.length} concepts done">${L.concepts.map(c=>`<i class="${st.done[c.g]?'on':''}"></i>`).join('')}</span></button>`).join('')}
-    <button class="hmcard drill rv-in" id="hmDrill"><span class="hd">${HI.siren}<span><span class="lt" style="background:#fff;color:#c8161d;display:inline-block;margin-bottom:4px">(k)</span><br><span class="tt">Start drill</span></span></span><span class="bd"><p>Take a 35-question practice exam, drawn like the real one. 26 correct passes.</p></span><span class="hmdots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></button>
+  <div class="nsec"><h3>Lessons</h3><span>${MIN_PER} min per concept</span></div>
+  <div class="ntiles">${LESSONS.map(tile).join('')}
   </div>
-  ${sec('How this course works')}
-  <div class="hmpath rv-in">
-    <button class="hmstep on" data-s="lessons"><span class="ic">${STEPI.learn}</span><b>Learn</b><small>Key concepts</small></button>
-    <button class="hmstep" data-s="radio"><span class="ic">${STEPI.practice}</span><b>Practice</b><small>Radio drills</small></button>
-    <button class="hmstep" data-s="qbank"><span class="ic">${STEPI.evaluate}</span><b>Evaluate</b><small>Practice exams</small></button>
-    <button class="hmstep" data-s="facts"><span class="ic">${STEPI.apply}</span><b>Apply</b><small>Get licensed</small></button>
+  <div class="nsec"><h3>Practice</h3><span>Radio, exams and all 409 questions</span></div>
+  <div class="ntiles">
+    <button class="nt neu radio" data-go="radio"><span class="top"><span class="lab">Radio sim</span><img src="radio/r-front.webp" alt="The practice radio"></span><span class="st"><div><b>${radioN()}/4</b><small>Guided calls</small></div><div><b>13</b><small>Parts to learn</small></div><div><b>2 m · 70 cm</b><small>Bands</small></div><div><b>Free</b><small>Tune</small></div><div class="go">${NI.arrow}</div></span></button>
+    <button class="nt neu" data-go="exam"><span class="top"><span class="lab">Practice exam</span><span class="big ext">Test</span></span><span class="st"><div><b>${best==null?'—':best+'%'}</b><small>Best</small></div><div><b>${last?Math.round(100*last.c/last.n)+'%':'—'}</b><small>Last</small></div><div><b>${ex.length}</b><small>Taken</small></div><div><b>26/35</b><small>To pass</small></div><div class="go">${NI.arrow}</div></span></button>
+    <button class="nt neu" data-go="cards"><span class="top"><span class="lab">Question bank</span><span class="cnt">${NI.cube}<b>${pad2(masteredN())}<small>/${H.D.qs.length}</small></b></span></span><span class="st"><div><b>${Math.round(100*masteredN()/H.D.qs.length)}%</b><small>Mastered</small></div><div><b>${qb.a?Math.round(100*qb.c/qb.a)+'%':'—'}</b><small>Accuracy</small></div><div><b>${qb.a}</b><small>Answered</small></div><div><b>35</b><small>Topics</small></div><div class="go">${NI.arrow}</div></span></button>
   </div>
-  ${sec('Exam essentials')}
-  <div class="hmfacts" id="hmFacts">
-    <div class="hmfact rv-in"><div class="hmk">The exam</div><h4>35 questions, 26 to pass</h4><p>Multiple choice, one question from each of the 35 topic groups. No Morse code and no prerequisites.</p></div>
-    <div class="hmfact rv-in"><div class="hmk">The pool</div><h4>NCVEC 2026–2030</h4><p>409 questions, used for exams from July 1, 2026 to June 30, 2030, including the February 19, 2026 errata. Every one is in the question bank.</p></div>
-    <div class="hmfact rv-in"><div class="hmk">Study time</div><h4>About 10–20 hours</h4><p>Many people are ready after 2 to 4 weeks of short daily sessions with a current-pool tool.</p></div>
-    <div class="hmfact w2 rv-in"><div class="hmk">Your privileges</div><h4>Every band above 50 MHz</h4><p>Including VHF and UHF repeaters. On HF you get CW on parts of 80, 40, 15 and 10 m, plus SSB voice on 28.300–28.500 MHz and data on 28.000–28.300 MHz, at up to 200 W PEP.</p></div>
-    <div class="hmfact rv-in"><div class="hmk">Getting licensed</div><div class="hmflow"><span>Study</span><em>›</em><span>VE session</span><em>›</em><span>Pass</span><em>›</em><span>$35 FCC fee</span><em>›</em><span>Call sign</span></div><p>Find a Volunteer Examiner session, in person or online. Some VE teams also charge a small session fee. After you pass, pay the FCC fee and your call sign is issued.</p></div>
-  </div>
-  ${sec('Recommended path')}
-  <ol class="hmlist num">
-    <li class="rv-in"><span>Work through the <b>10 lessons</b> in order, or play the <button class="lk" data-s="pod">podcast</button> and snap to each lesson as it comes up.</span></li>
-    <li class="rv-in"><span>Drill your weak topics in the <button class="lk" data-s="qbank">question bank</button>. Retry the ones you miss until they stick.</span></li>
-    <li class="rv-in"><span>Use the <button class="lk" data-s="radio">practice radio</button> for operating (T2) and privilege questions.</span></li>
-    <li class="rv-in"><span>Take <b>full 35-question practice exams</b> until you score in the mid-to-high 80s every time.</span></li>
-    <li class="rv-in"><span>Book a VE session. Pairing this with free HamStudy.org flashcards or a couple of timed exams elsewhere is a strong combination.</span></li>
-  </ol>
-  <button class="hmbig" id="hmBig">${HI.play}<span>${begin}</span></button>
-  <p class="hmfoot">OperatorHF<i></i>Train. Prepare. Communicate.</p>`;
+  <div class="nact neu"><div class="q"><span>${NI.tri}Ready to go on air?</span><i>Your QSO?</i></div><div class="b"><button class="obtn" id="nNet">Start practice net</button><button class="gbtn" id="nTest">Take practice test</button></div></div>
+  </div>`;
   const R=$('home');
-  $('hmGo').onclick=$('hmBig').onclick=()=>C.go();
-  $('hmProg').onclick=openProfile;
-  $('hmDrill').onclick=()=>COURSES.qbank.go();
-  R.querySelectorAll('.hmcard[data-li]').forEach(b=>b.onclick=()=>{go(+b.dataset.li,0,0);toLessons()});
-  R.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>toPart(b.dataset.p));
-  R.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(s==='facts')$('hmFacts').scrollIntoView({behavior:'smooth',block:'start'});else if(s==='lessons')C.go();else COURSES[s].go()});
-  hmReveal();hmPar();
+  $('nGo').onclick=()=>COURSES.lessons.go();
+  R.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{CK[+b.dataset.ck][2]();if(+b.dataset.ck===0)toLessons()});
+  R.querySelectorAll('.nt[data-li]').forEach(b=>b.onclick=()=>{go(+b.dataset.li,0,0);toLessons()});
+  const exam=()=>{location.hash='questions';setTimeout(()=>{const s=$('deckSel');if(s){s.value='exam';s.dispatchEvent(new Event('change'))}},60)};
+  R.querySelector('[data-go=radio]').onclick=()=>COURSES.radio.go();
+  R.querySelector('[data-go=exam]').onclick=exam;$('nTest').onclick=exam;
+  R.querySelector('[data-go=cards]').onclick=()=>{location.hash='questions'};
+  $('nNet').onclick=()=>{location.hash='radio';setTimeout(()=>{if(window.radioStart)window.radioStart('net')},60);window.scrollTo(0,0)};
 }
-/* reveal on scroll, and a light parallax on the hero layers */
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
-let hmIO=null;
-function hmReveal(){
-  const els=$('home').querySelectorAll('.rv-in');
-  if(RM.matches||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
-  if(hmIO)hmIO.disconnect();
-  hmIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');hmIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
-  els.forEach((e,k)=>{e.style.transitionDelay=(e.classList.contains('hmcard')?(k%3)*60:0)+'ms';hmIO.observe(e)});
+/* ---------- lesson audio: the podcast chapter for a concept ---------- */
+function chSeg(gs){const ks=CH.map((c,k)=>gs.includes(c.g)?k:-1).filter(k=>k>=0);if(!ks.length)return null;
+  const segs=ks.map(k=>[CH[k].t,k+1<CH.length?CH[k+1].t:POD.dur]);return{ks,segs,len:segs.reduce((a,s)=>a+s[1]-s[0],0)}}
+function segPos(sg){const t=AU.currentTime;let acc=0,inside=false;for(const [a,b] of sg.segs){if(t>=a&&t<b){acc+=t-a;inside=true;break}if(t>=b)acc+=b-a}return{acc:Math.min(acc,sg.len),inside}}
+let LA=null; /* active lesson audio target */
+function laHTML(c){const sg=chSeg([c.g]);if(!sg)return'';return`<div class="labar" data-g="${c.g}"><b>Lesson audio<span class="tt2" data-r="t">0:00 / ${fmt(sg.len)}</span></b><span class="t" data-r="a">0:00</span><span class="wv">${'<i></i>'.repeat(34)}</span><span class="t">${fmt(sg.len)}</span><span class="ct"><button data-a="rew" aria-label="Back 15 seconds">${NI.rew}</button><button class="pp" data-a="pp" aria-label="Play lesson audio">${NI.play}</button><button data-a="ffw" aria-label="Forward 15 seconds">${NI.ffw}</button></span></div>`}
+function bindLA(root){root.querySelectorAll('.labar').forEach(bar=>{const sg=chSeg([bar.dataset.g]);bar.querySelectorAll('.wv i').forEach((x,k)=>x.style.height=(18+70*Math.abs(Math.sin(k*1.7)*Math.cos(k*.45)))+'%');
+  bar.querySelector('[data-a=pp]').onclick=()=>{LA=sg;const p=segPos(sg);if(!p.inside||p.acc>=sg.len-0.5)seek(sg.segs[0][0]+0.05);if(AU.paused)toggle();else AU.pause();laUI()};
+  bar.querySelector('[data-a=rew]').onclick=()=>{LA=sg;seek(Math.max(sg.segs[0][0],AU.currentTime-15));laUI()};
+  bar.querySelector('[data-a=ffw]').onclick=()=>{LA=sg;seek(AU.currentTime+15);laUI()};});laUI()}
+function laUI(){
+  document.querySelectorAll('.labar').forEach(bar=>{const sg=chSeg([bar.dataset.g]),p=segPos(sg),mine=LA&&LA.ks.join()===sg.ks.join()&&p.inside,on=mine&&!AU.paused;
+    bar.classList.toggle('play',on);bar.querySelector('[data-a=pp]').innerHTML=on?NI.pause:NI.play;bar.querySelector('[data-a=pp]').setAttribute('aria-label',on?'Pause lesson audio':'Play lesson audio');
+    const f=mine?p.acc/sg.len:0,is=bar.querySelectorAll('.wv i');is.forEach((x,k)=>x.classList.toggle('on',k/is.length<f||on&&k/is.length<f+.02));
+    bar.querySelector('[data-r=a]').textContent=fmt(mine?p.acc:0);bar.querySelector('[data-r=t]').textContent=`${fmt(mine?p.acc:0)} / ${fmt(sg.len)}`});
+  pinUI();
 }
-let hmT=0;
-function hmPar(){
-  if(document.body.dataset.view!=='home'||RM.matches)return;
-  const y=Math.min(700,Math.max(0,-$('home').getBoundingClientRect().top+40));
-  $('home').querySelectorAll('[data-par]').forEach(el=>{el.style.transform=`translate3d(0,${(y*+el.dataset.par).toFixed(1)}px,0)`});
+['timeupdate','play','pause'].forEach(ev=>AU.addEventListener(ev,laUI));
+/* ---------- pre-lesson podcast screen ---------- */
+let intro=null;const introSeen=new Set();
+const NBLM=PODCAST_URL;
+function introHTML(l){const sg=chSeg(l.concepts.map(c=>c.g));
+  return`<div class="pin">
+  <div class="pk">Lesson ${l.n} – ${esc(l.title)}</div>
+  <h2>Start podcast session</h2>
+  <p>${sg?`Hear this lesson’s topics talked through before you read. Listen now, or skip straight to the lesson.`:`The podcast episode doesn’t cover this lesson directly. You can still open the interactive podcast, or begin the lesson.`}</p>
+  ${sg?`<div class="pcd" id="pCard"><h3>${esc(l.title)} podcast</h3><div class="pscr"><div class="r"><span id="pinT">${fmt(sg.len)}</span><small id="pinC">${sg.ks.length} chapter${sg.ks.length>1?'s':''}</small></div><div class="pbars" id="pinBars">${'<i></i>'.repeat(26)}</div>
+    <div class="pcl"><button id="pinX" aria-label="Stop and go back to the start">${NI.x}</button><button class="pp" id="pinP" aria-label="Play">${NI.play}</button><button id="pinL" aria-label="Open this part in the Podcast tab">${NI.loc}</button></div></div></div>`:''}
+  <div class="pbtns">${sg?`<button class="obtn" id="pinS">Subject</button>`:''}<button class="gbtn" id="pinB">Begin lesson</button></div>
+  <div class="pnb"><a href="${NBLM}" target="_blank" rel="noopener">Open interactive podcast ↗</a><small>Opens in NotebookLM in a new tab. It needs a Google account.</small></div>
+  </div>`}
+function bindIntro(l){
+  const sg=chSeg(l.concepts.map(c=>c.g)),done=()=>{introSeen.add(st.li);intro=null;render()};
+  $('pinB').onclick=done;
+  if(!sg)return;
+  const bars=$('pinBars').querySelectorAll('i');bars.forEach((x,k)=>{const m=1-Math.abs(k-11)/14;x.style.height=Math.max(14,Math.round(100*Math.max(.18,m*m)))+'%'});
+  $('pinP').onclick=()=>{LA=sg;const p=segPos(sg);if(!p.inside||p.acc>=sg.len-0.5)seek(sg.segs[0][0]+0.05);toggle();laUI()};
+  $('pinX').onclick=()=>{AU.pause();seek(sg.segs[0][0]+0.05);laUI()};
+  const toPod=()=>{seek((segPos(sg).inside?AU.currentTime:sg.segs[0][0]+0.05));location.hash='podcast'};
+  $('pinL').onclick=toPod;$('pinS').onclick=toPod;
+  pinUI();
 }
-addEventListener('scroll',()=>{if(!hmT)hmT=requestAnimationFrame(()=>{hmT=0;hmPar()})},{passive:true});
-addEventListener('resize',()=>hmPar());
+function pinUI(){if(!$('pCard')||intro==null)return;const l=LESSONS[intro],sg=chSeg(l.concepts.map(c=>c.g)),p=segPos(sg),mine=p.inside,on=mine&&!AU.paused;
+  $('pCard').classList.toggle('play',on);$('pinP').innerHTML=on?NI.pause:NI.play;$('pinP').setAttribute('aria-label',on?'Pause':'Play');
+  $('pinT').textContent=fmt(sg.len-(mine?p.acc:0));const f=mine?p.acc/sg.len:0,bs=$('pinBars').querySelectorAll('i'),cur=Math.min(bs.length-1,Math.floor(f*bs.length));
+  bs.forEach((x,k)=>{x.classList.toggle('on',k<cur);x.classList.toggle('cur',mine&&k===cur)});
+  if(mine){const k=chAt(AU.currentTime),i=sg.ks.indexOf(k);$('pinC').textContent=`Chapter ${Math.max(1,i+1)} of ${sg.ks.length}`}}
 
 /* ---------- profile: all progress lives here ---------- */
 function renderProfile(){
