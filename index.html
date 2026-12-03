@@ -3,7 +3,7 @@
 <title>Technician Study Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Share+Tech+Mono&family=Inter+Tight:wght@700;800&family=Barlow+Condensed:wght@500;600;700;800&family=Saira:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Share+Tech+Mono&family=Inter+Tight:wght@700;800&family=Barlow+Condensed:wght@500;600;700;800&family=Saira:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Anton&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, calm and focused
    IDEA a stacked deck of license-style cards on blueprint grid paper (from the video and the slide deck)
@@ -332,6 +332,7 @@ body{background:radial-gradient(130% 1100px at 75% 0%,var(--page),var(--page2) 1
 /* glowing gradient cards */
 .lslide{background:radial-gradient(80% 110% at 0% 0%,rgba(255,138,61,.30),transparent 55%),radial-gradient(80% 110% at 100% 100%,rgba(108,92,255,.32),transparent 55%),#1a1a1e;color:var(--ink);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px -34px rgba(255,138,61,.55)}
 .lslide .kick{color:#ffb27a}
+.lslide,.lslide ol,.lslide li{color:#eeeef2}.lslide h3{color:#fff}
 .lslide li::marker{color:#ff8a3d}
 .hook{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff}
 .quiz,.panel,.tscript{background:linear-gradient(160deg,#222226,#18181b);border-color:rgba(255,255,255,.08)}
@@ -813,22 +814,22 @@ body[data-view=pod].has-mini .wrap{padding-bottom:48px}
 
 
 /* ================= embossed light theme: home + lessons ================= */
-:root{--nb:#e7e7ea;--nhi:#ffffff;--nlo:#c3c4ca;--nink:#2c2d32;--nmut:#6c6d74;--nor:#f26a21;--nor2:#e2551a}
-body:is([data-view=home],[data-view=lessons]){background:var(--nb);background-image:none}
-body:is([data-view=home],[data-view=lessons]) .hero{display:none}
-body:is([data-view=home],[data-view=lessons]) .dash{background:var(--nb);box-shadow:none;color-scheme:light;--bg:#ececef;--grid:transparent;--ink:#2c2d32;--muted:#6c6d74;--panel:#f3f3f5;--edge:#d0d1d6;--accent:#e2551a;--good:#1f8a4c;--bad:#c8161d}
-body:is([data-view=home],[data-view=lessons]) .dmain{background:transparent;padding-left:6px;padding-right:6px}
-body:is([data-view=home],[data-view=lessons]) .rail{background:#ececef;box-shadow:8px 8px 18px var(--nlo),-8px -8px 18px var(--nhi)}
-body:is([data-view=home],[data-view=lessons]) .rail .tab{color:var(--nmut)}
-body:is([data-view=home],[data-view=lessons]) .rail .tab:hover{background:#e2e2e6;color:var(--nink)}
-body:is([data-view=home],[data-view=lessons]) .rail .tab[aria-selected=true]{background:#f6f6f8;color:var(--nink);box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi)}
-body:is([data-view=home],[data-view=lessons]) .rail .tab[aria-selected=true] svg{color:var(--nor);filter:none}
-body:is([data-view=home],[data-view=lessons]) .sbar{color:var(--nmut);border-color:#d6d7dc}
-body:is([data-view=home],[data-view=lessons]) #dots i{background:#c9cacf}
-body:is([data-view=home],[data-view=lessons]) .profbtn{background:#f3f3f5;color:var(--nor2);border-color:var(--nor);box-shadow:4px 4px 10px var(--nlo),-4px -4px 10px var(--nhi)}
-body:is([data-view=home],[data-view=lessons]) .lnav .lbtn{color:var(--nink)}
-body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:var(--nink);border-color:#d0d1d6}
-@media(max-width:760px){body:is([data-view=home],[data-view=lessons]) .rail{background:#ececef;box-shadow:0 -6px 20px rgba(0,0,0,.12)}}
+:root{--nb:#e7e7ea;--nhi:#ffffff;--nlo:#c3c4ca;--nink:#2c2d32;--nmut:#6c6d74;--nor:#f26a21;--nor2:#b9420f}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]){background:var(--nb);background-image:none}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .hero{display:none}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .dash{background:var(--nb);box-shadow:none;color-scheme:light;--bg:#ececef;--grid:transparent;--ink:#2c2d32;--muted:#6c6d74;--panel:#f3f3f5;--edge:#d0d1d6;--accent:#e2551a;--good:#1f8a4c;--bad:#c8161d}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .dmain{background:transparent;padding-left:6px;padding-right:6px}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .rail{background:#ececef;box-shadow:8px 8px 18px var(--nlo),-8px -8px 18px var(--nhi)}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .rail .tab{color:var(--nmut)}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .rail .tab:hover{background:#e2e2e6;color:var(--nink)}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .rail .tab[aria-selected=true]{background:#f6f6f8;color:var(--nink);box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi)}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .rail .tab[aria-selected=true] svg{color:var(--nor);filter:none}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .sbar{color:var(--nmut);border-color:#d6d7dc}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) #dots i{background:#c9cacf}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .profbtn{background:#f3f3f5;color:var(--nor2);border-color:var(--nor);box-shadow:4px 4px 10px var(--nlo),-4px -4px 10px var(--nhi)}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) .lnav .lbtn{color:var(--nink)}
+body:is([data-view=home],[data-view=lessons],[data-view=faq]) select{background:#f3f3f5;color:var(--nink);border-color:#d0d1d6}
+@media(max-width:760px){body:is([data-view=home],[data-view=lessons],[data-view=faq]) .rail{background:#ececef;box-shadow:0 -6px 20px rgba(0,0,0,.12)}}
 .neu{background:linear-gradient(145deg,#f3f3f5,#e3e3e7);border-radius:18px;box-shadow:9px 9px 20px var(--nlo),-9px -9px 20px var(--nhi),inset 0 1px 0 rgba(255,255,255,.7)}
 .neu-in{background:#e9e9ec;box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi)}
 .obtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:linear-gradient(#ff8040,#e5561b);color:#fff;font:600 17px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;min-height:52px;padding:0 22px;cursor:pointer;box-shadow:0 8px 16px -6px rgba(226,85,26,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12);text-shadow:0 1px 1px rgba(0,0,0,.2)}
@@ -858,7 +859,7 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
 .nstat{padding:0 22px 22px;position:relative}
 .nstat .tabs{display:flex;gap:0;margin:0 0 0 -2px;transform:translateY(-1px)}
 .nstat .tabs span{font:500 14px Inter,sans-serif;padding:7px 12px;background:#f3f3f5;box-shadow:inset 0 -1px 0 #d6d7dc;border-radius:0 0 8px 8px}
-.nstat .tabs span:first-child{background:var(--nor);color:#fff;border-radius:0 0 0 8px}
+.nstat .tabs span:first-child{background:#c44a0c;color:#fff;border-radius:0 0 0 8px}
 .nstat .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:16px 0 16px;border-bottom:1px solid #d3d4d9}
 .nstat .hd svg{width:50px;height:50px}
 .nstat .hd b{display:block;font:600 19px/1.15 Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#45464c}
@@ -979,7 +980,7 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
 #lmain .edfoot{display:flex;align-items:center;gap:14px;padding:18px 26px 24px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#55565c}
 #lmain .edfoot::before,#lmain .edfoot::after{content:"";flex:1;height:1px;background:#b9bac0}
 #lmain .bigbtn.edgo{background:linear-gradient(#ff8040,#e5561b);color:#fff;border-radius:12px;box-shadow:0 8px 16px -6px rgba(226,85,26,.55),inset 0 1px 0 rgba(255,255,255,.35)}
-#lmain .bigbtn.edgo:disabled{background:#c9cacf;box-shadow:none}
+#lmain .bigbtn.edgo:disabled{background:#d6d7db;color:#55565c;box-shadow:none;opacity:1}
 #lmain .edlock{border:0;background:#e3e3e7;border-radius:14px;box-shadow:inset 3px 3px 7px var(--nlo),inset -3px -3px 7px var(--nhi)}
 /* lesson audio bar */
 .labar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:14px;align-items:center;margin:20px 26px 0;background:linear-gradient(#3a3b40,#26272b);color:#f1f1f3;border-radius:999px;padding:10px 12px 10px 24px;box-shadow:0 12px 22px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -1002,10 +1003,10 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
 #lmain .ftab{background:#d9dade;color:#3b3c42;box-shadow:inset 0 -6px 8px -8px rgba(0,0,0,.25)}
 #lmain .ftab .fn{background:#4b4c52}
 #lmain .ftab.done .fn{background:#2a8a52}
-#lmain .ftab.lock{background:#c3c4ca;color:#6c6d74}
-#lmain .ftab.lock .fn{background:transparent;color:#6c6d74}
+#lmain .ftab.lock{background:#c3c4ca;color:#43444a}
+#lmain .ftab.lock .fn{background:transparent;color:#43444a}
 #lmain .ftab[aria-selected=true]{background:#ececef;color:#2f3035}
-#lmain .ftab[aria-selected=true] .fn{background:var(--nor)}
+#lmain .ftab[aria-selected=true] .fn{background:#c44a0c;color:#fff}
 #lmain .ftab[aria-selected=true].done .fn{background:#2a8a52}
 #lmain .cnav .btn{background:linear-gradient(145deg,#f6f6f8,#e4e4e8);color:var(--nink);border:0;border-radius:12px;box-shadow:5px 5px 12px var(--nlo),-5px -5px 12px var(--nhi)}
 #lmain .cnav .btn.primary{background:linear-gradient(#ff8040,#e5561b);color:#fff;box-shadow:0 8px 16px -6px rgba(226,85,26,.55)}
@@ -1155,6 +1156,129 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
 .rend{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.rend button{flex:1;min-width:200px}
 @media(max-width:760px){.tcg{grid-template-columns:minmax(0,1fr)}.tsnav{grid-template-columns:1fr 1fr 1.2fr}.rsc b{font-size:46px}.rsubs>div{grid-template-columns:minmax(0,1fr) 70px 40px}}
 
+/* ---------- FAQ: scroll story ---------- */
+body[data-view=faq] .score{display:none}
+.fq{--fp:#f2ece1;--fr:#c4202f;--fk:#171513;--fm:#5d5750;--fl:#d9d0c2;position:relative;background:var(--fp);color:var(--fk);border:10px solid var(--fr);border-radius:22px;font:400 16px/1.55 Inter,system-ui,sans-serif;margin-bottom:24px}
+.fq::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.5px;background:var(--fk);opacity:.75;z-index:0}
+.fq a{color:var(--fr)}
+.fq button{font:inherit}
+.fqd{font-family:Anton,"Barlow Condensed",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.88;margin:0}
+.fqtex{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 2.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 2.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.fqscr{font:600 22px/1.1 Caveat,"Segoe Print",cursive;color:var(--fk);margin:0}
+.fqk{font:700 11px/1.2 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fr);margin:0 0 6px}
+.fqstory{position:relative}
+.fqstage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;pointer-events:none;z-index:3;display:grid;place-items:center;overflow:hidden}
+.fqrad{width:min(25vw,250px);transform-origin:50% 60%;will-change:transform;filter:drop-shadow(18px 26px 22px rgba(70,20,20,.32)) drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.fqrad svg{display:block;width:100%;height:auto}
+.fqin{position:relative;z-index:2;padding:0 26px 0 58px}
+.fqhero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:stretch;flex-wrap:nowrap;gap:0;text-align:left;padding:40px 0 30px;position:relative}
+.fqhero .fqd{font-size:clamp(70px,13.5vw,190px);color:var(--fr);text-align:center;position:relative;z-index:1}
+.fqhero .fqd span{display:block}
+.fqhero .fqscr{margin-top:22px}
+.fqhero .hsub{max-width:34ch;margin:8px 0 0;color:var(--fm);font-size:15px}
+.fqcue{margin-top:26px;font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fm);display:flex;gap:10px;align-items:center}
+.fqcue i{width:1.5px;height:34px;background:var(--fk);display:block;animation:fqcue 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes fqcue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.fqrow{display:grid;grid-template-columns:minmax(0,1fr) min(25vw,250px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;padding:12vh 0;position:relative}
+.fqrow>.l{grid-column:1}.fqrow>.r{grid-column:3}
+.fqrow h3.fqd{font-size:clamp(40px,5vw,66px);color:var(--fk);margin:0 0 16px}
+.fqrow p{margin:0 0 12px;font-size:15px}
+.fqbig{font-size:clamp(76px,15vw,210px);color:var(--fr);white-space:nowrap;text-align:center;position:relative;z-index:1;will-change:transform;padding:4vh 0 0}
+.fqspec{border:1.5px solid var(--fk);padding:18px 18px 8px;background:var(--fp);box-shadow:6px 6px 0 var(--fk)}
+.fqspec div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border-top:1.5px solid var(--fk);padding:10px 0}
+.fqspec div:first-child{border-top:0;padding-top:0}
+.fqspec small{grid-column:1/-1;font:700 10px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--fm)}
+.fqspec b{font:400 44px/1 Anton,"Barlow Condensed",sans-serif}
+.fqspec span{font-size:13px;line-height:1.35}
+.fqbtn{display:inline-flex;align-items:center;gap:8px;background:var(--fk);color:#fff;border:0;padding:12px 18px;font:700 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.fqbtn.red{background:var(--fr)}
+.fqbtn:focus-visible{outline:3px solid var(--fr);outline-offset:3px}
+.sp{position:relative;width:min(100%,300px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 10px;transform:scale(.25) rotate(-25deg);opacity:0;transition:transform .7s cubic-bezier(.2,1.6,.4,1),opacity .25s}
+.sp.in{transform:scale(1) rotate(0);opacity:1}
+.sp>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sp>div{position:relative;width:58%;text-align:center;color:#fff;font-size:12.5px;line-height:1.35}
+.sp>div b{display:block;font:400 21px/1 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:4px 0 6px}
+.sp>div svg{width:22px;height:22px}
+.fqtbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 14px}
+.fqtbl th,.fqtbl td{border-top:1.5px solid var(--fk);padding:8px 6px 8px 0;text-align:left;vertical-align:top}
+.fqtbl th{font:700 10px/1.2 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--fm);border-top:0}
+.fqtbl td:first-child{font-weight:700;white-space:nowrap}
+.fqlist{margin:0 0 12px;padding-left:18px;font-size:15px}.fqlist li{margin:0 0 6px}
+/* lineup */
+.fqline{position:relative;z-index:2;padding:12vh 26px 8vh 58px;text-align:center}
+.fqline .fqscr{margin-bottom:-6px}
+.fqline h2.fqd{font-size:clamp(58px,10vw,130px);color:var(--fk)}
+.fqline>p.lead{max-width:56ch;margin:14px auto 34px;color:var(--fm);font-size:15px}
+.gear{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 14px;align-items:end;text-align:center}
+.gi{opacity:0;transform:translateY(60px);transition:transform .8s cubic-bezier(.2,1.25,.35,1),opacity .5s;transition-delay:calc(var(--i)*90ms)}
+.gear.in .gi{opacity:1;transform:none}
+.gi .gart{height:170px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(8px 14px 10px rgba(70,20,20,.28))}
+.gi .gart svg{max-height:100%;max-width:100%}
+.gi h4{margin:12px 0 2px;font:400 18px/1.05 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase}
+.gi .gp{font:700 11px/1.2 "IBM Plex Mono",monospace;color:var(--fr);margin:0 0 6px}
+.gi p{margin:0;font-size:12.5px;line-height:1.4;color:var(--fm);text-align:left}
+.gnote{margin:28px auto 0;max-width:62ch;font-size:12.5px;color:var(--fm)}
+/* steps */
+.fqsteps{position:relative;z-index:2;padding:8vh 26px 6vh 58px}
+.fqsteps h2.fqd{font-size:clamp(58px,10vw,130px);color:var(--fr);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:s}
+.step{border:1.5px solid var(--fk);background:var(--fp);padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:5px 5px 0 var(--fk);opacity:0;transform:translateY(40px) rotate(-1.5deg);transition:transform .7s cubic-bezier(.2,1.3,.4,1),opacity .4s;transition-delay:calc(var(--i)*80ms)}
+.steps.in .step{opacity:1;transform:none}
+.step::before{counter-increment:s;content:"0" counter(s);font:400 40px/1 Anton,sans-serif;color:var(--fr)}
+.step h4{margin:0;font:400 20px/1.05 Anton,"Barlow Condensed",sans-serif;text-transform:uppercase}
+.step p{margin:0;font-size:13.5px;line-height:1.45;flex:1}
+.step .fqbtn{align-self:flex-start;padding:10px 12px;font-size:11px}
+.fqcover{margin:24px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1.5px solid var(--fk)}
+.fqcover div{padding:14px 10px;border-left:1.5px solid var(--fk);text-align:center}
+.fqcover div:first-child{border-left:0}
+.fqcover b{display:block;font:400 38px/1 Anton,sans-serif}
+.fqcover span{font:700 10px/1.25 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--fm)}
+/* quick answers */
+.fqqa{position:relative;z-index:2;padding:6vh 26px 40px 58px;max-width:860px;margin:0 auto}
+.fqqa h2.fqd{font-size:clamp(52px,8vw,104px);color:var(--fk);margin-bottom:18px}
+.fqqa details{border-top:1.5px solid var(--fk)}
+.fqqa details:last-of-type{border-bottom:1.5px solid var(--fk)}
+.fqqa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 0;font-weight:700;font-size:16.5px;min-height:44px}
+.fqqa summary::-webkit-details-marker{display:none}
+.fqqa summary::after{content:"+";font:400 30px/1 Anton,sans-serif;color:var(--fr);transition:transform .25s;flex:none}
+.fqqa details[open] summary::after{transform:rotate(45deg)}
+.fqqa summary:focus-visible{outline:3px solid var(--fr);outline-offset:2px}
+.fqqa .ans{padding:0 0 18px;font-size:15px}
+.fqqa .ans p{margin:0 0 10px}
+.fqsrc{margin:26px 0 0;font-size:12px;color:var(--fm)}
+@media (max-width:900px){
+  .fq{border-width:7px;border-radius:16px}
+  .fq::before{left:18px}
+  .fqin,.fqline,.fqsteps,.fqqa{padding-left:32px;padding-right:16px}
+  .fqrad{width:150px}
+  .fqhero .fqd{font-size:clamp(62px,21vw,120px)}
+  .fqrow{grid-template-columns:minmax(0,1fr) 96px;padding:8vh 0;gap:12px}
+  .fqrow>.l,.fqrow>.r{grid-column:1}
+  .fqbig{font-size:clamp(56px,19vw,120px);white-space:normal;line-height:.9}
+  .sp{width:min(88%,270px)}
+  .gear{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gi .gart{height:140px}
+  .steps{grid-template-columns:1fr}
+  .fqcover{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fqcover div:nth-child(4){border-left:0}
+  .fqcover div:nth-child(n+4){border-top:1.5px solid var(--fk)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sp,.gi,.step{transition:none;opacity:1;transform:none}
+  .fqcue i{animation:none}
+}
+
+.fq h2.fqd,.fq h3.fqd{letter-spacing:.005em;font-weight:400;margin-top:0}
+.fq .fqhero h2.fqd,.fq h2.fqbig,.fq .fqsteps h2.fqd{color:var(--fr)}
+.fq .fqline h2.fqd,.fq .fqqa h2.fqd,.fq .fqrow h3.fqd{color:var(--fk)}
+.fq h2.fqbig{margin:0}
+@media (max-width:900px){
+  .fqhero{justify-content:flex-start;padding:7vh 0 130px}
+  .fqhero .hwrap{margin-top:auto}
+  .fqhero .hsub{max-width:none}
+  .sp>div{font-size:11px;width:56%}
+  .sp>div b{font-size:18px}
+}
 </style>
 
 </head><body>
@@ -1174,9 +1298,10 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
     <button class="tab" role="tab" data-v="radio" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="15" rx="2.5"/><path d="M9 7V2M10 11h4M10 15h.01M12 15h.01M14 15h.01M10 18h.01M12 18h.01M14 18h.01"/></svg><span>Practice radio</span></button>
     <button class="tab" role="tab" data-v="cards" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="14" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/><path d="M11 12.5a2 2 0 1 1 2.5 1.9V15M13.5 17.5h.01"/></svg><span>Question bank</span></button>
     <button class="tab" role="tab" data-v="pod" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>Podcast</span></button>
+    <button class="tab" role="tab" data-v="faq" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg>FAQ</button>
   </nav>
   <div class="dmain">
-  <div class="sbar"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b id="vName">Home</b><span class="clk"><b id="clkT"></b><span id="clkD"></span></span><button class="profbtn" id="profBtn" aria-label="Your profile and progress">ME</button></div>
+  <div class="sbar"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="vName">Home</b><span class="clk"><b id="clkT"></b><span id="clkD"></span></span><button class="profbtn" id="profBtn" aria-label="Your profile and progress">ME</button></div>
   <div class="score" aria-live="polite">
     <div class="stat"><b id="sc">0 / 0</b><span>This round</span></div>
     <div class="stat"><b id="st">0</b><span>Streak</span></div>
@@ -1289,6 +1414,7 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
     </div>
   </div>
 </section>
+<section id="vFaq" hidden><div class="fq" id="faq"></div></section>
 
 
   </div>
@@ -1465,7 +1591,7 @@ else fetch('data.json').then(r=>r.json()).then(start).catch(()=>{$('card').inner
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- view switching ---------- */
-const V={home:'vHome',lessons:'vLessons',radio:'vRadio',cards:'vCards',pod:'vPod'},VN={home:'Home',lessons:'Lessons',radio:'Practice radio',cards:'Question bank',pod:'Podcast'};
+const V={home:'vHome',lessons:'vLessons',radio:'vRadio',cards:'vCards',pod:'vPod',faq:'vFaq'},VN={home:'Home',lessons:'Lessons',radio:'Practice radio',cards:'Question bank',pod:'Podcast',faq:'FAQ'};
 function setView(v){
   document.body.dataset.view=v;
   Object.keys(V).forEach(x=>$(V[x]).hidden=x!==v);
@@ -1473,7 +1599,7 @@ function setView(v){
   const ks=Object.keys(V);document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',ks[k]===v));$('vName').textContent=VN[v];
   document.dispatchEvent(new CustomEvent('hamview',{detail:v}));
 }
-const HASH={home:'home',lessons:'lessons',radio:'radio',cards:'questions',pod:'podcast'};
+const HASH={home:'home',lessons:'lessons',radio:'radio',cards:'questions',pod:'podcast',faq:'faq'};
 const tick=()=>{const d=new Date();try{$('clkT').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('clkD').textContent=d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}catch(e){}};tick();setInterval(tick,15000);
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{setView(t.dataset.v);try{history.replaceState(null,'','#'+HASH[t.dataset.v])}catch(e){}});
 const fromHash=()=>{const k=Object.keys(HASH).find(x=>'#'+HASH[x]===location.hash);setView(k||'home')};
@@ -2562,6 +2688,177 @@ window.openSim=()=>{location.hash='questions';setTimeout(()=>startTest('sim'),60
 window.qrec=qrec;
 function repListHTML(){const reps=(LS.get(REP,[])||[]).slice().reverse();if(!reps.length)return'';return`<h3 class="sh3">Test reports</h3><div class="plessons">${reps.slice(0,10).map((r,k)=>`<button class="plrow" data-rep="${k}"><span>${new Date(r.t).toLocaleDateString([], {month:'short',day:'numeric'})} · ${esc(r.label)}</span><small>${r.c}/${r.n}${r.pass?' ✓':''}</small></button>`).join('')}</div>`}
 
+/* ---------- FAQ: scroll story, gear guide, quick answers ---------- */
+const FQ_RADIO=(id='r')=>`<svg viewBox="0 0 200 440" role="img" aria-label="A dual-band handheld radio"><defs><linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="#34343a"/><stop offset=".55" stop-color="#1b1b1f"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient><linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e2cf"/><stop offset="1" stop-color="#b9c4ad"/></linearGradient></defs>
+<rect x="42" y="2" width="16" height="108" rx="8" fill="#1d1d21"/><rect x="46" y="8" width="3" height="92" rx="1.5" fill="#3a3a40"/>
+<rect x="128" y="62" width="28" height="40" rx="5" fill="#26262b"/>${[0,1,2,3,4,5].map(k=>`<rect x="${131+k*4}" y="64" width="1.6" height="36" fill="#111"/>`).join('')}
+<rect x="12" y="168" width="12" height="64" rx="5" fill="#151518"/><rect x="12" y="242" width="12" height="22" rx="5" fill="#151518"/>
+<rect x="20" y="96" width="160" height="336" rx="28" fill="url(#${id}b)"/><rect x="24" y="100" width="152" height="328" rx="25" fill="none" stroke="#45454c" stroke-width="1.2" opacity=".6"/>
+<rect x="36" y="116" width="128" height="78" rx="9" fill="#0d0d0f"/><rect x="41" y="121" width="118" height="68" rx="6" fill="url(#${id}l)"/>
+<text x="47" y="136" font-family="IBM Plex Mono,monospace" font-size="8" fill="#3d4636">▶ H  DCS  ▮▮▮</text>
+<text x="153" y="162" text-anchor="end" font-family="Share Tech Mono,IBM Plex Mono,monospace" font-size="27" fill="#1c2218">146.520</text>
+<text x="153" y="181" text-anchor="end" font-family="Share Tech Mono,IBM Plex Mono,monospace" font-size="13" fill="#56604d">446.000</text>
+<rect x="38" y="208" width="42" height="26" rx="7" fill="#e4572e"/><text x="59" y="224.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="8" fill="#fff">VFO/MR</text>
+<rect x="38" y="244" width="42" height="26" rx="7" fill="#2f6fd6"/><text x="59" y="260.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="9" fill="#fff">A/B</text>
+${[0,1,2,3,4,5,6,7,8].map(k=>`<rect x="94" y="${210+k*7}" width="68" height="3" rx="1.5" fill="#0a0a0b"/>`).join('')}
+<text x="100" y="290" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="7.4" letter-spacing=".6" fill="#8c8c94">DUAL BAND · VHF / UHF · PRACTICE</text>
+${['MENU','▲','▼','EXIT','1','2','3','*','4','5','6','0','7','8','9','#'].map((t,k)=>{const x=36+(k%4)*33,y=300+Math.floor(k/4)*29;return`<rect x="${x}" y="${y}" width="28" height="23" rx="6" fill="#26262b" stroke="#3b3b42" stroke-width=".8"/><text x="${x+14}" y="${y+15.5}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="${t.length>2?6.6:9.5}" fill="#e8e8ec">${t}</text>`}).join('')}
+</svg>`;
+const FQ_GEAR={
+whip:`<svg viewBox="0 0 60 170" aria-hidden="true"><path d="M30 6 L28.6 140 h2.8 Z" fill="#1a1a1d"/><circle cx="30" cy="6" r="4" fill="#1a1a1d"/><rect x="23" y="138" width="14" height="22" rx="3" fill="#2a2a2f"/>${[0,1,2,3,4].map(k=>`<rect x="23" y="${141+k*4}" width="14" height="1.4" fill="#111"/>`).join('')}<rect x="25.5" y="160" width="9" height="9" rx="1" fill="#c9c9cf"/></svg>`,
+mobile:`<svg viewBox="0 0 170 120" aria-hidden="true"><rect x="22" y="40" width="140" height="62" rx="8" fill="#1d1d21"/><rect x="22" y="40" width="140" height="10" rx="5" fill="#2b2b31"/><rect x="58" y="56" width="70" height="30" rx="4" fill="#9fc0d8"/><text x="122" y="77" text-anchor="end" font-family="Share Tech Mono,monospace" font-size="15" fill="#13202b">147.090</text><circle cx="40" cy="71" r="10" fill="#2e2e34" stroke="#44444b"/><circle cx="145" cy="71" r="10" fill="#2e2e34" stroke="#44444b"/>${[0,1,2,3].map(k=>`<rect x="${60+k*17}" y="90" width="13" height="6" rx="2" fill="#3a3a41"/>`).join('')}<path d="M22 64 C8 70 14 80 6 86 C0 92 10 98 4 104" fill="none" stroke="#111" stroke-width="2.5"/><rect x="0" y="100" width="16" height="20" rx="5" fill="#1d1d21"/><rect x="30" y="102" width="124" height="6" rx="2" fill="#111"/></svg>`,
+mag:`<svg viewBox="0 0 90 170" aria-hidden="true"><path d="M45 4 L44 120 h2 Z" fill="#1a1a1d"/><circle cx="45" cy="4" r="3" fill="#1a1a1d"/><path d="M40 118 h10 v14 h-10z" fill="#c9c9cf"/>${[0,1,2,3,4,5].map(k=>`<ellipse cx="45" cy="${120+k*2.4}" rx="6" ry="1.4" fill="none" stroke="#777" stroke-width=".9"/>`).join('')}<rect x="38" y="132" width="14" height="18" rx="3" fill="#2a2a2f"/><ellipse cx="45" cy="158" rx="40" ry="9" fill="#111"/><ellipse cx="45" cy="153" rx="40" ry="9" fill="#2a2a2f"/><path d="M85 156 C 92 160 88 168 80 168" fill="none" stroke="#111" stroke-width="2.5"/></svg>`,
+jpole:`<svg viewBox="0 0 70 170" aria-hidden="true"><defs><linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#8a4f22"/><stop offset=".5" stop-color="#e2a066"/><stop offset="1" stop-color="#8a4f22"/></linearGradient></defs><rect x="20" y="4" width="8" height="150" rx="4" fill="url(#cu)"/><rect x="42" y="88" width="8" height="66" rx="4" fill="url(#cu)"/><path d="M24 150 v6 a11 11 0 0 0 22 0 v-6" fill="none" stroke="url(#cu)" stroke-width="8"/><rect x="18" y="118" width="34" height="5" rx="2" fill="#111"/><rect x="31" y="123" width="8" height="40" fill="#1a1a1d"/></svg>`,
+coax:`<svg viewBox="0 0 140 120" aria-hidden="true">${[0,1,2,3,4].map(k=>`<ellipse cx="62" cy="${70+k*5}" rx="${46-k*2}" ry="22" fill="none" stroke="${k%2?'#16161a':'#26262b'}" stroke-width="7"/>`).join('')}<path d="M104 86 C 118 88 122 72 124 56" fill="none" stroke="#1d1d21" stroke-width="7"/><rect x="116" y="30" width="16" height="28" rx="3" fill="#cfd0d6"/>${[0,1,2,3].map(k=>`<rect x="116" y="${33+k*5}" width="16" height="1.6" fill="#8d8e95"/>`).join('')}<rect x="121.5" y="22" width="5" height="10" fill="#d8b04a"/></svg>`,
+psu:`<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="6" y="28" width="138" height="86" rx="6" fill="#3a3b41"/><rect x="6" y="28" width="138" height="12" rx="6" fill="#4a4b52"/><rect x="18" y="50" width="58" height="40" rx="3" fill="#f3efe4" stroke="#111" stroke-width="2"/><path d="M24 82 A 26 26 0 0 1 70 82" fill="none" stroke="#999" stroke-width="1.2"/><path d="M47 86 L60 62" stroke="#c4202f" stroke-width="2"/><text x="47" y="74" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7" fill="#333">13.8 V</text><circle cx="98" cy="76" r="8" fill="#c4202f"/><circle cx="98" cy="76" r="3" fill="#7d0f19"/><circle cx="124" cy="76" r="8" fill="#111"/><circle cx="124" cy="76" r="3" fill="#444"/><rect x="18" y="96" width="22" height="10" rx="2" fill="#1a1a1d"/></svg>`
+};
+const FQI={
+wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/></svg>',
+tower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6 7 22M12 6l5 16M8.5 16h7M10 11h4"/><circle cx="12" cy="4" r="1.6"/></svg>',
+key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h18M7 18v-3h10v3M12 15V9M9 9h6"/><circle cx="12" cy="6.5" r="2"/></svg>',
+id:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.8-1.6 5.2-1.6 6 0M14 10h4M14 13h4"/></svg>',
+clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>'
+};
+function fqSplat(seed,fill){
+  let s=seed*9301+49297;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  const N=40,pts=[];
+  for(let k=0;k<N;k++){const a=k/N*Math.PI*2;let r=62+rnd()*7;if(rnd()<.2)r=74+rnd()*22;pts.push([Math.cos(a)*r,Math.sin(a)*r])}
+  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+  let d=`M${mid(pts[N-1],pts[0]).map(v=>v.toFixed(1)).join(' ')}`;
+  for(let k=0;k<N;k++){const p=pts[k],m=mid(p,pts[(k+1)%N]);d+=` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}
+  let drops='';
+  for(let k=0;k<9;k++){const a=rnd()*Math.PI*2,r=82+rnd()*20,rr=2+rnd()*5;drops+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${rr.toFixed(1)}"/>`}
+  for(let k=0;k<3;k++){const a=rnd()*Math.PI*2,L=86+rnd()*18;const x=Math.cos(a),y=Math.sin(a),nx=-y*3,ny=x*3;drops+=`<path d="M${(x*58+nx).toFixed(1)} ${(y*58+ny).toFixed(1)} L${(x*L).toFixed(1)} ${(y*L).toFixed(1)} L${(x*58-nx).toFixed(1)} ${(y*58-ny).toFixed(1)}Z"/><circle cx="${(x*L).toFixed(1)}" cy="${(y*L).toFixed(1)}" r="4.5"/>`}
+  return`<svg viewBox="-110 -110 220 220" aria-hidden="true"><g fill="${fill}"><path d="${d}"/>${drops}</g></svg>`;
+}
+const fqSp=(seed,fill,icon,title,body)=>`<div class="sp" data-sp>${fqSplat(seed,fill)}<div>${FQI[icon]||''}<b>${title}</b>${body}</div></div>`;
+let fqBuilt=false,fqRaf=0;
+function buildFAQ(){
+  if(fqBuilt)return;fqBuilt=true;
+  const nL=LESSONS.length,nC=FLAT.length,nT=Object.keys(TRY).length,nQ=(window.HAM&&HAM.D.qs.length)||409,nCh=CH.length;
+  const go=(k,t,cls='')=>`<button class="fqbtn ${cls}" data-fqgo="${k}">${t}</button>`;
+  const gear=[
+    ['radio','Dual-band handheld','About $25–$60 budget · $100–$350 name brand','Your first radio. 2 m and 70 cm covers local repeaters and simplex. Get a spare battery. Program it with the free, open-source CHIRP software and a cable.'],
+    ['whip','Longer whip antenna','About $15–$40','The cheapest real upgrade over the stock “rubber duck.” Match the connector on your radio (SMA male or female).'],
+    ['mag','Mag-mount car antenna','About $25–$60','Puts the antenna outside the car’s metal body, which can block most of your signal.'],
+    ['mobile','Mobile or base radio','About $150–$450','25 to 65 watts on 2 m and 70 cm. Reaches repeaters a handheld can’t. Runs from a car or a 13.8 V supply.'],
+    ['jpole','Home antenna','About $30–$120, or build one','A J-pole or vertical, mounted high and in the clear. On VHF and UHF, height beats almost everything else.'],
+    ['coax','Coax and connectors','About $20–$80','Keep runs short and use low-loss coax for long ones. PL-259/SO-239 on mobile gear, SMA on handhelds.'],
+    ['psu','13.8 V power supply','About $60–$150','For a base station. Pick one rated above your radio’s transmit current, such as 20–30 A for a 50 W radio.']];
+  const QA=[
+   ['Do I need a license just to listen?',`<p>No. Anyone can listen to amateur radio. You need a license only to transmit on the amateur bands.</p>`],
+   ['Why is a license needed to transmit?',`<p>The amateur bands are shared radio spectrum set aside by international agreement and regulated in the US by the FCC under 47 CFR Part 97. The exam shows you know how to avoid causing interference, how to stay safe around RF and electricity, and the rules everyone on the air follows.</p><p>Transmitting on amateur frequencies without a license is illegal and can bring FCC fines. In return for passing, you get privileges no other personal radio service gives you, including building your own gear and running far more power.</p>`],
+   ['What can a Technician do?',`<p>Everything on every amateur band above 50 MHz, in any mode, up to 1,500 W PEP. That includes 6 m, 2 m, 1.25 m, 70 cm and up, repeaters, satellites, digital voice and packet.</p><p>On HF, Technicians get Morse code (CW) on parts of 80, 40 and 15 m, and CW, data and SSB voice on part of 10 m, at up to 200 W PEP. The chart in “Privileges” above lists the exact ranges.</p>`],
+   ['What does the FCC require?',`<ul class="fqlist"><li>Get a free FCC Registration Number (FRN) in the FCC’s CORES system before your exam.</li><li>Pass Element 2: 35 multiple-choice questions, 26 correct to pass, given by a team of three accredited Volunteer Examiners in person or online.</li><li>Pay the $35 FCC application fee through CORES after the exam. The FCC emails you a link, and the ARRL guide says you have 10 days to pay.</li><li>Give a US mailing address and an email address on the application.</li><li>Once your call sign appears in the FCC’s license database, you can transmit. No paper license is mailed.</li></ul>`],
+   ['How much does it cost?',`<p>The FCC fee is $35. Some volunteer exam teams also charge a small session fee, and many charge nothing. The ARRL runs a grant that covers the FCC fee for some young applicants.</p>`],
+   ['How long does the license last?',`<p>Ten years. You can renew in the last 90 days before it expires, and there is a two-year grace period after expiry to renew, though you can’t transmit during the grace period. Renewals carry the same $35 FCC fee.</p>`],
+   ['Do I need Morse code, or to be a certain age or a citizen?',`<p>No. The Morse code test was dropped in 2007, there is no minimum age, and you don’t have to be a US citizen. You do need a US mailing address.</p>`],
+   ['What are the main on-air rules?',`<ul class="fqlist"><li>Say your call sign at least every 10 minutes and at the end of a contact.</li><li>Use the minimum power you need.</li><li>No encryption meant to hide your meaning, no music, and no business or paid traffic.</li><li>You’re responsible for RF exposure safety at your station.</li></ul>`],
+   ['What about FRS and GMRS?',`<p>FRS walkie-talkies need no license. GMRS needs an FCC license with a $35 fee but no exam, and it covers your family. Many low-cost amateur handhelds aren’t certified for FRS or GMRS, so use them only on the amateur bands.</p>`],
+   ['What does this app cover?',`<p>All of the 2026–2030 Technician pool (${nQ} questions, valid for exams from July 1, 2026 to June 30, 2030): ${nL} lessons with ${nC} concepts, ${nT} hands-on Try-it tools, a practice radio with guided calls, a podcast with ${nCh} chapters, custom tests aimed at your weak subjects, and a timed simulated exam with a report and study guide.</p>`],
+   ['How will this app help me pass?',`<p>Each concept ends with a mini quiz you have to pass before the next one opens, so nothing gets skipped. Every answer you give is tracked by subject, and the question bank and custom tests bring your weakest subjects and missed questions back first. The simulated exam is drawn the same way as the real one, one question from each of the 35 groups.</p>`],
+   ['When am I ready to book an exam?',`<p>A good sign is scoring 30 or more out of 35 on several simulated exams in a row, with no subject in the report below about 70%. The real pass mark is 26.</p>`],
+   ['Is the simulated exam timer an FCC rule?',`<p>No. The FCC sets no time limit. Examiners usually give plenty of time, so the timer is only there to help you pace yourself. You can change it or turn it off.</p>`],
+   ['Where do I find an exam session?',`<p>Use the session finders from <a href="https://www.arrl.org/find-an-amateur-radio-license-exam-session" target="_blank" rel="noopener">the ARRL VEC</a> or <a href="https://hamstudy.org/sessions" target="_blank" rel="noopener">HamStudy.org</a>, which list in-person and online sessions near you.</p>`]];
+  $('faq').innerHTML=`
+  <div class="fqstory" id="fqStory">
+    <div class="fqstage" aria-hidden="true"><div class="fqrad" id="fqRad">${FQ_RADIO('fr')}</div></div>
+    <div class="fqin">
+      <header class="fqhero" id="fqHero">
+        <p class="fqk">OperatorHF · Field FAQ</p>
+        <h2 class="fqd fqtex"><span>Get on</span><span>the air</span></h2>
+<div class="hwrap">        <p class="fqscr">The Technician license, explained</p>
+        <p class="hsub">Why you need it, what it lets you do, what the FCC asks for, and the gear to start with.</p>
+        <div class="fqcue"><i></i>Scroll</div></div>
+      </header>
+      <section class="fqrow">
+        <div class="l"><p class="fqscr">Why a license?</p><h3 class="fqd">Shared<br>airwaves</h3>
+          <p>The amateur bands are shared spectrum, set aside by international agreement and regulated in the US by the FCC under Part 97. Listening is free for anyone. Transmitting takes a license.</p>
+          <p>The exam proves you know how to stay off other people’s signals, keep yourself safe around RF and electricity, and follow the rules every operator shares.</p>
+          ${go('lessons','Start lesson 1')}</div>
+        <div class="r"><div class="fqspec">
+          <div><small>Exam questions</small><b>35</b><span>Multiple choice, from a pool of ${nQ}</span></div>
+          <div><small>To pass</small><b>26</b><span>74 percent. No Morse code test.</span></div>
+          <div><small>FCC fee</small><b>$35</b><span>Paid online after you pass</span></div>
+          <div><small>License term</small><b>10 yr</b><span>Plus a two-year grace period to renew</span></div>
+        </div></div>
+      </section>
+      <h2 class="fqd fqbig fqtex" data-px="1">Privileges</h2>
+      <section class="fqrow">
+        <div class="l">${fqSp(3,'#c4202f','tower','Above 50 MHz','Every amateur band, every mode, up to 1,500 W PEP.')}${fqSp(11,'#c4202f','wave','10 m voice','SSB phone on 28.300–28.500 MHz at up to 200 W PEP.')}</div>
+        <div class="r"><p class="fqk">Technician class</p><h3 class="fqd">What you<br>can do</h3>
+          <p>The Technician license opens all of VHF and UHF: local repeaters, simplex, satellites, digital voice and packet. On HF you get a starter slice of the bands.</p>
+          <table class="fqtbl"><thead><tr><th>Band</th><th>Frequencies (MHz)</th><th>Modes</th></tr></thead><tbody>
+            <tr><td>80 m</td><td>3.525–3.600</td><td>CW only</td></tr>
+            <tr><td>40 m</td><td>7.025–7.125</td><td>CW only</td></tr>
+            <tr><td>15 m</td><td>21.025–21.200</td><td>CW only</td></tr>
+            <tr><td>10 m</td><td>28.000–28.300</td><td>CW, RTTY, data</td></tr>
+            <tr><td>10 m</td><td>28.300–28.500</td><td>CW, SSB voice</td></tr>
+            <tr><td>6 m and up</td><td>All amateur bands above 50</td><td>All modes</td></tr></tbody></table>
+          <p>HF segments are limited to 200 W PEP. The ARRL has asked the FCC to widen Technician HF privileges; until the FCC acts, these are the rules.</p>
+          ${go('radio','Try the practice radio')}${fqSp(7,'#171513','key','HF Morse','CW on parts of 80, 40 and 15 m. No Morse test, but it opens these bands.')}</div>
+      </section>
+      <h2 class="fqd fqbig fqtex" data-px="-1">The rules</h2>
+      <section class="fqrow">
+        <div class="l"><p class="fqk">FCC requirements</p><h3 class="fqd">Getting<br>licensed</h3>
+          <ul class="fqlist"><li>Get a free FRN in the FCC’s CORES system first.</li><li>Pass Element 2 with a team of three Volunteer Examiners, in person or online.</li><li>Pay the $35 FCC fee online after the exam. The FCC emails the link.</li><li>Your call sign appears in the FCC database, usually within days. Then you can transmit.</li><li>No Morse code test, no minimum age, no citizenship requirement. You need a US mailing address and an email address.</li></ul></div>
+        <div class="r">${fqSp(5,'#c4202f','id','Identify','Say your call sign every 10 minutes and at the end of each contact.')}${fqSp(19,'#171513','shield','Play it safe','Minimum power. No encryption, music or business traffic.')}</div>
+      </section>
+    </div>
+  </div>
+  <section class="fqline">
+    <p class="fqscr">Operator gear guide</p>
+    <h2 class="fqd fqtex">Field kit</h2>
+    <p class="lead">You can pass the exam without owning a radio. When you’re ready to get on the air, this is the usual order to buy in. Prices are typical new US prices and vary a lot.</p>
+    <div class="gear" id="fqGear">${gear.map((g,k)=>`<div class="gi" style="--i:${k}"><div class="gart">${g[0]==='radio'?`<div style="width:80px">${FQ_RADIO('gr')}</div>`:FQ_GEAR[g[0]]}</div><h4>${g[1]}</h4><p class="gp">${g[2]}</p><p>${g[3]}</p></div>`).join('')}</div>
+    <p class="gnote">Start with the handheld and a better whip. Add the mobile radio and outdoor antenna once you know which repeaters you use. Lessons on antennas (T9A), feed lines (T9B) and power supplies (T4A) cover what to look for.</p>
+  </section>
+  <section class="fqsteps">
+    <h2 class="fqd fqtex">How you pass</h2>
+    <div class="fqcover">
+      <div><b>${nL}</b><span>Lessons</span></div><div><b>${nC}</b><span>Concepts</span></div><div><b>${nT}</b><span>Try-it tools</span></div>
+      <div><b>${nQ}</b><span>Pool questions</span></div><div><b>${nCh}</b><span>Podcast chapters</span></div><div><b>35</b><span>Sim exam</span></div></div>
+    <div class="steps" id="fqSteps">
+      <div class="step" style="--i:0"><h4>Learn it</h4><p>Short lessons with slides, then a Try-it tool to work each idea out by hand.</p>${go('lessons','Lessons')}</div>
+      <div class="step" style="--i:1"><h4>Prove it</h4><p>A three-question mini quiz closes every concept. Pass it to unlock the next.</p>${go('lessons','Continue')}</div>
+      <div class="step" style="--i:2"><h4>Hear it</h4><p>The podcast follows the lessons, chapter by chapter, for review on the go.</p>${go('pod','Podcast')}</div>
+      <div class="step" style="--i:3"><h4>Fix weak spots</h4><p>Smart review and custom tests bring back the subjects and questions you miss most.</p>${go('custom','Custom test','red')}</div>
+      <div class="step" style="--i:4"><h4>Sit the sim</h4><p>35 questions, one per group, no hints. Aim for 30 or better a few times running.</p>${go('sim','Simulated exam','red')}</div>
+    </div>
+  </section>
+  <section class="fqqa">
+    <h2 class="fqd fqtex">Quick answers</h2>
+    ${QA.map((q,k)=>`<details${k===0?' open':''}><summary>${q[0]}</summary><div class="ans">${q[1]}</div></details>`).join('')}
+    <p class="fqsrc">Rules from 47 CFR Part 97, the FCC fee filing guide and the ARRL. Checked December 2026. Fees and rules can change, so confirm with the FCC or your exam team before you go.</p>
+  </section>`;
+  $('faq').querySelectorAll('[data-fqgo]').forEach(b=>b.onclick=()=>{const k=b.dataset.fqgo;
+    if(k==='custom'){location.hash='questions';setTimeout(()=>startTest('custom'),60)}
+    else if(k==='sim')window.openSim();
+    else{location.hash={lessons:'lessons',radio:'radio',pod:'podcast'}[k];window.scrollTo(0,0)}});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  $('faq').querySelectorAll('[data-sp],#fqGear,#fqSteps').forEach(x=>io.observe(x));
+}
+const fqC=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fqE=t=>1-Math.pow(1-t,3);
+function fqFrame(){
+  fqRaf=0;if(document.body.dataset.view!=='faq')return;
+  const R=$('fqRad'),st=$('fqStory'),hero=$('fqHero');if(!R)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){R.style.transform='';return}
+  const vh=innerHeight,hr=hero.getBoundingClientRect(),sr=st.getBoundingClientRect();
+  const h=fqC(-hr.top/(hr.height*.8)),e=fqE(h),phone=innerWidth<=900;
+  const prog=fqC(-sr.top/Math.max(1,sr.height-vh));
+  let rot=-17*(1-e)+Math.sin(prog*Math.PI*5)*3*e,y=(1-e)*vh*.07,x=0,sc=1.06-.06*e;
+  if(phone){const w=st.clientWidth;x=e*(w/2-62);sc=.9-.3*e;y=(1-e)*vh*.015+e*vh*.04}
+  const end=fqC((sr.bottom-vh*.45)/(vh*.5));
+  sc*=.75+.25*end;
+  R.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  R.style.opacity=end.toFixed(3);
+  $('faq').querySelectorAll('[data-px]').forEach(t=>{const r=t.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const k=(r.top+r.height/2)/vh-.5;t.style.transform=`translate3d(${(k*+t.dataset.px*14).toFixed(2)}vw,0,0)`});
+}
+const fqTick=()=>{if(!fqRaf)fqRaf=requestAnimationFrame(fqFrame)};
+addEventListener('scroll',fqTick,{passive:true});addEventListener('resize',fqTick);
+document.addEventListener('hamview',e=>{if(e.detail==='faq'){buildFAQ();fqTick()}});
+if(document.body.dataset.view==='faq'){buildFAQ();fqTick()}
 /* ---------- profile: all progress lives here ---------- */
 function renderProfile(){
   if(!H)return;
