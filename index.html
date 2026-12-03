@@ -1078,6 +1078,83 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
 }
 
 .nblm{margin:10px 0 0}.nblm a{color:#ffb07a;font-weight:700;text-decoration:underline;text-underline-offset:3px}.nblm small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+
+/* test center (dark question bank page) */
+.tc{margin:4px 0 18px}
+.tcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tcc{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tcc small{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ff8a3d}
+.tcc h3{margin:0;font:700 22px Saira,Inter,sans-serif}
+.tcc p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.tcc .btn{margin-top:auto;min-height:48px}
+.tcc .tcn{font-size:12.5px}
+.tcm{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.tcm select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:10px;padding:6px 8px;min-height:40px}
+.tcw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.tcw b{margin-right:4px}
+.tcw span{background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;color:var(--ink)}
+.tcw em{font-style:normal;color:#ff7a8a;font-weight:700;margin-left:4px}
+.tcres{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#2a1d12;border:1px solid #ff8a3d;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14.5px}
+.tcres span{flex:1;min-width:200px}
+/* test and report overlay (embossed light) */
+.tsx-wrap{position:fixed;inset:0;z-index:40;background:var(--nb);overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--nink);font:400 16px/1.45 Inter,system-ui,sans-serif}
+.tsbox{max-width:760px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.tsbox button{font-family:inherit}
+.tshd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tshd>div{flex:1;min-width:0}
+.tshd b{display:block;font:700 22px Saira,sans-serif}
+.tshd small{display:block;color:var(--nmut);font-size:13.5px}
+.tstime{font:600 22px 'IBM Plex Mono',monospace;padding:8px 14px;border-radius:12px;background:#2f3035;color:#ffb347;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.tstime.low{color:#ff6b6b}.tstime.up{color:#cfd0d4}
+.tsx{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(145deg,#f6f6f8,#e4e4e8);box-shadow:5px 5px 12px var(--nlo),-5px -5px 12px var(--nhi);font-size:18px;cursor:pointer;color:var(--nink)}
+.tsprog{display:flex;justify-content:space-between;font:500 13px 'IBM Plex Mono',monospace;color:var(--nmut)}
+.tsbar{height:8px;border-radius:5px;background:#dcdde1;margin:6px 0 14px;overflow:hidden}.tsbar i{display:block;height:100%;background:var(--nor)}
+.tsq{padding:18px}
+.tsid{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--nor2);letter-spacing:.04em}
+.tsq>p{font-size:18px;font-weight:500;margin:8px 0 14px}
+.tsopts{display:flex;flex-direction:column;gap:10px}
+.tsopts button{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;border-radius:14px;padding:12px 14px;min-height:52px;background:linear-gradient(145deg,#f6f6f8,#e4e4e8);box-shadow:4px 4px 10px var(--nlo),-4px -4px 10px var(--nhi);font-size:16px;color:var(--nink);cursor:pointer}
+.tsopts button span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#d6d7dc;font-weight:700;font-size:14px}
+.tsopts button[aria-checked=true]{background:#3b3c42;color:#fff;box-shadow:inset 2px 2px 6px rgba(0,0,0,.5)}
+.tsopts button[aria-checked=true] span{background:var(--nor);color:#fff}
+.tsnav{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin:16px 0}
+.tsnav button{min-height:50px;padding:0 10px;font-size:16px}
+.tsnav .gbtn.on{color:var(--nor2);font-weight:700}
+.tsnav button:disabled{opacity:.45}
+.tsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.tsgrid button{height:40px;border:0;border-radius:10px;background:#e1e2e6;color:var(--nmut);font:600 13px 'IBM Plex Mono',monospace;cursor:pointer}
+.tsgrid button.a{background:#3b3c42;color:#fff}
+.tsgrid button.f{box-shadow:inset 0 0 0 2px var(--nor)}
+.tsgrid button.c{outline:2px solid var(--nor);outline-offset:1px}
+.tssub{margin-top:18px}.tssub .obtn{width:100%;min-height:58px;font-size:19px}
+.tssub p{color:#b3261e;font-size:14px;margin:8px 0 0}
+.rpt{padding:18px 20px}
+.rsc{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.rsc b{font-size:56px;line-height:1}
+.rpt>p{margin:8px 0 0;color:var(--nmut)}
+.rh{margin:24px 0 10px;font:700 20px Saira,sans-serif}
+.rhp{margin:-4px 0 12px;color:var(--nmut);font-size:14.5px}
+.rsubs{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.rsubs>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.rsubs i{display:block;height:12px;border-radius:7px;overflow:hidden}
+.rsubs i b{display:block;height:100%;border-radius:7px}
+.rsubs b.lo{background:#d9534f}.rsubs b.md{background:#f0a030}.rsubs b.hi{background:#3aa66a}
+.rsubs em{font-style:normal;font:600 13px 'IBM Plex Mono',monospace;text-align:right}
+.sg{padding:16px 18px;margin-bottom:16px}
+.sgh small{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--nor2)}
+.sgh h4{margin:2px 0 8px;font:700 22px Saira,sans-serif}
+.sgk{background:#e6e6ea;border-radius:12px;padding:10px 14px;box-shadow:inset 2px 2px 5px var(--nlo),inset -2px -2px 5px var(--nhi)}
+.sgk b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--nmut)}
+.sgk ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.sgr{margin:8px 0 0;font-weight:600;font-size:15px}
+.sga{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sga .gbtn{min-height:44px;font-size:14.5px;padding:0 14px}
+.sgq{border-top:1px solid #d3d4d9;padding:12px 0 4px}
+.sgq>p{margin:6px 0 0;font-size:15px}
+.sgq .yo{color:#b3261e}.sgq .ok{color:#1f7a45;font-weight:600}.sgq .ex{color:#4b4c52}
+.rend{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.rend button{flex:1;min-width:200px}
+@media(max-width:760px){.tcg{grid-template-columns:minmax(0,1fr)}.tsnav{grid-template-columns:1fr 1fr 1.2fr}.rsc b{font-size:46px}.rsubs>div{grid-template-columns:minmax(0,1fr) 70px 40px}}
+
 </style>
 
 </head><body>
@@ -1115,6 +1192,7 @@ body:is([data-view=home],[data-view=lessons]) select{background:#f3f3f5;color:va
 </section>
 
   <section id="vCards" hidden>
+  <div id="tcenter"></div>
 
   <div class="controls">
     <select id="deckSel" aria-label="Choose a deck"></select>
@@ -1274,7 +1352,7 @@ const FIG={
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slideSrc=n=>(window.HAM_SLIDES?window.HAM_SLIDES[n-1]:`slides/slide${String(n).padStart(2,'0')}.webp`);
 const $=id=>document.getElementById(id);
-let D,QS=[],BY={},order=[],i=0,shuffle=false,deckKey='all';
+let D,QS=[],BY={},order=[],i=0,shuffle=false,deckKey='smart';
 let round={c:0,n:0,streak:0,ans:{}};
 let store={mastered:[],missed:[]};
 try{const s=JSON.parse(localStorage.getItem('ham-tech-v1')||'null');if(s&&Array.isArray(s.mastered))store=s}catch(e){}
@@ -1282,9 +1360,13 @@ const save=()=>{try{localStorage.setItem('ham-tech-v1',JSON.stringify(store))}ca
 const mset=()=>new Set(store.mastered),xset=()=>new Set(store.missed);
 
 function shuffled(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+/* weak subjects and missed questions first, from every quiz, card and test answer */
+function smartOrder(){let S={};try{S=JSON.parse(localStorage.getItem('ham-qstat-v1')||'{}')||{}}catch(e){}const G={};QS.forEach(q=>{const r=S[q.id],g=G[q.g]||(G[q.g]={n:0,c:0});if(r){g.n+=r[0];g.c+=r[1]}});
+  return QS.map(q=>{const r=S[q.id],g=G[q.g],w=1-(g.c+1)/(g.n+2);return{id:q.id,s:(r&&r[0]&&!r[2]?3:0)+2*w+(r?(r[2]?-.8:0):.3)+Math.random()*.25}}).sort((a,b)=>b.s-a.s).map(x=>x.id)}
 function build(){
   let ids;
-  if(deckKey==='all')ids=QS.map(q=>q.id);
+  if(deckKey==='smart'){if(shuffle){order=shuffled(QS.map(q=>q.id));i=0;round={c:0,n:0,streak:0,ans:{}};render(0);return}ids=smartOrder()}
+  else if(deckKey==='all')ids=QS.map(q=>q.id);
   else if(deckKey==='missed')ids=QS.filter(q=>xset().has(q.id)).map(q=>q.id);
   else if(deckKey==='new')ids=QS.filter(q=>!mset().has(q.id)).map(q=>q.id);
   else if(deckKey==='exam'){const g={};QS.forEach(q=>(g[q.g]=g[q.g]||[]).push(q.id));ids=Object.values(g).map(a=>a[Math.floor(Math.random()*a.length)])}
@@ -1325,7 +1407,7 @@ function flip(){
   if(card.classList.contains('flipped')){card.classList.remove('flipped');return}
   let r=round.ans[q.id];
   if(!r&&sel!==null){
-    r={pick:sel,ok:sel===q.a};round.ans[q.id]=r;round.n++;document.dispatchEvent(new CustomEvent('hamact',{detail:{q:1,qb:1,qc:sel===q.a?1:0}}));
+    r={pick:sel,ok:sel===q.a};round.ans[q.id]=r;round.n++;if(window.qrec)window.qrec(q.id,r.ok);document.dispatchEvent(new CustomEvent('hamact',{detail:{q:1,qb:1,qc:sel===q.a?1:0}}));
     const m=mset(),x=xset();
     if(r.ok){round.c++;round.streak++;m.add(q.id);x.delete(q.id)}else{round.streak=0;x.add(q.id);m.delete(q.id)}
     store.mastered=[...m];store.missed=[...x];save();scoreUI();
@@ -1370,7 +1452,7 @@ function gallery(){if(!$('gal'))return;
 function start(data){
   D=data;QS=D.qs;QS.forEach(q=>BY[q.id]=q);
   const subs=Object.keys(D.subs).sort((a,b)=>(a==='T0')-(b==='T0')||a.localeCompare(b));
-  $('deckSel').innerHTML=`<option value="all">All 409 questions</option><option value="exam">Practice exam (35)</option><option value="new">Not yet mastered</option><option value="missed">Missed questions</option>`+subs.map(s=>`<option value="${s}">${s}: ${esc(D.subs[s][0])} (${QS.filter(q=>q.id.startsWith(s)).length})</option>`).join('');
+  $('deckSel').innerHTML=`<option value="smart">Smart review: weak subjects first</option><option value="all">All 409 questions, in order</option><option value="new">Not yet mastered</option><option value="missed">Missed questions</option>`+subs.map(s=>`<option value="${s}">${s}: ${esc(D.subs[s][0])} (${QS.filter(q=>q.id.startsWith(s)).length})</option>`).join('');
   gallery();build();
   window.HAM={D:data,FIG,openLB,slideSrc,SLIDES};document.dispatchEvent(new Event('hamready'));
 }
@@ -2042,7 +2124,7 @@ function renderQuiz(){
     b.innerHTML=`<div class="edpad"><div class="qprog"><span>Question ${quiz.i+1} of ${quiz.items.length}</span><span>${esc(q.id)}</span></div><div class="qbar"><i style="width:${100*quiz.i/quiz.items.length}%"></i></div>
     <p class="qq">${esc(q.q)}</p>${fig}<div class="qopts">${q.o.map((t,k)=>{let cl='';if(a!=null){if(k===q.a)cl=' right';else if(k===a)cl=' wrong'}return`<button class="qo${cl}" data-k="${k}"${a!=null?' disabled':''}><span class="l">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`}).join('')}</div>
     ${a!=null?`<div class="fb ${a===q.a?'good':'bad'}"><b>${a===q.a?'Correct':'Not quite. The answer is '+'ABCD'[q.a]+'.'}</b>${esc(q.e)}</div><button class="bigbtn edgo" id="nextQ">${quiz.i+1<quiz.items.length?'Next question':'See result'}</button>`:''}</div>`;
-    b.querySelectorAll('.qo:not([disabled])').forEach(x=>x.onclick=()=>{quiz.ans[quiz.i]=+x.dataset.k;document.dispatchEvent(new CustomEvent('hamact',{detail:{q:1}}));renderQuiz();fitCar()});
+    b.querySelectorAll('.qo:not([disabled])').forEach(x=>x.onclick=()=>{quiz.ans[quiz.i]=+x.dataset.k;qrec(q.id,+x.dataset.k===q.a);document.dispatchEvent(new CustomEvent('hamact',{detail:{q:1}}));renderQuiz();fitCar()});
     if($('nextQ'))$('nextQ').onclick=()=>{quiz.i++;if(quiz.i>=quiz.items.length){finishQuiz(c);render();return}renderQuiz();fitCar()};
     return;
   }
@@ -2225,7 +2307,7 @@ pod:`<svg viewBox="0 0 320 200" aria-hidden="true"><g fill="none" stroke="#fff" 
 const COURSES={
 lessons:{t:'Radio theory',k:'Lessons',cl:'c-bp',art:'bp',meta:()=>[`${LESSONS.length} lessons`,`${TOTAL} mini quizzes`,'≈ 3 h'],p:()=>Object.keys(st.done).length/TOTAL,pv:()=>`${Object.keys(st.done).length} of ${TOTAL} concepts`,d:'Each concept has its own folder tab with a lesson page, a hands-on Try it page and a 3-question mini quiz. Pass the quiz to open the next concept. The lessons follow the order that makes the most sense to learn, from electricity to safety.',learn:()=>LESSONS.map(l=>`${l.n}. ${l.title}`),btn:()=>Object.keys(st.done).length?'Continue lesson '+LESSONS[nextUp().li].n:'Start lesson 1',go:()=>{const nu=nextUp();go(nu.li,nu.ci,Object.keys(st.done).length?nu.ci+1:0);toLessons()}},
 radio:{t:'On-air practice',k:'Practice radio',cl:'c-gr',art:'img',meta:()=>['4 guided calls','Free tune','≈ 30 min'],p:()=>radioN()/4,pv:()=>`${radioN()} of 4 calls`,d:'A real-feeling handheld you can turn in your hand. Set the frequency, offset and tone, press PTT, and pick what to say. Every choice gets feedback tied to the FCC rules.',learn:()=>['Call CQ on the 2 m calling frequency','Use a repeater: offset, tone and the 10-minute ID','Answer a CQ with Q signals','Check into a directed net','Every part of the radio and what it does'],btn:()=>radioN()?'Keep practicing':'Open the radio',go:()=>{location.hash='radio'}},
-qbank:{t:'Question bank',k:'All 409 questions',cl:'c-ye',art:'qb',meta:()=>['409 questions','35 topics','Practice exam'],p:()=>masteredN()/H.D.qs.length,pv:()=>`${masteredN()} of ${H.D.qs.length} mastered`,d:'Every question in the 2026–2030 Technician pool as a flip card. Choose an answer, flip to check it, and read why when you miss. The practice exam draws 35 questions like the real test; 26 passes.',learn:()=>['Drill one subelement at a time','Retry only the questions you missed','Take a 35-question practice exam','Use the slide deck as visual aids'],btn:()=>'Start a practice exam',go:()=>{location.hash='questions';const s=$('deckSel');if(s){s.value='exam';s.dispatchEvent(new Event('change'))}}},
+qbank:{t:'Question bank',k:'All 409 questions',cl:'c-ye',art:'qb',meta:()=>['409 questions','35 topics','Practice exam'],p:()=>masteredN()/H.D.qs.length,pv:()=>`${masteredN()} of ${H.D.qs.length} mastered`,d:'Every question in the 2026–2030 Technician pool as a flip card. Choose an answer, flip to check it, and read why when you miss. The simulated exam draws 35 questions like the real test; 26 passes. Custom tests focus on your weakest subjects.',learn:()=>['Drill one subelement at a time','Retry only the questions you missed','Take a 35-question practice exam','Use the slide deck as visual aids'],btn:()=>'Start a practice exam',go:()=>{window.openSim()}},
 pod:{t:'Podcast',k:'Listen and follow along',cl:'c-pu',art:'pod',meta:()=>['1 episode','25 min',`${CH.length} chapters`],p:()=>Math.min(1,podMax()/DUR()),pv:()=>`${fmt(podMax())} of ${fmt(DUR())} heard`,d:'A conversation that walks through the whole exam. As each topic comes up, the matching lesson shows beside the player, and “Snap to topic” takes you straight to it.',learn:()=>CH.slice(0,8).map(c=>c.title),btn:()=>podMax()>5?'Resume the podcast':'Play the podcast',go:()=>{location.hash='podcast';if(AU.paused)toggle()}}
 };
 function artHTML(c){return c.art==='img'?`<img src="radio/r-front.webp" alt="">`:ART[c.art]}
@@ -2312,7 +2394,7 @@ function renderHome(){
   $('nGo').onclick=()=>COURSES.lessons.go();
   R.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{CK[+b.dataset.ck][2]();if(+b.dataset.ck===0)toLessons()});
   R.querySelectorAll('.nt[data-li]').forEach(b=>b.onclick=()=>{go(+b.dataset.li,0,0);toLessons()});
-  const exam=()=>{location.hash='questions';setTimeout(()=>{const s=$('deckSel');if(s){s.value='exam';s.dispatchEvent(new Event('change'))}},60)};
+  const exam=()=>window.openSim();
   R.querySelector('[data-go=radio]').onclick=()=>COURSES.radio.go();
   R.querySelector('[data-go=exam]').onclick=exam;$('nTest').onclick=exam;
   R.querySelector('[data-go=cards]').onclick=()=>{location.hash='questions'};
@@ -2366,6 +2448,120 @@ function pinUI(){if(!$('pCard')||intro==null)return;const l=LESSONS[intro],sg=ch
   bs.forEach((x,k)=>{x.classList.toggle('on',k<cur);x.classList.toggle('cur',mine&&k===cur)});
   if(mine){const k=chAt(AU.currentTime),i=sg.ks.indexOf(k);$('pinC').textContent=`Chapter ${Math.max(1,i+1)} of ${sg.ks.length}`}}
 
+/* ---------- adaptive tests: per-question stats, custom test, simulated exam, reports and study guide ---------- */
+const QST='ham-qstat-v1',REP='ham-reports-v1',CUR='ham-test-cur';
+function qrec(id,ok){const S=LS.get(QST,{})||{},r=S[id]||[0,0,0];r[0]++;if(ok)r[1]++;r[2]=ok?1:0;S[id]=r;LS.set(QST,S)}
+/* subject scores: smoothed accuracy per pool group, from every quiz, card and test answer */
+function groupStats(){const S=LS.get(QST,{})||{},G={};H.D.qs.forEach(q=>{const r=S[q.id],g=G[q.g]||(G[q.g]={g:q.g,n:0,c:0,wrong:0,qs:0});g.qs++;if(r){g.n+=r[0];g.c+=r[1];if(r[0]&&!r[2])g.wrong++}});
+  Object.values(G).forEach(g=>{g.acc=g.n?g.c/g.n:null;g.sm=(g.c+1)/(g.n+2)});return G}
+const gName=g=>{const f=findConcept(g);return f?f.c.title:(H.D.groups[g]||g).split(/[:;]/)[0]};
+function weakList(min=1){return Object.values(groupStats()).filter(g=>g.n>=min).sort((a,b)=>a.sm-b.sm)}
+/* custom test: weak and unseen subjects first, missed questions first within them, at most 3 per subject */
+function customIds(N=25,onlyGroups){const S=LS.get(QST,{})||{},G=groupStats();
+  const cand=H.D.qs.filter(q=>!onlyGroups||onlyGroups.includes(q.g)).map(q=>{const r=S[q.id],g=G[q.g];return{id:q.id,g:q.g,s:2*(1-g.sm)+(g.n?0:.35)+(r&&r[0]&&!r[2]?1.2:0)+(r?0:.3)-(r&&r[2]?.4:0)+Math.random()*.35}}).sort((a,b)=>b.s-a.s);
+  const per={},out=[];const cap=onlyGroups?Math.max(3,Math.ceil(N/onlyGroups.length)):3;
+  for(const c of cand){if(out.length>=N)break;if((per[c.g]||0)>=cap)continue;per[c.g]=(per[c.g]||0)+1;out.push(c.id)}
+  return shuffled(out)}
+function simIds(){const g={};H.D.qs.forEach(q=>(g[q.g]=g[q.g]||[]).push(q.id));return Object.keys(g).sort().map(k=>g[k][Math.floor(Math.random()*g[k].length)])}
+const BYID=()=>{const m={};H.D.qs.forEach(q=>m[q.id]=q);return m};
+let T=null,tTick=null,BYQ=null;
+const SIMMIN=[0,30,45,60];
+function startTest(mode,opts={}){
+  BYQ=BYQ||BYID();
+  const ids=mode==='sim'?simIds():customIds(opts.n||25,opts.groups);
+  if(!ids.length){return}
+  T={mode,ids,ans:{},flag:{},i:0,start:Date.now(),limit:mode==='sim'?(LS.get('ham-sim-min',60)*60):0,label:mode==='sim'?'Simulated exam':opts.groups?'Focus test':'Custom test'};
+  LS.set(CUR,T);openTS();
+}
+function openTS(){BYQ=BYQ||BYID();$('tsx').hidden=false;$('tsx').scrollTop=0;document.body.classList.add('sheet-open');drawT();clearInterval(tTick);tTick=setInterval(tickT,1000);}
+function closeTS(){$('tsx').hidden=true;document.body.classList.remove('sheet-open');clearInterval(tTick);renderTC()}
+function left(){return T.limit?Math.max(0,T.limit-Math.floor((Date.now()-T.start)/1000)):null}
+function tickT(){if(!T||$('tsx').hidden)return;const l=left();if(l!=null){$('tsTime').textContent=fmt(l);$('tsTime').classList.toggle('low',l<300);if(l<=0){finishT(true)}}else $('tsTime').textContent=fmt((Date.now()-T.start)/1000)}
+let lastI=-1;
+function drawT(){
+  if(T.i!==lastI){lastI=T.i;const x=$('tsx');if(x&&x.scrollTop>140)x.scrollTop=0}
+  const q=BYQ[T.ids[T.i]],a=T.ans[q.id],n=T.ids.length,done=Object.keys(T.ans).length;
+  $('tsBody').innerHTML=`<div class="tshd"><div><b>${esc(T.label)}</b><small>${T.mode==='sim'?`35 questions · 26 to pass · ${T.limit?T.limit/60+'-minute practice timer':'no timer'}`:`${n} questions picked from your weakest subjects`}</small></div><span class="tstime${T.limit?'':' up'}" id="tsTime">${T.limit?fmt(left()):'0:00'}</span><button class="tsx" id="tsClose" aria-label="Save and exit">✕</button></div>
+  <div class="tsprog"><span>Question ${T.i+1} of ${n}</span><span>${done} answered</span></div><div class="tsbar"><i style="width:${100*done/n}%"></i></div>
+  <div class="tsq neu"><div class="tsid">${esc(q.id)} · ${esc(gName(q.g))}</div><p>${esc(q.q)}</p>${q.f?`<div class="qfig">${H.FIG[q.f]}</div>`:''}
+  <div class="tsopts" role="radiogroup">${q.o.map((t,k)=>`<button role="radio" aria-checked="${a===k}" data-k="${k}"><span>${'ABCD'[k]}</span>${esc(t)}</button>`).join('')}</div></div>
+  <div class="tsnav"><button class="gbtn" id="tsPrev"${T.i?'':' disabled'}>‹ Back</button><button class="gbtn${T.flag[q.id]?' on':''}" id="tsFlag" aria-pressed="${!!T.flag[q.id]}">⚑ ${T.flag[q.id]?'Flagged':'Flag'}</button><button class="obtn" id="tsNext">${T.i+1<n?'Next ›':'Review'}</button></div>
+  <div class="tsgrid" aria-label="Jump to a question">${T.ids.map((id,k)=>`<button data-k="${k}" class="${T.ans[id]!=null?'a':''}${T.flag[id]?' f':''}${k===T.i?' c':''}" aria-label="Question ${k+1}${T.ans[id]!=null?', answered':''}${T.flag[id]?', flagged':''}">${k+1}</button>`).join('')}</div>
+  <div class="tssub"><button class="obtn" id="tsSubmit">Submit test</button><p id="tsWarn" hidden></p></div>`;
+  const B=$('tsBody');
+  B.querySelectorAll('.tsopts button').forEach(b=>b.onclick=()=>{T.ans[q.id]=+b.dataset.k;LS.set(CUR,T);drawT()});
+  B.querySelectorAll('.tsgrid button').forEach(b=>b.onclick=()=>{T.i=+b.dataset.k;LS.set(CUR,T);drawT()});
+  $('tsPrev').onclick=()=>{T.i--;LS.set(CUR,T);drawT()};
+  $('tsNext').onclick=()=>{if(T.i+1<n){T.i++;LS.set(CUR,T);drawT()}else $('tsSubmit').scrollIntoView({behavior:'smooth'})};
+  $('tsFlag').onclick=()=>{T.flag[q.id]=!T.flag[q.id];LS.set(CUR,T);drawT()};
+  $('tsClose').onclick=()=>{LS.set(CUR,T);closeTS()};
+  $('tsSubmit').onclick=()=>{const un=n-Object.keys(T.ans).length;if(un&&!$('tsSubmit').dataset.sure){$('tsSubmit').dataset.sure=1;$('tsSubmit').textContent=`Submit with ${un} unanswered`;$('tsWarn').hidden=false;$('tsWarn').textContent=`${un} question${un>1?'s are':' is'} unanswered and will count as wrong. Tap again to submit.`;return}finishT(false)};
+  tickT();
+}
+function finishT(timeout){
+  clearInterval(tTick);
+  const items=T.ids.map(id=>{const q=BYQ[id],a=T.ans[id];return{id,g:q.g,a:a==null?null:a,ok:a===q.a}});
+  items.forEach(x=>qrec(x.id,x.ok));
+  const c=items.filter(x=>x.ok).length,n=items.length,pass=T.mode==='sim'?c>=26:c/n>=0.74;
+  const R={t:Date.now(),mode:T.mode,label:T.label,c,n,pass,timeout,secs:Math.round((Date.now()-T.start)/1000),items};
+  const L=LS.get(REP,[])||[];L.push(R);LS.set(REP,L.slice(-30));
+  if(T.mode==='sim'){const E=LS.get('ham-exams-v1',[])||[];E.push({c,n,t:R.t});LS.set('ham-exams-v1',E.slice(-50))}
+  document.dispatchEvent(new CustomEvent('hamact',{detail:{q:n,qb:n,qc:c}}));
+  T=null;try{localStorage.removeItem(CUR)}catch(e){}
+  showReport(R);
+}
+/* ---------- report and study guide ---------- */
+function showReport(R){setTimeout(()=>{const x=$('tsx');if(x)x.scrollTop=0},0);
+  BYQ=BYQ||BYID();$('tsx').hidden=false;document.body.classList.add('sheet-open');clearInterval(tTick);
+  const bySub={},byG={};R.items.forEach(x=>{const s=x.g.slice(0,2);(bySub[s]=bySub[s]||{s,c:0,n:0});bySub[s].n++;if(x.ok)bySub[s].c++;(byG[x.g]=byG[x.g]||{g:x.g,c:0,n:0,miss:[]});byG[x.g].n++;if(x.ok)byG[x.g].c++;else byG[x.g].miss.push(x)});
+  const subs=Object.values(bySub).sort((a,b)=>a.c/a.n-b.c/b.n),weakG=Object.values(byG).filter(g=>g.miss.length).sort((a,b)=>a.c/a.n-b.c/b.n||b.miss.length-a.miss.length);
+  const pct=Math.round(100*R.c/R.n),when=new Date(R.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const guide=weakG.map(G=>{const f=findConcept(G.g),sg=chSeg([G.g]);return`<section class="sg neu"><div class="sgh"><div><small>${G.g} · ${G.c}/${G.n} right</small><h4>${esc(gName(G.g))}</h4></div></div>
+    ${f?`<div class="sgk"><b>Key points</b><ul>${f.c.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="sgr">Remember: ${esc(f.c.hook)}</p></div>`:''}
+    <div class="sga">${f?`<button class="gbtn" data-cg="${G.g}">Review the concept</button>`:''}${TRY[G.g]?`<button class="gbtn" data-tg="${G.g}">Try it: ${esc(TRY[G.g].t)}</button>`:''}${sg?`<button class="gbtn" data-pg="${G.g}">▶ Podcast: ${fmt(sg.len)}</button>`:''}</div>
+    ${G.miss.map(x=>{const q=BYQ[x.id];return`<div class="sgq"><div class="tsid">${esc(q.id)}</div><p>${esc(q.q)}</p>${x.a!=null?`<p class="yo">Your answer: ${'ABCD'[x.a]}. ${esc(q.o[x.a])}</p>`:`<p class="yo">Not answered</p>`}<p class="ok">Correct: ${'ABCD'[q.a]}. ${esc(q.o[q.a])}</p><p class="ex">${esc(q.e)}</p></div>`}).join('')}</section>`}).join('');
+  $('tsBody').innerHTML=`<div class="tshd"><div><b>${esc(R.label)} report</b><small>${when} · ${fmt(R.secs)} used${R.timeout?' · time ran out':''}</small></div><button class="tsx" id="tsClose" aria-label="Close report">✕</button></div>
+  <div class="rpt neu"><div class="rsc"><b class="ext">${R.c}/${R.n}</b><span class="pill ${R.pass?'dn':'lk'}">${R.pass?'Pass':'Not yet'}</span></div><p>${pct}% · ${R.mode==='sim'?'The real exam needs 26 of 35.':'Aim for 74% or better, the real pass mark.'}</p></div>
+  <h3 class="rh">Weakest subjects first</h3>
+  <div class="rsubs neu">${subs.map(s=>{const p=Math.round(100*s.c/s.n);return`<div><span>${s.s} · ${esc((H.D.subs[s.s]||[s.s])[0])}</span><i class="neu-in"><b style="width:${Math.max(3,p)}%" class="${p<60?'lo':p<80?'md':'hi'}"></b></i><em>${s.c}/${s.n}</em></div>`}).join('')}</div>
+  ${weakG.length?`<h3 class="rh">Your study guide</h3><p class="rhp">Built from the ${R.n-R.c} question${R.n-R.c>1?'s':''} you missed, weakest subject first.</p>${guide}
+  <div class="rend"><button class="obtn" id="rFocus">Focus test on these subjects</button><button class="gbtn" id="rDone">Done</button></div>`:`<p class="rhp">No misses. Try a simulated exam next.</p><div class="rend"><button class="gbtn" id="rDone">Done</button></div>`}`;
+  const B=$('tsBody');B.scrollTop=0;$('tsx').scrollTop=0;
+  $('tsClose').onclick=closeTS;$('rDone').onclick=closeTS;
+  if($('rFocus'))$('rFocus').onclick=()=>startTest('custom',{groups:weakG.map(g=>g.g),n:Math.min(25,Math.max(10,weakG.length*3))});
+  const toC=(g,page)=>{const f=findConcept(g);closeTS();introSeen.add(f.li);go(f.li,f.ci,f.ci+1);location.hash='lessons';if(page)setTimeout(()=>{const k=tabPages(f.li,f.ci+1).indexOf(page);if(k>0)toPage(k)},120)};
+  B.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>toC(b.dataset.cg));
+  B.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>toC(b.dataset.tg,'try'));
+  B.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const sg=chSeg([b.dataset.pg]);LA=sg;seek(sg.segs[0][0]+0.05);if(AU.paused)toggle();b.textContent='▶ Playing in the podcast player'});
+}
+/* ---------- test center on the question bank page ---------- */
+function renderTC(){
+  const el=$('tcenter');if(!el||!H)return;
+  const cur=LS.get(CUR,null),W=weakList(2).slice(0,4),reps=LS.get(REP,[])||[],last=reps[reps.length-1],mins=LS.get('ham-sim-min',60);
+  el.innerHTML=`<div class="tc">
+  ${cur&&cur.ids?`<div class="tcres"><span>You have an unfinished ${esc(cur.label.toLowerCase())} (${Object.keys(cur.ans).length}/${cur.ids.length} answered).</span><button class="btn primary" id="tcResume">Resume</button><button class="btn" id="tcDrop">Discard</button></div>`:''}
+  <div class="tcg">
+    <div class="tcc"><small>Targets your weak spots</small><h3>Custom test</h3><p>25 questions weighted toward the subjects you score lowest on, starting with questions you missed. Results feed your question bank.</p><button class="btn primary" id="tcCustom">Start custom test</button></div>
+    <div class="tcc"><small>Like the real exam</small><h3>Simulated exam</h3><p>35 questions, one from each topic group. No feedback until you submit. 26 correct passes.</p>
+      <label class="tcm">Practice timer <select id="tcMin">${SIMMIN.map(m=>`<option value="${m}"${m===mins?' selected':''}>${m?m+' minutes':'Off'}</option>`).join('')}</select></label>
+      <p class="tcn">The FCC sets no time limit. Volunteer examiners usually give plenty of time, so the timer is only here to help with pacing.</p><button class="btn primary" id="tcSim">Start simulated exam</button></div>
+  </div>
+  <div class="tcw"><b>Weakest subjects</b>${W.length?W.map(g=>`<span>${g.g} · ${esc(gName(g.g))} <em>${Math.round(100*(g.acc||0))}%</em></span>`).join(''):'<span>Answer a few questions and your weakest subjects will show here.</span>'}${last?`<button class="btn" id="tcLast">Last report: ${last.c}/${last.n}</button>`:''}</div>
+  </div>`;
+  $('tcCustom').onclick=()=>startTest('custom');
+  $('tcSim').onclick=()=>startTest('sim');
+  $('tcMin').onchange=e=>LS.set('ham-sim-min',+e.target.value);
+  if($('tcResume'))$('tcResume').onclick=()=>{T=LS.get(CUR,null);openTS()};
+  if($('tcDrop'))$('tcDrop').onclick=()=>{try{localStorage.removeItem(CUR)}catch(e){}renderTC()};
+  if($('tcLast'))$('tcLast').onclick=()=>showReport(last);
+}
+{const d=document.createElement('div');d.id='tsx';d.className='tsx-wrap';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Test');d.innerHTML='<div class="tsbox" id="tsBody"></div>';document.body.appendChild(d);
+ d.addEventListener('keydown',e=>{if(!T||d.hidden)return;if('abcd'.includes(e.key.toLowerCase())&&e.key.length===1){const b=d.querySelectorAll('.tsopts button')['abcd'.indexOf(e.key.toLowerCase())];if(b)b.click()}});}
+document.addEventListener('hamview',e=>{if(e.detail==='cards')renderTC()});
+window.openSim=()=>{location.hash='questions';setTimeout(()=>startTest('sim'),60)};
+window.qrec=qrec;
+function repListHTML(){const reps=(LS.get(REP,[])||[]).slice().reverse();if(!reps.length)return'';return`<h3 class="sh3">Test reports</h3><div class="plessons">${reps.slice(0,10).map((r,k)=>`<button class="plrow" data-rep="${k}"><span>${new Date(r.t).toLocaleDateString([], {month:'short',day:'numeric'})} · ${esc(r.label)}</span><small>${r.c}/${r.n}${r.pass?' ✓':''}</small></button>`).join('')}</div>`}
+
 /* ---------- profile: all progress lives here ---------- */
 function renderProfile(){
   if(!H)return;
@@ -2384,7 +2580,8 @@ function renderProfile(){
   const q=s=>$('pfBody').querySelectorAll(s);
   q('.seg button').forEach(b=>b.onclick=()=>{rateRange=b.dataset.r;q('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('chartBox').innerHTML=chartSVG()});
   q('.ring').forEach(b=>b.onclick=()=>{closeProfile();openCourse(b.dataset.go)});
-  q('.plrow').forEach(b=>b.onclick=()=>{closeProfile();go(+b.dataset.li,0);toLessons()});
+  q('.plrow[data-li]').forEach(b=>b.onclick=()=>{closeProfile();go(+b.dataset.li,0);toLessons()});
+  $('pfBody').insertAdjacentHTML('beforeend',repListHTML());const RR=(LS.get(REP,[])||[]).slice().reverse();q('.plrow[data-rep]').forEach(b=>b.onclick=()=>{closeProfile();showReport(RR[+b.dataset.rep])});
 }
 function openProfile(){renderProfile();$('prof').hidden=false;document.body.classList.add('sheet-open');$('pfClose').focus()}
 function closeProfile(){$('prof').hidden=true;document.body.classList.remove('sheet-open')}
@@ -2409,7 +2606,7 @@ function homeTick(t,d,k){
 document.addEventListener('hamview',e=>{if(e.detail==='home')renderHome()});
 
 
-function init(){H=window.HAM;nav();render();podInit();renderHome()}
+function init(){H=window.HAM;nav();render();podInit();renderHome();renderTC()}
 if(window.HAM)init();else document.addEventListener('hamready',init,{once:true});
 }
 </script>
